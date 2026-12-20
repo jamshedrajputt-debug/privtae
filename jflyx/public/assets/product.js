@@ -20,6 +20,9 @@ function display(){
  $('#prev-photo').onclick=()=>photos(index-1);$('#next-photo').onclick=()=>photos(index+1);$('#zoom-prev').onclick=()=>photos(index-1);$('#zoom-next').onclick=()=>photos(index+1);
  $('#zoom-photo').onclick=showZoom;$('#close-photo').onclick=()=>zoom.close();zoom.onclick=e=>{if(e.target===zoom)zoom.close()};zoom.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')photos(index-1);if(e.key==='ArrowRight')photos(index+1)});
  photos(0);
+ let startX,startY;const photoArea=$('#zoom-photo');photoArea.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;startY=e.touches[0].clientY},{passive:true});photoArea.addEventListener('touchend',e=>{if(startX===undefined)return;const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){photos(index+(dx<0?1:-1));e.preventDefault()}startX=undefined},{passive:false});
+ photoArea.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();photos(index+(e.key==='ArrowRight'?1:-1))}});
+
  const selected=C.options(p,$('#piece-options'));
  $('#buy-piece').href=p.url;
  const wish=C.wish(p,on=>{$('#action-status').textContent=on===null?'Wishlist unavailable on this browser.':on?'Saved to '+C.mode()+'.':'Removed from your wishlist.'});wish.classList.add('detail-wish');$('#save-piece').append(wish,E('span','Wishlist'));
