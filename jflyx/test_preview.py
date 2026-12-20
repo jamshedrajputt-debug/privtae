@@ -98,5 +98,72 @@ class Preview(unittest.TestCase):
    self.assertEqual(self.req(asset)[0],200)
   self.assertIn(b'id="wishlist-filter"',self.req('/')[1])
   self.assertIn(b'id="material-filter"',self.req('/')[1])
+ def test_09_preferences(self):
+  pid=self.req('/api/catalogue')[1]['products'][0]['id']
+  first={'email':'first-v2@example.com','password':'test-password-123'}
+  second={'email':'second-v2@example.com','password':'test-password-123'}
+  def register(data):
+   code,_,h=self.req('/api/register',body=data);self.assertEqual(code,200);return h['Set-Cookie'].split(';')[0]
+  a,b=register(first),register(second)
+  self.assertEqual(self.req('/api/wishlist',body={'id':pid,'saved':True})[0],401)
+  self.assertEqual(self.req('/api/wishlist',body={'id':pid,'saved':True},cookie=a,csrf=False)[0],403)
+  self.assertEqual(self.req('/api/wishlist',body={'id':'not-a-piece','saved':True},cookie=a)[0],400)
+  self.assertEqual(self.req('/api/wishlist',body={'id':pid,'saved':True},cookie=a)[0],200)
+  self.assertEqual(self.req('/api/account',cookie=a)[1]['saved'],[pid])
+  self.assertEqual(self.req('/api/account',cookie=b)[1]['saved'],[])
+  self.assertEqual(self.req('/api/measurements',body={'unit':'cm','chest':100,'consent':False},cookie=a)[0],400)
+  self.assertEqual(self.req('/api/measurements',body={'unit':'in','chest':300,'consent':True},cookie=a)[0],400)
+  self.assertEqual(self.req('/api/measurements',body={'unit':'cm','chest':100.5,'waist':80,'consent':True},cookie=a)[0],200)
+  self.assertEqual(self.req('/api/account',cookie=a)[1]['measurements']['chest'],100.5)
+  self.assertEqual(self.req('/api/account',cookie=b)[1]['measurements'],{})
+  self.assertEqual(self.req('/api/logout',body={},cookie=a)[0],200)
+  self.assertEqual(self.req('/api/wishlist',body={'id':pid,'saved':False},cookie=a)[0],401)
+  code,_,h=self.req('/api/login',body=first);self.assertEqual(code,200);a=h['Set-Cookie'].split(';')[0]
+  restored=self.req('/api/account',cookie=a)[1]
+  self.assertEqual(restored['saved'],[pid]);self.assertEqual(restored['measurements']['waist'],80)
+  self.assertEqual(self.req('/api/wishlist',body={'id':pid,'saved':False},cookie=a)[0],200)
+  self.assertEqual(self.req('/api/measurements',body={'clear':True},cookie=a)[0],200)
+  self.assertEqual(self.req('/api/account',cookie=a)[1]['saved'],[])
+  self.assertEqual(self.req('/api/account',cookie=a)[1]['measurements'],{})
+  for path in ('/account.html','/assets/account.js'):
+   self.assertEqual(self.req(path,None)[0],401);self.assertEqual(self.req(path)[0],200)
+  self.assertEqual(self.req('/api/measurements',body={'clear':True})[0],401)
+ def test_10_catalogue_performance(self):
+  import gzip
+  auth='Basic '+base64.b64encode(b'preview:test-preview-only-1234').decode()
+  def download(enc):
+   start=time.perf_counter()
+   with urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8765/api/catalogue',headers={'Authorization':auth,'Accept-Encoding':enc})) as response:
+    raw=response.read()
+    return raw,response.headers,time.perf_counter()-start
+  plain,h,t=download('identity')
+  compact,ch,ct=download('gzip')
+  self.assertEqual(ch['Content-Encoding'],'gzip')
+  self.assertEqual(ch['Cache-Control'],'no-store')
+  self.assertEqual(gzip.decompress(compact),plain)
+  self.assertLess(len(compact),len(plain)*0.35)
+  print(f"Catalogue transfer: {len(plain):,} bytes plain / {len(compact):,} gzip; local requests {t*1000:.1f} ms / {ct*1000:.1f} ms")
+ def test_11_markup_accessibility(self):
+  from html.parser import HTMLParser
+  from collections import Counter
+  class Parser(HTMLParser):
+   def __init__(self):super().__init__();self.ids=[];self.stack=[];self.controls=[];self.images=[];self.h1=0
+   def handle_starttag(self,tag,attrs):
+    a=dict(attrs)
+    if 'id' in a:self.ids.append(a['id'])
+    if tag=='h1':self.h1+=1
+    if tag=='label':self.stack.append(tag)
+    if tag in ('input','select','textarea'):
+     self.controls.append((a.get('name') or a.get('id'),tag in self.stack or bool(self.stack) or bool(a.get('aria-label'))))
+    if tag=='img':self.images.append(a)
+   def handle_endtag(self,tag):
+    if tag=='label' and self.stack:self.stack.pop()
+  for path in ('/','/product.html','/account.html'):
+   parser=Parser();parser.feed(self.req(path)[1].decode())
+   self.assertEqual(parser.h1,1,path);self.assertFalse([k for k,v in Counter(parser.ids).items() if v>1],path)
+   self.assertFalse([x for x in parser.controls if not x[1]],path)
+   self.assertTrue(all(i.get('alt') for i in parser.images),path)
+  css=self.req('/assets/style.css')[1].decode()
+  self.assertIn('prefers-reduced-motion',css);self.assertIn('focus-visible',css)
 if __name__=='__main__':unittest.main(verbosity=2)
 
