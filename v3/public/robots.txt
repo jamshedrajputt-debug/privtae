@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muhammad-jamshed-premium.onrender.com/sitemap.xml

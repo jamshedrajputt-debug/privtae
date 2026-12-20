@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" role="img" aria-labelledby="t d">
+<title id="t">Luxury handbag collection design concept</title><desc id="d">Stylized brown leather handbag against a warm studio setting</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ddd3c6"/><stop offset="1" stop-color="#938371"/></linearGradient>
+<linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b97746"/><stop offset=".5" stop-color="#754326"/><stop offset="1" stop-color="#3c2218"/></linearGradient>
+<linearGradient id="shine" x1="0" x2="1"><stop stop-color="#e6ab70" stop-opacity=".55"/><stop offset="1" stop-color="#3c2119" stop-opacity="0"/></linearGradient>
+<filter id="shadow"><feGaussianBlur stdDeviation="28"/></filter>
+</defs>
+<rect width="1000" height="800" fill="url(#bg)"/>
+<rect width="1000" height="800" fill="#45362e" opacity=".08"/>
+<path d="M0 725 Q380 610 1000 718V800H0Z" fill="#c5b7a3"/>
+<ellipse cx="505" cy="708" rx="302" ry="49" fill="#2b1a12" opacity=".34" filter="url(#shadow)"/>
+<path d="M310 318 C320 188 389 138 495 138 C611 138 680 219 692 318" fill="none" stroke="#5a3523" stroke-width="43" stroke-linecap="round"/>
+<path d="M310 312 C324 192 391 154 495 154 C598 154 664 211 685 315" fill="none" stroke="#cb915a" stroke-width="18" stroke-linecap="round"/>
+<path d="M242 307 L754 307 L806 686 Q515 742 200 686 Z" fill="url(#bag)" stroke="#3d2418" stroke-width="10"/>
+<path d="M266 338 Q490 391 731 335 L764 651 Q492 702 235 648 Z" fill="url(#shine)" opacity=".52"/>
+<path d="M246 338 Q504 369 753 336" fill="none" stroke="#dfa26d" stroke-width="7" opacity=".8"/>
+<path d="M326 310 L326 665 M671 310 L671 661" stroke="#4c2a1b" stroke-width="10" opacity=".78"/>
+<path d="M330 312 L330 653 M666 312 L666 648" stroke="#ce945d" stroke-width="3" opacity=".8"/>
+<rect x="447" y="383" width="110" height="45" rx="5" fill="#d4ad5c" stroke="#8a6b31" stroke-width="4"/>
+<rect x="458" y="394" width="87" height="23" rx="3" fill="#7e512e"/>
+<circle cx="498" cy="405" r="9" fill="#d7bc76"/>
+<path d="M278 706 Q498 745 731 706" stroke="#32221d" stroke-width="2" opacity=".5" fill="none"/>
+</svg>
