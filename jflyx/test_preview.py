@@ -87,4 +87,16 @@ class Preview(unittest.TestCase):
   code,data,_=self.req('/api/enquiry',body=d);self.assertEqual(code,201)
   enquiries=self.req('/api/admin/inbox','admin')[1]['enquiries']
   entry=next(e for e in enquiries if e['id']==data['reference']);self.assertIn('chest: 100 cm',entry['data'])
+ def test_08_protected_product_pages(self):
+  product=self.req('/api/catalogue')[1]['products'][0]
+  path='/product.html?id='+product['id']
+  status,html,h=self.req(path);self.assertEqual(status,200)
+  self.assertEqual(h['X-Robots-Tag'],'noindex, nofollow')
+  self.assertIn(b'id="product-detail"',html);self.assertIn(b'id="buy-piece"',html)
+  for asset in (path,'/assets/collection.js','/assets/product.js'):
+   self.assertEqual(self.req(asset,None)[0],401)
+   self.assertEqual(self.req(asset)[0],200)
+  self.assertIn(b'id="wishlist-filter"',self.req('/')[1])
+  self.assertIn(b'id="material-filter"',self.req('/')[1])
 if __name__=='__main__':unittest.main(verbosity=2)
+
