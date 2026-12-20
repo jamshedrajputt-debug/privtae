@@ -47,3 +47,69 @@ dialog{background:#181512;color:var(--white);border:1px solid #8d754e;box-shadow
 
 /* V3 house direction: ivory gallery, black campaign, champagne details */
 :root{--page-pad:clamp(18px,4vw,72px)}.shop,.collection-section,.lookbook{background:#f5f1e9;color:#191714;max-width:none;--white:#191714;--muted:#625b51;--gold:#72562e;--gold-soft:#503a1d;--line:#201a1924;--border:#b4a58e}.shop .product-photo{background:#e7e0d5;aspect-ratio:4/5}.shop .product-info{padding:18px 0 20px;gap:9px}.shop .piece-name{font-size:clamp(1.05rem,1.4vw,1.35rem);line-height:1.4}.shop .price-line strong{color:#191714}.shop input,.shop select{background:#fffdf8;color:#191714}.shop .wish-button{background:#fffdf1e8;color:#302419;border-color:#c4b79f}.shop .wish-button[aria-pressed=true]{background:#302419;color:#fff}.shop .quick-view{background:#fffdf5ed;color:#191714;border-color:#b4a58e}.shop .button.gold,.lookbook .button.gold{background:#211b14;color:#fff;border-color:#211b14}.shop .catalogue{gap:44px 20px}.shop .filters button{font-size:13px}.shop .refine-panel{background:#fffaf2}.shop .grid-switch button[aria-pressed=true]{background:#e4d9c7}.collection-section .collection h3{color:#fff}.collection-section .collection span{color:#f0d8a5}.collection-section .collection-grid{gap:12px}.lookbook .look-note{padding-block:32px}.lookbook .look-primary{background:#e7e0d5}.masthead-top{min-height:76px}.campaign{grid-template-rows:clamp(520px,48vw,780px)}.hero-copy{background:#100f0d}.hero-copy h1{letter-spacing:-.055em}.house-editorial{background:#e5dac8}.detail-shell{max-width:1450px}.detail-info h1{font-size:clamp(2.1rem,3.2vw,3.7rem)}.detail-gallery{position:static}.detail-image{max-height: min(780px,85vh)}.account-hero{background:linear-gradient(110deg,#30261a,#10100f 80%)}.account-overview .panel{border-color:#8d754e66}.atelier .panel{background:#1c1915}.studio{background:#171512}footer{gap:40px;padding-top:75px}.desktop-care{background:none;border:0;color:var(--gold)}@media(max-width:1100px){.campaign{grid-template-rows:clamp(490px,62vw,650px)}}@media(max-width:800px){.campaign{grid-template-rows:clamp(230px,65vw,420px) auto}.shop .catalogue{gap:26px 12px}.shop .product-info{padding:12px 0}.shop .piece-name{font-size:1.04rem}.masthead-top{min-height:72px}.lookbook .look-note{padding:8px 0}.detail-image{max-height:630px}footer{gap:24px;padding-top:45px}}
+
+/* House V3 — independent collection and client-service destinations */
+body[data-view] main>section{display:none}
+body[data-view=collection] main>#shop,body[data-view=atelier] main>#atelier,body[data-view=lookbook] main>#lookbook,body[data-view=studio] main>#studio{display:revert}
+body[data-view=atelier] main>#atelier,body[data-view=studio] main>#studio{display:grid}
+body[data-view=collection] #shop,body[data-view=lookbook] #lookbook{min-height:66vh}
+body[data-view=collection] .shop .section-head{margin-top:0}
+.info-shell{max-width:1500px;margin:auto;padding:clamp(35px,6vw,100px) var(--page-pad) clamp(55px,9vw,120px)}
+.info-heading{margin-bottom:clamp(28px,5vw,70px);border-bottom:1px solid var(--line);padding-bottom:35px}
+.info-heading h1{font-size:clamp(3rem,6vw,6.6rem)}
+.story-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(28px,7vw,110px);align-items:center}
+.story-layout img{aspect-ratio:4/5;object-fit:cover}.story-layout h2{margin-bottom:20px}.story-layout .button{margin-top:30px}
+.care-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.care-card{min-width:0;display:block;padding:clamp(22px,3.5vw,45px);border:1px solid var(--border);background:#171512}
+.care-card h2{font-size:clamp(1.55rem,3vw,3rem);margin-bottom:16px}.care-card span{display:block;color:var(--gold);font-size:12px;margin-top:25px}
+.faq{margin-top:60px;max-width:950px}.faq h2{font-size:clamp(2rem,4vw,3.7rem);margin-bottom:24px}.faq details{padding:16px 0;border-top:1px solid var(--line)}
+.faq summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;color:var(--white)}.faq summary::after{content:'+';color:var(--gold);padding-left:12px}.faq details[open] summary::after{content:'−'}.faq a:not(.button){color:var(--gold);text-decoration:underline}.faq .actions{margin-top:22px}.fit-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shop,.collection-section,.lookbook{color-scheme:light}
+.shop .sale-label{background:#fffdf5e8;color:#503a1d}.shop input::placeholder{color:#6e665a}
+.shop .piece-name{font-weight:400}.shop .price-line{font-variant-numeric:tabular-nums}
+@media(max-width:800px){.story-layout,.care-grid{grid-template-columns:1fr}.fit-cards{grid-template-columns:1fr 1fr}.info-shell{padding-top:30px}.info-heading{padding-bottom:24px}.care-card{padding:20px}}
+@media(max-width:400px){.fit-cards{grid-template-columns:1fr}}
+
+/* Second full pass — campaign composition, wardrobe cards and private client space */
+@media(min-width:1101px){.campaign{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr) minmax(0,.68fr);grid-template-rows:clamp(520px,49vw,790px)}.hero-photo.first{grid-column:1}.hero-copy{grid-column:2;align-items:center;text-align:center;padding-inline:clamp(26px,3.6vw,60px)}.hero-copy .actions{justify-content:center}.hero-photo.second{grid-column:3}.hero-copy h1{font-size:clamp(3rem,5.1vw,6.4rem)}.hero-photo.second img{object-position:45% 35%}.hero-photo.first img{object-position:50% 30%}}
+.hero-photo img{filter:none}.hero-copy h1 em{color:#e0c292}.campaign-caption{font-size:9px;letter-spacing:.11em}
+.masthead .wordmark{letter-spacing:.12em}.masthead nav>a,.mega>summary{font-size:11px;letter-spacing:.1em}
+.shop .catalogue{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 22px}.shop .catalogue.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.luxe-piece .product-photo{aspect-ratio:4/5}.shop .product-photo img{object-position:center 34%}
+.product-info{display:grid;grid-template-rows:auto auto auto;align-content:start;gap:9px}
+.piece-name{display:block;max-width:100%;font-family:var(--sans);font-weight:500;line-height:1.4;font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.shop .piece-name{font-size:clamp(.95rem,1.15vw,1.12rem);font-family:var(--sans);font-weight:500;min-height:2.8em}
+.price-line{font-size:13px;letter-spacing:.015em}.piece-variants{display:flex;gap:5px;align-items:center;min-height:20px;flex-wrap:wrap}
+.preview-swatch{height:15px;width:15px;border:1px solid #958775;border-radius:50%;box-shadow:0 0 0 1px #fff3}
+.variant-extra{font-size:10px;color:var(--muted);margin-left:3px}.wish-button{width:40px;height:40px;font-size:22px}.shop .wish-button{border:0}
+.quick-view{font-weight:600}.shop .quick-view:hover{background:#201a15;color:#fff}
+.detail-info .purchase-assurance a{color:var(--gold);border-bottom:1px solid var(--border);padding:4px 0}
+.detail-info .price-line{font-size:23px}.detail-image{background:#211e1a}.detail-gallery{position:sticky;top:16px}.detail-thumbs{scrollbar-color:#a99168 #1a1815}.detail-purchase .button.gold{min-height:55px}
+.account-hero{border:0;border-bottom:1px solid var(--line);padding:clamp(24px,4vw,50px) 0;background:transparent}.account-hero h1{font-size:clamp(3rem,5vw,5.7rem)}.account-intro{padding-top:0}.account-editorial{height:clamp(260px,35vw,430px);object-fit:cover;object-position:center 32%;margin-bottom:23px}.account-auth{align-items:center}.account-auth .panel{border-color:var(--border);padding:clamp(24px,4.5vw,65px)}.member-quick .button{min-height:55px}
+@media(max-width:800px){.shop .catalogue{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px}.shop .catalogue.editorial-grid{grid-template-columns:1fr}.shop .piece-name{font-size:13px}.detail-gallery{position:static}.account-editorial{height:260px}.wish-button{width:44px;height:44px}.masthead nav>a,.mega>summary{font-size:12px}}
+
+/* Third pass — client contact, responsive quick view and real data choices */
+body[data-view=contact] main>#contact{display:grid}
+.contact-section{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,6vw,90px);align-items:start;border-top:1px solid var(--line)}
+.contact-section h2,.contact-section h1{margin-bottom:18px}.contact-section .actions{margin-top:24px}.view-title{font-size:clamp(2.8rem,5vw,6rem);letter-spacing:-.04em}
+dialog.quick-dialog{width:min(95vw,1150px);max-height:90dvh}.quick-dialog #dialog-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px;align-items:start}.quick-overview{display:grid;gap:14px}.quick-overview>p{font-size:13px}.quick-overview .product-description{max-height:200px;overflow:auto;padding:10px 0}.quick-overview .button{width:100%}.quick-dialog .product-gallery>img{height:clamp(300px,60vh,680px)}
+.house-editorial h2{text-wrap:balance}.collection-section .section-head h2{font-size:clamp(2.5rem,4.5vw,4.9rem)}.collection-toolbar #catalogue-info{font-size:13px}.shop .filters button[aria-pressed=true]{font-weight:600;border-bottom-width:2px}
+.preview-swatch{flex:none}.account-toolbar{border-block:1px solid var(--line);padding:12px 0}.account-toolbar a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:800px){.contact-section{grid-template-columns:1fr}.quick-dialog #dialog-body{display:flex}.quick-dialog .product-gallery{width:100%}.quick-dialog .product-gallery>img{height:38dvh}.quick-overview{width:100%}.quick-dialog{padding:16px}.shop .filters{overflow:auto;flex-wrap:nowrap;scroll-snap-type:x proximity;padding-bottom:5px}.shop .filters button{white-space:nowrap;scroll-snap-align:start}.faq h2:not(:first-child){margin-top:36px}}
+
+/* Fourth pass — mobile ergonomics, restrained motion and consistent editorial rhythm */
+.editorial-enter{animation:editorial-arrive .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes editorial-arrive{from{opacity:.65;transform:translateY(14px)}to{opacity:1;transform:none}}
+.moving-announcement{background:#ddc49a;color:#272017;min-height:38px}.moving-announcement button{color:#272017;border-color:#6f573d80;min-height:32px}.moving-announcement span{letter-spacing:.095em;font-weight:600}
+.campaign .hero-copy{isolation:isolate}.hero-copy .actions .button{min-height:52px}.collection-grid .collection{aspect-ratio:4/5}
+.collection-section .collection>div:last-child{padding-bottom:28px}.shop .refine-panel{padding:3px 18px 12px}.shop .catalogue-controls{align-items:end}.shop .piece-name:focus-visible{-webkit-line-clamp:unset}
+.detail-shell,.account-shell{padding-top:clamp(24px,4vw,55px)}.detail-info .variant-choice{min-height:46px}.detail-info #piece-options{border-top:1px solid var(--line);padding-top:12px}
+.account-overview .panel{box-shadow:none}.account-fit .panel{background:#1b1814}.info-page .faq details p{padding-bottom:10px}
+@media(max-width:800px){.hero-copy .actions .button{min-height:48px}.campaign{grid-template-rows:clamp(260px,77vw,460px) auto}.hero-copy h1{font-size:clamp(3rem,10vw,5.1rem)}.collection-grid .collection{aspect-ratio:3/4}.collection-grid .collection:last-child{aspect-ratio:16/9}.look-slide{grid-template-columns:minmax(0,1fr) minmax(0,.69fr);gap:12px;align-items:start}.look-primary{aspect-ratio:3/5}.look-note{padding:4px 0!important}.look-note .eyebrow{font-size:9px;letter-spacing:.07em}.look-note h3{font-size:clamp(1.3rem,5vw,2.3rem)}.look-side>img{aspect-ratio:4/5;max-height:none}.look-note .button{white-space:normal;width:100%;font-size:9px;min-height:44px}.look-controls{flex-wrap:wrap}.shop .refine-panel{padding:2px 10px 9px}.shop .collection-tools{width:100%;justify-content:space-between;gap:7px}.grid-switch{flex:none}.concierge{bottom:max(12px,env(safe-area-inset-bottom));font-size:11px}.account-intro .account-editorial{max-height:260px}.account-toolbar nav{gap:10px}.detail-secondary{flex-wrap:wrap}}
+@media(max-width:400px){.masthead nav>a,.mega>summary{font-size:12px}.masthead .wordmark{letter-spacing:.06em}.look-controls #look-play{margin-left:0}.shop .collection-tools button{font-size:11px}.detail-header-links{gap:3px}.piece-variants{gap:4px}.preview-swatch{height:13px;width:13px}}
+@media(prefers-reduced-motion:reduce){.editorial-enter{animation:none}}
+
+/* Fifth pass — focus the home on fashion; separate support and studio journeys */
+body:not([data-view]) #contact:not(:target),body:not([data-view]) #studio:not(:target){display:none}
+.shop .product-info{min-height:112px}.shop .price-line s{font-size:12px}.shop .piece-variants{min-height:22px}.shop .product-photo:focus-visible{outline:2px solid #795d31}.shop .product-photo:focus-visible .piece-second{opacity:0}.lookbook .button.outline:hover{background:#e1d4bf;color:#221b13}.info-page .care-card:hover{border-color:var(--gold)}.info-page .faq h2:not(:first-child){margin-top:35px}.announcement{font-variant-numeric:tabular-nums}
+@media(max-width:800px){.shop .product-info{min-height:94px}.shop .piece-name{min-height:0}.info-page .detail-header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.info-page .detail-header-links{white-space:normal}.moving-announcement{min-height:42px}.moving-announcement button{min-height:36px}.shop .grid-switch button{min-height:44px}}
