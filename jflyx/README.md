@@ -7,3 +7,6 @@ See AUDIT.md for 60 attempted public-entry website audits. Not a full comparativ
 
 ### Editorial redesign
 The available approved direction (Royal Black & Champagne Gold, cinematic fashion photography, original luxury navigation) was applied; the exact previously selected screenshot was not recoverable. Previous editorial concept images were preserved and explicitly labeled. Collection menu, women/men/footwear search routes, optional custom measurements, and accessible mobile utilities have been added. No fabricated product cards, prices, reviews or fulfillment promises. The preview remains private; production and portfolio branches/services are not modified.
+
+### Etsy catalogue import (20 December 2026)
+J.FLEX branding and 256 verified public Etsy listings, 2,214 image URLs, current USD sale prices, original list prices, descriptions, material and variant fields. The extra CSV-only listing was excluded because it was not present in the public shop. Sale price and primary-image ordering were checked against all public shop cards. The source is a dated snapshot, not an Etsy API connection; actual transactions and variant selection occur on Etsy. Shopify is still optional and not configured. No customer, order or review records were imported. All preview authentication and noindex safeguards remain in effect.

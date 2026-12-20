@@ -44,7 +44,9 @@ class Preview(unittest.TestCase):
  def test_05_privacy(self):
   status,_,h=self.req('/');self.assertEqual(h['X-Robots-Tag'],'noindex, nofollow');self.assertEqual(h['Cache-Control'],'no-store');self.assertEqual(self.req('/../server.py')[0],404)
  def test_06_customer_and_catalogue(self):
-  self.assertEqual(self.req('/api/catalogue')[1]['state'],'unconfigured')
+  d=self.req('/api/catalogue')[1];self.assertEqual(d['state'],'etsy');self.assertEqual(len(d['products']),256);self.assertEqual(sum(len(p['images']) for p in d['products']),2214);self.assertEqual(len({p['id'] for p in d['products']}),256)
+  self.assertTrue(all(p['url']=='https://www.etsy.com/listing/'+p['id'] and p['currency']=='USD' and all(u.startswith('https://i.etsystatic.com/') for u in p['images']) for p in d['products']))
+  self.assertEqual(self.req('/api/catalogue',None)[0],401)
   self.assertEqual(self.req('/api/checkout',body={'lines':[{'merchandiseId':'gid://shopify/ProductVariant/1','quantity':1}]})[0],503)
   d={'email':'customer@example.com','password':'test-password-123'}
   self.assertEqual(self.req('/api/account')[1]['email'],None)
@@ -72,9 +74,13 @@ class Preview(unittest.TestCase):
   for element in ('collection-menu','custom-form','nav','catalogue','dialog'):self.assertIn(element,parser.ids)
   for name in ('chest','waist','hip','length','unit'): self.assertIn('name="'+name+'"',html)
   self.assertIn('Dress without',html)
-  self.assertIn('Editorial concepts',html)
+  self.assertIn('From our Etsy collection',html)
   for img in parser.images:
-   self.assertTrue(img.get("alt"));self.assertEqual(self.req(img["src"])[0],200);self.assertEqual(self.req(img["src"],None)[0],401)
+   self.assertTrue(img.get("alt"))
+   if img["src"].startswith("https://"):
+    self.assertIn(img["src"],{u for p in self.req("/api/catalogue")[1]["products"] for u in p["images"]})
+   else:
+    self.assertEqual(self.req(img["src"])[0],200);self.assertEqual(self.req(img["src"],None)[0],401)
   self.assertEqual(self.req('/assets/app.js')[0],200)
   self.assertEqual(self.req('/assets/style.css')[0],200)
   d={'name':'Custom test','email':'test@example.com','service':'Leather jacket','message':'Optional measurements — chest: 100 cm; waist: 84 cm','consent':True}

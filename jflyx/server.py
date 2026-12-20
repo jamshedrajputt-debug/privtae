@@ -7,6 +7,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
 import hashlib
 from shopify_adapter import catalogue, checkout
+from etsy_catalogue import etsy_catalogue
 ROOT=Path(__file__).resolve().parent
 DB=os.environ.get("DB_PATH",str(ROOT/"preview.sqlite3"))
 PREVIEW=os.environ.get("PREVIEW_PASSWORD","")
@@ -39,7 +40,7 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT/"public"),**kw)
     def log_message(self,fmt,*args): pass
     def end_headers(self):
-        self.send_header("Cache-Control","no-store");self.send_header("X-Robots-Tag","noindex, nofollow");self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","DENY");self.send_header("Referrer-Policy","no-referrer");self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' data: https://cdn.shopify.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+        self.send_header("Cache-Control","no-store");self.send_header("X-Robots-Tag","noindex, nofollow");self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","DENY");self.send_header("Referrer-Policy","no-referrer");self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' data: https://cdn.shopify.com https://i.etsystatic.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
         super().end_headers()
     def auth(self,admin=False):
         if not admin:
@@ -50,7 +51,7 @@ class Handler(SimpleHTTPRequestHandler):
             if u=="admin" and hmac.compare_digest(p,ADMIN): return True
             if not admin and u=="preview" and hmac.compare_digest(p,PREVIEW): return True
         except Exception: pass
-        self.send_response(401);self.send_header("WWW-Authenticate",'Basic realm="J.FLYX admin" ' if admin else 'Basic realm="J.FLYX private preview"');self.end_headers();return False
+        self.send_response(401);self.send_header("WWW-Authenticate",'Basic realm="J.FLEX admin" ' if admin else 'Basic realm="J.FLEX private preview"');self.end_headers();return False
     def json(self,status,data,cookie=None):
         b=json.dumps(data,ensure_ascii=False).encode();self.send_response(status);self.send_header("Content-Type","application/json; charset=utf-8");self.send_header("Content-Length",str(len(b)))
         if cookie: self.send_header("Set-Cookie",f"mjvisitor={cookie}; Path=/; HttpOnly; SameSite=Strict"+("; Secure" if os.getenv("HTTPS_ONLY")=="1" else ""))
@@ -63,10 +64,12 @@ class Handler(SimpleHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path=="/healthz": return self.json(200,{"ok":True})
         if path=="/preview-login":
-            html=b"""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>J.FLYX private preview</title><style>body{background:#111;color:#d7bd8b;font:18px Arial;padding:10vw;max-width:500px;margin:auto}input,button{display:block;margin:16px 0;padding:14px;max-width:100%;font:inherit}button{background:#d7bd8b;border:0}</style><h1>J.FLYX LEATHER</h1><p>Private preview access</p><form method=post><label>Preview password<input name=password type=password required autocomplete=current-password></label><button>Enter preview</button></form></html>"""
+            html=b"""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>J.FLEX private preview</title><style>body{background:#111;color:#d7bd8b;font:18px Arial;padding:10vw;max-width:500px;margin:auto}input,button{display:block;margin:16px 0;padding:14px;max-width:100%;font:inherit}button{background:#d7bd8b;border:0}</style><h1>J.FLEX LEATHER</h1><p>Private preview access</p><form method=post><label>Preview password<input name=password type=password required autocomplete=current-password></label><button>Enter preview</button></form></html>"""
             self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(html)));self.end_headers();self.wfile.write(html);return
         if not self.auth(path.startswith("/admin") or path.startswith("/api/admin")): return
-        if path=="/api/catalogue": return self.json(200,catalogue())
+        if path=="/api/catalogue":
+            data=catalogue()
+            return self.json(200,data if data["state"]=="connected" else etsy_catalogue())
         if path=="/api/account":
             v,new=self.visitor()
             with db() as c:
