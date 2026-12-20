@@ -73,7 +73,7 @@ class Preview(unittest.TestCase):
   self.assertFalse([k for k,v in Counter(parser.ids).items() if v>1])
   for element in ('collection-menu','custom-form','nav','catalogue','dialog'):self.assertIn(element,parser.ids)
   for name in ('chest','waist','hip','length','unit'): self.assertIn('name="'+name+'"',html)
-  self.assertIn('Dress without',html)
+  self.assertIn('Luxury without',html)
   self.assertIn('From our Etsy collection',html)
   for img in parser.images:
    self.assertTrue(img.get("alt"))
