@@ -1,0 +1,54 @@
+name: Sync editable website source to Render ZIP
+
+on:
+  push:
+    branches: [muhammad-jamshed-site]
+    paths:
+      - '.github/workflows/sync-website.yml'
+      - 'site-src/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: website-source-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Initialize editable source from existing production ZIP
+        if: hashFiles('site-src/index.html') == ''
+        run: |
+          set -euo pipefail
+          test -f website.zip
+          mkdir -p site-src
+          unzip -oq website.zip -d site-src
+          test -f site-src/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site-src
+          if ! git diff --cached --quiet; then
+            git commit -m "Bootstrap editable site source (production ZIP unchanged)"
+            git push
+          fi
+      - name: Repackage edited source for Render
+        if: hashFiles('site-src/index.html') != ''
+        run: |
+          set -euo pipefail
+          test -f site-src/index.html
+          rm -f website.zip
+          (cd site-src && zip -qr -X ../website.zip .)
+          unzip -tq website.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Build website.zip from editable site-src"
+            git push
+          fi
