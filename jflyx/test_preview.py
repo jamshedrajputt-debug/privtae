@@ -74,7 +74,7 @@ class Preview(unittest.TestCase):
   for element in ('collection-menu','custom-form','nav','catalogue','dialog'):self.assertIn(element,parser.ids)
   for name in ('chest','waist','hip','length','unit'): self.assertIn('name="'+name+'"',html)
   self.assertIn('Luxury without',html)
-  self.assertIn('J.FLEX / COLLECTION 01',html)
+  self.assertIn('class="campaign-caption"',html)
   for img in parser.images:
    self.assertTrue(img.get("alt"))
    if img["src"].startswith("https://"):
@@ -186,5 +186,49 @@ class Preview(unittest.TestCase):
   js=self.req('/assets/editorial.js')[1].decode()
   for expression in ("prefers-reduced-motion","clearInterval","aria-pressed","document.hidden"):self.assertIn(expression,js)
   self.assertIn(b'data-chat-prompt',self.req('/')[1])
+ def test_13_private_destinations_and_links(self):
+  from html.parser import HTMLParser
+  from urllib.parse import urlsplit
+  from collections import Counter
+  class Page(HTMLParser):
+   def __init__(self):super().__init__();self.ids=[];self.links=[];self.images=[];self.h1=0;self.view=None
+   def handle_starttag(self,t,attrs):
+    a=dict(attrs)
+    if 'id' in a:self.ids.append(a['id'])
+    if t=='a' and 'href' in a:self.links.append(a['href'])
+    if t=='img':self.images.append(a)
+    if t=='h1':self.h1+=1
+    if t=='body':self.view=a.get('data-view')
+  aliases={'/collection.html':'collection','/atelier.html':'atelier','/lookbook.html':'lookbook','/studio.html':'studio','/contact.html':'contact'}
+  pages=['/','/product.html','/account.html','/about.html','/client-care.html','/size-guide.html','/privacy.html',*aliases]
+  photos={u for p in self.req('/api/catalogue')[1]['products'] for u in p['images']}
+  targets=set()
+  for path in pages:
+   self.assertEqual(self.req(path,None)[0],401,path)
+   code,body,headers=self.req(path);self.assertEqual(code,200,path)
+   self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow');self.assertIn("frame-ancestors 'none'",headers['Content-Security-Policy'])
+   page=Page();page.feed(body.decode());self.assertEqual(page.h1,1,path)
+   self.assertFalse([x for x,n in Counter(page.ids).items() if n>1],path)
+   if path in aliases:self.assertEqual(page.view,aliases[path]);self.assertIn(aliases[path] if aliases[path]!='collection' else 'shop',page.ids)
+   for img in page.images:self.assertTrue(img.get('alt'));self.assertIn(img['src'],photos)
+   for link in page.links:
+    if link.startswith('/') and not link.startswith('//'):
+     parts=urlsplit(link);targets.add(parts.path+('?' + parts.query if parts.query else ''))
+  for path in targets:self.assertEqual(self.req(path)[0],200,path)
+  self.assertEqual(self.req('/admin.html','preview')[0],401)
+  self.assertEqual(self.req('/admin.html','admin')[0],200)
+ def test_14_contact_and_route_headers(self):
+  for path in ('/collection.html','/atelier.html','/lookbook.html','/studio.html','/contact.html'):
+   code,body,h=self.req(path)
+   auth=base64.b64encode(b'preview:test-preview-only-1234').decode()
+   req=urllib.request.Request('http://127.0.0.1:8765'+path,headers={'Authorization':'Basic '+auth},method='HEAD')
+   with urllib.request.urlopen(req) as r:self.assertEqual(r.status,200);self.assertEqual(int(r.headers['Content-Length']),len(body))
+  contact=self.req('/contact.html')[1]
+  self.assertIn(b'id="contact-form"',contact)
+  data={'name':'Preview contact','email':'contact-test@example.com','service':'Product enquiry','message':'Test request only','consent':True}
+  self.assertEqual(self.req('/api/enquiry',body={**data,'consent':False})[0],400)
+  code,res,_=self.req('/api/enquiry',body=data);self.assertEqual(code,201)
+  self.assertTrue(any(x['id']==res['reference'] for x in self.req('/api/admin/inbox','admin')[1]['enquiries']))
+  self.assertEqual(self.req('/api/admin/inbox','preview')[0],401)
 if __name__=='__main__':unittest.main(verbosity=2)
 
