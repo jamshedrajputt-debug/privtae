@@ -165,5 +165,26 @@ class Preview(unittest.TestCase):
    self.assertTrue(all(i.get('alt') for i in parser.images),path)
   css=self.req('/assets/style.css')[1].decode()
   self.assertIn('prefers-reduced-motion',css);self.assertIn('focus-visible',css)
+ def test_12_editorial_v3(self):
+  from html.parser import HTMLParser
+  class Looks(HTMLParser):
+   def __init__(self):super().__init__();self.slides=[];self.ids=[];self.links=[];self.images=[]
+   def handle_starttag(self,tag,attrs):
+    a=dict(attrs)
+    if 'id' in a:self.ids.append(a['id'])
+    if 'data-look-slide' in a:self.slides.append(('hidden' in a,a['data-look-slide']))
+    if tag=='a' and a.get('href','').startswith('/product.html?id='):self.links.append(a['href'].split('=')[1])
+    if tag=='img':self.images.append(a.get('src'))
+  parser=Looks();parser.feed(self.req('/')[1].decode())
+  self.assertEqual(parser.slides,[(False,'0'),(True,'1'),(True,'2')])
+  for control in ('announcement-toggle','look-prev','look-next','look-play','grid-compact','grid-editorial','active-filters'):
+   self.assertIn(control,parser.ids)
+  products=self.req('/api/catalogue')[1]['products']
+  self.assertTrue(set(parser.links)<=set(p['id'] for p in products))
+  self.assertTrue(set(parser.images)<=set(u for p in products for u in p['images']))
+  self.assertEqual(self.req('/assets/editorial.js',None)[0],401)
+  js=self.req('/assets/editorial.js')[1].decode()
+  for expression in ("prefers-reduced-motion","clearInterval","aria-pressed","document.hidden"):self.assertIn(expression,js)
+  self.assertIn(b'data-chat-prompt',self.req('/')[1])
 if __name__=='__main__':unittest.main(verbosity=2)
 
