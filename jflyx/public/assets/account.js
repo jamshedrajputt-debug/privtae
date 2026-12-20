@@ -1,0 +1,18 @@
+'use strict';
+const C=window.JFlexCollection,$=s=>document.querySelector(s),E=C.node;
+let products=[],data;
+const status=$('#account-status'),form=$('#account-form'),measure=$('#measure-form');
+function measureLimits(){const max=measure.elements.unit.value==='in'?118.1:300;for(const k of ['chest','waist','hip','length'])measure.elements[k].max=max}
+function showSaved(){const saved=C.get('saved');$('#saved-count').textContent=saved.length;const pieces=saved.map(id=>products.find(p=>p.id===id)).filter(Boolean);$('#saved-empty').hidden=!!pieces.length;$('#saved-grid').replaceChildren(...pieces.map(p=>C.card(p,{compact:true,changed:on=>{if(on===null){status.textContent='Wishlist update failed. Please try again.';return}showSaved()}})));$('#import-guest').hidden=!C.localGet('saved').length}
+async function render(){data=await C.init();if(!data){status.textContent='Your account could not load. Refresh and try again.';return}status.textContent='';$('#account-auth').hidden=!!data.email;$('#account-dashboard').hidden=!data.email;$('#account-subtitle').textContent=data.email||'Your wardrobe, your measurements, your atelier.';if(!data.email)return;
+ try{const d=await C.api('/api/catalogue');products=d.state==='etsy'?d.products:[]}catch{status.textContent='Collection unavailable; your account is still accessible.'}
+ showSaved();$('#request-count').textContent=data.requests.length;const list=$('#request-list');list.replaceChildren();if(!data.requests.length)list.append(E('p','No design requests yet. Submit a custom brief while signed in.'));data.requests.forEach(r=>{let d;try{d=JSON.parse(r.data)}catch{return}const card=E('article',null,'panel request-card');card.append(E('p','Reference '+r.id,'eyebrow'),E('h3',d.service),E('p',d.message),E('p','Received · '+r.created+' UTC','detail-note'));list.append(card)});
+ measure.reset();for(const [k,v] of Object.entries(data.measurements||{}))if(measure.elements[k])measure.elements[k].value=v;measureLimits();
+}
+form.onsubmit=async e=>{e.preventDefault();const feedback=form.querySelector('.feedback'),buttons=[...form.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{await C.api('/api/'+(e.submitter.value==='register'?'register':'login'),Object.fromEntries(new FormData(form)));form.reset();feedback.textContent='';await render()}catch(err){feedback.textContent=err.message}finally{buttons.forEach(b=>b.disabled=false)}};
+$('#sign-out').onclick=async()=>{try{await C.api('/api/logout',{});location.replace('/account.html')}catch(e){status.textContent=e.message}};
+$('#import-guest').onclick=async()=>{const b=$('#import-guest');b.disabled=true;try{await C.importGuest();showSaved();status.textContent='Browser wishlist imported.'}catch(e){status.textContent=e.message}finally{b.disabled=false}};
+measure.elements.unit.onchange=()=>{for(const k of ['chest','waist','hip','length'])measure.elements[k].value='';measureLimits();measure.querySelector('.feedback').textContent='Unit changed. Re-enter your measurements.'};
+measure.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(measure)),feedback=measure.querySelector('.feedback');d.consent=!!d.consent;for(const k of ['chest','waist','hip','length'])if(d[k])d[k]=Number(d[k]);try{await C.api('/api/measurements',d);feedback.textContent='Measurements saved to your preview account.'}catch(err){feedback.textContent=err.message}};
+$('#clear-measurements').onclick=async()=>{try{await C.api('/api/measurements',{clear:true});measure.reset();measureLimits();measure.querySelector('.feedback').textContent='Saved measurements cleared.'}catch(e){measure.querySelector('.feedback').textContent=e.message}};
+render();
