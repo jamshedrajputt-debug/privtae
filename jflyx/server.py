@@ -12,6 +12,7 @@ PRODUCT_IDS={p["id"] for p in PRODUCTS}
 ETSY_BYTES=json.dumps(etsy_catalogue(),ensure_ascii=False,separators=(",",":")).encode()
 ETSY_GZIP=gzip.compress(ETSY_BYTES,compresslevel=6)
 ROOT=Path(__file__).resolve().parent
+VIEWS={"/collection.html":("collection","Collection"),"/atelier.html":("atelier","Custom Atelier"),"/lookbook.html":("lookbook","Lookbook"),"/studio.html":("studio","Digital Studio"),"/contact.html":("contact","Contact")}
 DB=os.environ.get("DB_PATH",str(ROOT/"preview.sqlite3"))
 PREVIEW=os.environ.get("PREVIEW_PASSWORD","")
 ADMIN=os.environ.get("ADMIN_PASSWORD","")
@@ -63,9 +64,24 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers();self.wfile.write(b)
     def visitor(self):
         m=re.search(r"(?:^|;\s*)mjvisitor=([a-f0-9]{64})(?:;|$)",self.headers.get("Cookie",""));return (m.group(1),None) if m else (v:=secrets.token_hex(32),v)
+    def send_view(self,path,head=False):
+        view,title=VIEWS[path]
+        html=(ROOT/"public"/"index.html").read_text().replace("<body>",f'<body data-view="{view}">',1)
+        html=re.sub(r"<title>[^<]*</title>",f"<title>{title} | J.FLEX LEATHER</title>",html,count=1)
+        html=html.replace("<h1>Luxury without<br><em>limits.</em></h1>","<h2>Luxury without<br><em>limits.</em></h2>",1)
+        headings={"collection":"Shop the <em>collection.</em>","atelier":"Made for <em>you.</em>","lookbook":"A study in <em>silhouette.</em>","studio":"Beyond <em>fashion.</em>","contact":"Contact <em>J.FLEX.</em>"}
+        heading=headings[view]
+        html=html.replace(f"<h2>{heading}</h2>",f'<h1 class="view-title">{heading}</h1>',1)
+        if view=="lookbook":
+            html=html.replace(f'<h2 id="lookbook-title">{heading}</h2>',f'<h1 class="view-title" id="lookbook-title">{heading}</h1>',1)
+        html=html.replace('fetchpriority="high"','loading="lazy"')
+        payload=html.encode()
+        self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(payload)));self.end_headers()
+        if not head:self.wfile.write(payload)
     def do_HEAD(self):
         path=urlsplit(self.path).path
         if self.auth(path.startswith("/admin") or path.startswith("/api/admin")):
+            if path in VIEWS:return self.send_view(path,head=True)
             if path=="/":self.path="/index.html"
             if not Path(self.translate_path(self.path)).is_file():self.send_error(404);return
             super().do_HEAD()
@@ -104,6 +120,7 @@ class Handler(SimpleHTTPRequestHandler):
             with db() as c:
                 return self.json(200,{k:[dict(x) for x in c.execute(q)] for k,q in {"messages":"SELECT * FROM messages ORDER BY id DESC LIMIT 300","enquiries":"SELECT * FROM enquiries ORDER BY created DESC LIMIT 100","bookings":"SELECT * FROM bookings ORDER BY slot LIMIT 100"}.items()})
         if path.startswith("/api/"): return self.json(404,{"error":"Not found"})
+        if path in VIEWS:return self.send_view(path)
         # Serve only regular public files; never enumerate directories.
         if path=="/": self.path="/index.html"
         target=Path(self.translate_path(self.path))
