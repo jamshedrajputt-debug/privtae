@@ -1,5 +1,5 @@
 """Isolated authenticated V3 preview. No production services or credentials."""
-import os, json, sqlite3, secrets, hmac, base64, time, threading, re, smtplib, ssl
+import os, json, sqlite3, secrets, hmac, base64, time, threading, re, smtplib, ssl, gzip
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
@@ -7,7 +7,10 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, parse_qs
 import hashlib
 from shopify_adapter import catalogue, checkout
-from etsy_catalogue import etsy_catalogue
+from etsy_catalogue import etsy_catalogue, PRODUCTS
+PRODUCT_IDS={p["id"] for p in PRODUCTS}
+ETSY_BYTES=json.dumps(etsy_catalogue(),ensure_ascii=False,separators=(",",":")).encode()
+ETSY_GZIP=gzip.compress(ETSY_BYTES,compresslevel=6)
 ROOT=Path(__file__).resolve().parent
 DB=os.environ.get("DB_PATH",str(ROOT/"preview.sqlite3"))
 PREVIEW=os.environ.get("PREVIEW_PASSWORD","")
@@ -22,6 +25,8 @@ with db() as c:
     CREATE TABLE IF NOT EXISTS accounts(email TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(visitor TEXT PRIMARY KEY,email TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS account_requests(email TEXT NOT NULL,ref TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS wishlist(email TEXT NOT NULL, product_id TEXT NOT NULL, PRIMARY KEY(email,product_id));
+    CREATE TABLE IF NOT EXISTS measurements(email TEXT PRIMARY KEY, data TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS bookings(slot TEXT PRIMARY KEY,name TEXT NOT NULL,email TEXT NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP);""")
 def slots():
     now=datetime.now(timezone.utc); return [(now+timedelta(days=d)).strftime("%Y-%m-%d")+f"T{h:02d}:00:00Z" for d in range(1,15) if (now+timedelta(days=d)).weekday()<5 for h in (10,14,16)]
@@ -59,7 +64,11 @@ class Handler(SimpleHTTPRequestHandler):
     def visitor(self):
         m=re.search(r"(?:^|;\s*)mjvisitor=([a-f0-9]{64})(?:;|$)",self.headers.get("Cookie",""));return (m.group(1),None) if m else (v:=secrets.token_hex(32),v)
     def do_HEAD(self):
-        if self.auth(self.path.startswith("/admin")): super().do_HEAD()
+        path=urlsplit(self.path).path
+        if self.auth(path.startswith("/admin") or path.startswith("/api/admin")):
+            if path=="/":self.path="/index.html"
+            if not Path(self.translate_path(self.path)).is_file():self.send_error(404);return
+            super().do_HEAD()
     def do_GET(self):
         path=urlsplit(self.path).path
         if path=="/healthz": return self.json(200,{"ok":True})
@@ -69,16 +78,24 @@ class Handler(SimpleHTTPRequestHandler):
         if not self.auth(path.startswith("/admin") or path.startswith("/api/admin")): return
         if path=="/api/catalogue":
             data=catalogue()
-            return self.json(200,data if data["state"]=="connected" else etsy_catalogue())
+            if data["state"]=="connected":return self.json(200,data)
+            enc=[x.strip() for x in self.headers.get("Accept-Encoding","").lower().split(",")]
+            compressed=any(x.split(";")[0].strip()=="gzip" and not re.search(r";\s*q=0(?:\.0+)?(?:;|$)",x) for x in enc)
+            payload=ETSY_GZIP if compressed else ETSY_BYTES
+            self.send_response(200);self.send_header("Content-Type","application/json; charset=utf-8");self.send_header("Vary","Accept-Encoding");self.send_header("Content-Length",str(len(payload)))
+            if compressed:self.send_header("Content-Encoding","gzip")
+            self.end_headers();self.wfile.write(payload);return
         if path=="/api/account":
             v,new=self.visitor()
             with db() as c:
                 user=c.execute("SELECT email FROM sessions WHERE visitor=?",(v,)).fetchone()
                 records=[] if not user else [dict(r) for r in c.execute("SELECT e.id,e.data,e.created FROM enquiries e JOIN account_requests a ON e.id=a.ref WHERE a.email=? ORDER BY e.created DESC",(user[0],))]
-            return self.json(200,{"email":user[0] if user else None,"requests":records},new)
+                saved=[] if not user else [r[0] for r in c.execute("SELECT product_id FROM wishlist WHERE email=? ORDER BY rowid DESC",(user[0],))]
+                measurements=None if not user else c.execute("SELECT data FROM measurements WHERE email=?",(user[0],)).fetchone()
+                return self.json(200,{"email":user[0] if user else None,"requests":records,"saved":saved,"measurements":json.loads(measurements[0]) if measurements else {}},new)
         if path=="/api/chat":
             v,new=self.visitor()
-            with db() as c: rows=c.execute("SELECT role,text,created FROM messages WHERE visitor=? ORDER BY id LIMIT 300",(v,)).fetchall()
+            with db() as c: rows=c.execute("SELECT role,text,created FROM (SELECT id,role,text,created FROM messages WHERE visitor=? ORDER BY id DESC LIMIT 300) ORDER BY id",(v,)).fetchall()
             return self.json(200,{"messages":[dict(x) for x in rows]},new)
         if path=="/api/slots":
             with db() as c: taken={r[0] for r in c.execute("SELECT slot FROM bookings")}
@@ -138,13 +155,40 @@ class Handler(SimpleHTTPRequestHandler):
                         salt=row[0] if row else "0"*32
                         hashed=hashlib.scrypt(password.encode(),salt=bytes.fromhex(salt),n=16384,r=8,p=1).hex()
                         if not row or not hmac.compare_digest(row[1],hashed):return self.json(401,{"error":"Incorrect email or password"})
-                    c.execute("DELETE FROM sessions WHERE visitor=?",(v,))
-                    v=secrets.token_hex(32);c.execute("INSERT INTO sessions VALUES(?,?)",(v,email))
+                    old=c.execute("SELECT email FROM sessions WHERE visitor=?",(v,)).fetchone();c.execute("DELETE FROM sessions WHERE visitor=?",(v,))
+                    previous=v;v=secrets.token_hex(32);c.execute("INSERT INTO sessions VALUES(?,?)",(v,email))
+                    if not old or old[0]==email:c.execute("UPDATE messages SET visitor=? WHERE visitor=?",(v,previous))
                 return self.json(200,{"ok":True},v)
             if path=="/api/logout":
                 v,_=self.visitor()
                 with db() as c:c.execute("DELETE FROM sessions WHERE visitor=?",(v,))
                 return self.json(200,{"ok":True},secrets.token_hex(32))
+            if path in ("/api/wishlist","/api/measurements"):
+                v,_=self.visitor()
+                with db() as c:
+                    user=c.execute("SELECT email FROM sessions WHERE visitor=?",(v,)).fetchone()
+                    if not user:return self.json(401,{"error":"Sign in to save to your account."})
+                    email=user[0]
+                    if path=="/api/wishlist":
+                        pid=field("id",30)
+                        if pid not in PRODUCT_IDS or type(d.get("saved")) is not bool:raise ValueError()
+                        if d["saved"]:c.execute("INSERT OR IGNORE INTO wishlist(email,product_id) VALUES(?,?)",(email,pid))
+                        else:c.execute("DELETE FROM wishlist WHERE email=? AND product_id=?",(email,pid))
+                        return self.json(200,{"saved":d["saved"]})
+                    if d.get("clear") is True:
+                        c.execute("DELETE FROM measurements WHERE email=?",(email,))
+                        return self.json(200,{"measurements":{}})
+                    unit=field("unit",2)
+                    if unit not in ("cm","in") or d.get("consent") is not True:raise ValueError()
+                    measurements={"unit":unit}
+                    for k in ("chest","waist","hip","length"):
+                        value=d.get(k)
+                        if value is None or value=="":continue
+                        if type(value) not in (float,int) or not 1<=value<=(300 if unit=="cm" else 118.1):raise ValueError()
+                        measurements[k]=round(value,1)
+                    if len(measurements)==1:raise ValueError()
+                    c.execute("INSERT INTO measurements VALUES(?,?) ON CONFLICT(email) DO UPDATE SET data=excluded.data",(email,json.dumps(measurements)))
+                    return self.json(200,{"measurements":measurements})
             if path=="/api/checkout":
                 lines=d.get("lines")
                 if not isinstance(lines,list) or not 1<=len(lines)<=30:raise ValueError()
