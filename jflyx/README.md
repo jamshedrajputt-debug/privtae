@@ -26,3 +26,11 @@ Run `python test_preview.py` for API, authorization, account isolation, measurem
 3. NET-A-PORTER and AllSaints shopping benchmark: alternate catalogue density, active filter removal, photographic search, mobile touch gallery and keyboard arrow controls.
 4. Client services: useful concierge templates that fill the draft without sending; account shortcuts, measurement guidance and saved-measurement status.
 5. Regression: checked source references for genuine catalog images, unique markup IDs, protected routes, keyboard/readability styling and reduced motion, added editorial controls test. No production deployment or integrations fabricated. Automated responsive browser suite remains dependent on installed Chromium.
+
+## Five-pass house redesign (December 20, 2026)
+
+The preview adds independent authenticated collection, atelier, lookbook, studio and contact views through the shared frontend, plus dedicated story, client care, size guide and preview privacy pages. Existing legacy anchors and catalogue data remain available. The home places the wardrobe earlier; the default editorial ordering uses five known listing IDs, not invented new arrivals. The product cards expose original titles, genuine prices, variant hints, wishlist and quick view. Actual variants and purchase confirmation remain on Etsy. The account and admin inbox were restyled without changing their access rules.
+
+Benchmark references: Saint Laurent UK leather collection (density controls and restrained product naming), AllSaints leather sizing guidance (fit information), and NET-A-PORTER leather product pages (size/fit and delivery detail separation). These are functional design benchmarks, not copies of their interfaces, products or photographs.
+
+Each of five passes was checked with the local API/markup suite; the fifth adds protected-route/link/photo/header tests and contact-to-inbox verification. The actual mobile browser suite remains unavailable where the installed Chromium launcher lacks a binary; validate real photos and responsive behavior in an available browser. No production change, no fabricated product images, no real checkout or Shopify connection.
