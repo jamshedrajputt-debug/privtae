@@ -1,0 +1,181 @@
+"""Isolated authenticated V3 preview. No production services or credentials."""
+import os, json, sqlite3, secrets, hmac, base64, time, threading, re, smtplib, ssl
+from pathlib import Path
+from datetime import datetime, timedelta, timezone
+from email.message import EmailMessage
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from urllib.parse import urlsplit, parse_qs
+import hashlib
+from shopify_adapter import catalogue, checkout
+ROOT=Path(__file__).resolve().parent
+DB=os.environ.get("DB_PATH",str(ROOT/"preview.sqlite3"))
+PREVIEW=os.environ.get("PREVIEW_PASSWORD","")
+ADMIN=os.environ.get("ADMIN_PASSWORD","")
+if min(len(PREVIEW),len(ADMIN))<16 or PREVIEW==ADMIN:
+    raise SystemExit("Set separate PREVIEW_PASSWORD and ADMIN_PASSWORD (min 16 characters).")
+def db():
+    c=sqlite3.connect(DB,timeout=10); c.row_factory=sqlite3.Row; return c
+with db() as c:
+    c.executescript("""CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY,visitor TEXT NOT NULL,role TEXT NOT NULL,text TEXT NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP);
+    CREATE TABLE IF NOT EXISTS enquiries(id TEXT PRIMARY KEY,data TEXT NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP);
+    CREATE TABLE IF NOT EXISTS accounts(email TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS sessions(visitor TEXT PRIMARY KEY,email TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS account_requests(email TEXT NOT NULL,ref TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS bookings(slot TEXT PRIMARY KEY,name TEXT NOT NULL,email TEXT NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP);""")
+def slots():
+    now=datetime.now(timezone.utc); return [(now+timedelta(days=d)).strftime("%Y-%m-%d")+f"T{h:02d}:00:00Z" for d in range(1,15) if (now+timedelta(days=d)).weekday()<5 for h in (10,14,16)]
+def notify(subject, body):
+    # Optional email to configured owner only; stored inbox is independent of SMTP.
+    host=os.getenv("SMTP_HOST"); recipient=os.getenv("OWNER_EMAIL")
+    if not host or not recipient: return False
+    try:
+        m=EmailMessage();m["Subject"]=subject;m["From"]=os.environ["SMTP_FROM"];m["To"]=recipient;m.set_content(body)
+        with smtplib.SMTP_SSL(host,int(os.getenv("SMTP_PORT","465")),timeout=5,context=ssl.create_default_context()) as s:
+            s.login(os.environ["SMTP_USER"],os.environ["SMTP_PASSWORD"]);s.send_message(m)
+        return True
+    except Exception: return False
+limits={}; lock=threading.Lock()
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT/"public"),**kw)
+    def log_message(self,fmt,*args): pass
+    def end_headers(self):
+        self.send_header("Cache-Control","no-store");self.send_header("X-Robots-Tag","noindex, nofollow");self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","DENY");self.send_header("Referrer-Policy","no-referrer");self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' data: https://cdn.shopify.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+        super().end_headers()
+    def auth(self,admin=False):
+        if not admin:
+            match=re.search(r"(?:^|;\s*)jflyxpreview=([a-f0-9]{64})(?:;|$)",self.headers.get("Cookie",""))
+            if match and hmac.compare_digest(match[1],hmac.new(PREVIEW.encode(),b"jflyx-preview",hashlib.sha256).hexdigest()):return True
+        try:
+            raw=base64.b64decode(self.headers.get("Authorization","").removeprefix("Basic "),validate=True).decode();u,p=raw.split(":",1)
+            if u=="admin" and hmac.compare_digest(p,ADMIN): return True
+            if not admin and u=="preview" and hmac.compare_digest(p,PREVIEW): return True
+        except Exception: pass
+        self.send_response(401);self.send_header("WWW-Authenticate",'Basic realm="J.FLYX admin" ' if admin else 'Basic realm="J.FLYX private preview"');self.end_headers();return False
+    def json(self,status,data,cookie=None):
+        b=json.dumps(data,ensure_ascii=False).encode();self.send_response(status);self.send_header("Content-Type","application/json; charset=utf-8");self.send_header("Content-Length",str(len(b)))
+        if cookie: self.send_header("Set-Cookie",f"mjvisitor={cookie}; Path=/; HttpOnly; SameSite=Strict"+("; Secure" if os.getenv("HTTPS_ONLY")=="1" else ""))
+        self.end_headers();self.wfile.write(b)
+    def visitor(self):
+        m=re.search(r"(?:^|;\s*)mjvisitor=([a-f0-9]{64})(?:;|$)",self.headers.get("Cookie",""));return (m.group(1),None) if m else (v:=secrets.token_hex(32),v)
+    def do_HEAD(self):
+        if self.auth(self.path.startswith("/admin")): super().do_HEAD()
+    def do_GET(self):
+        path=urlsplit(self.path).path
+        if path=="/healthz": return self.json(200,{"ok":True})
+        if path=="/preview-login":
+            html=b"""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>J.FLYX private preview</title><style>body{background:#111;color:#d7bd8b;font:18px Arial;padding:10vw;max-width:500px;margin:auto}input,button{display:block;margin:16px 0;padding:14px;max-width:100%;font:inherit}button{background:#d7bd8b;border:0}</style><h1>J.FLYX LEATHER</h1><p>Private preview access</p><form method=post><label>Preview password<input name=password type=password required autocomplete=current-password></label><button>Enter preview</button></form></html>"""
+            self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(html)));self.end_headers();self.wfile.write(html);return
+        if not self.auth(path.startswith("/admin") or path.startswith("/api/admin")): return
+        if path=="/api/catalogue": return self.json(200,catalogue())
+        if path=="/api/account":
+            v,new=self.visitor()
+            with db() as c:
+                user=c.execute("SELECT email FROM sessions WHERE visitor=?",(v,)).fetchone()
+                records=[] if not user else [dict(r) for r in c.execute("SELECT e.id,e.data,e.created FROM enquiries e JOIN account_requests a ON e.id=a.ref WHERE a.email=? ORDER BY e.created DESC",(user[0],))]
+            return self.json(200,{"email":user[0] if user else None,"requests":records},new)
+        if path=="/api/chat":
+            v,new=self.visitor()
+            with db() as c: rows=c.execute("SELECT role,text,created FROM messages WHERE visitor=? ORDER BY id LIMIT 300",(v,)).fetchall()
+            return self.json(200,{"messages":[dict(x) for x in rows]},new)
+        if path=="/api/slots":
+            with db() as c: taken={r[0] for r in c.execute("SELECT slot FROM bookings")}
+            return self.json(200,{"slots":[s for s in slots() if s not in taken]})
+        if path=="/api/admin/inbox":
+            with db() as c:
+                return self.json(200,{k:[dict(x) for x in c.execute(q)] for k,q in {"messages":"SELECT * FROM messages ORDER BY id DESC LIMIT 300","enquiries":"SELECT * FROM enquiries ORDER BY created DESC LIMIT 100","bookings":"SELECT * FROM bookings ORDER BY slot LIMIT 100"}.items()})
+        if path.startswith("/api/"): return self.json(404,{"error":"Not found"})
+        # Serve only regular public files; never enumerate directories.
+        if path=="/": self.path="/index.html"
+        target=Path(self.translate_path(self.path))
+        if not target.is_file(): return self.json(404,{"error":"Not found"})
+        super().do_GET()
+    def do_POST(self):
+        path=urlsplit(self.path).path; admin=path.startswith("/api/admin")
+        if path=="/preview-login":
+            if self.headers.get("Sec-Fetch-Site")=="cross-site":return self.json(403,{"error":"Invalid origin"})
+            with lock:
+                now=time.monotonic();key="login:"+self.client_address[0];prior=[x for x in limits.get(key,[]) if now-x<60]
+                if len(prior)>=10:return self.json(429,{"error":"Try later"})
+                limits[key]=prior+[now]
+            try:
+                n=int(self.headers.get("Content-Length",0))
+                if not 0<n<1024:raise ValueError()
+                pw=parse_qs(self.rfile.read(n).decode()).get("password",[""])[0]
+                if not hmac.compare_digest(pw,PREVIEW):return self.json(401,{"error":"Incorrect preview password"})
+                token=hmac.new(PREVIEW.encode(),b"jflyx-preview",hashlib.sha256).hexdigest()
+                self.send_response(303);self.send_header("Location","/");self.send_header("Set-Cookie",f"jflyxpreview={token}; Path=/; HttpOnly; SameSite=Strict"+("; Secure" if os.getenv("HTTPS_ONLY")=="1" else ""));self.end_headers();return
+            except Exception:return self.json(400,{"error":"Invalid login"})
+        if not self.auth(admin): return
+        if self.headers.get("X-MJ-Request")!="1" or self.headers.get("Sec-Fetch-Site")=="cross-site": return self.json(403,{"error":"Invalid request origin"})
+        with lock:
+            now=time.monotonic(); key=self.client_address[0]
+            prior=[x for x in limits.get(key,[]) if now-x<60]
+            if len(prior)>=60: return self.json(429,{"error":"Please wait before trying again."})
+            limits[key]=prior+[now]
+        try:
+            length=int(self.headers.get("Content-Length",0))
+            if not 0<length<=16000: raise ValueError()
+            d=json.loads(self.rfile.read(length))
+            if not isinstance(d,dict): raise ValueError()
+            def field(k,maxlen,required=True):
+                v=d.get(k,"")
+                if not isinstance(v,str) or len(v)>maxlen or (required and not v.strip()): raise ValueError()
+                return v.strip()
+            if path in ("/api/register","/api/login"):
+                email=field("email",150).lower(); password=field("password",128)
+                if len(password)<12 or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+",email):raise ValueError()
+                v,new=self.visitor()
+                with db() as c:
+                    row=c.execute("SELECT salt,hash FROM accounts WHERE email=?",(email,)).fetchone()
+                    if path=="/api/register":
+                        if row:return self.json(409,{"error":"Account already exists. Sign in."})
+                        salt=secrets.token_hex(16);hashed=hashlib.scrypt(password.encode(),salt=bytes.fromhex(salt),n=16384,r=8,p=1).hex()
+                        c.execute("INSERT INTO accounts VALUES(?,?,?)",(email,salt,hashed))
+                    else:
+                        salt=row[0] if row else "0"*32
+                        hashed=hashlib.scrypt(password.encode(),salt=bytes.fromhex(salt),n=16384,r=8,p=1).hex()
+                        if not row or not hmac.compare_digest(row[1],hashed):return self.json(401,{"error":"Incorrect email or password"})
+                    c.execute("DELETE FROM sessions WHERE visitor=?",(v,))
+                    v=secrets.token_hex(32);c.execute("INSERT INTO sessions VALUES(?,?)",(v,email))
+                return self.json(200,{"ok":True},v)
+            if path=="/api/logout":
+                v,_=self.visitor()
+                with db() as c:c.execute("DELETE FROM sessions WHERE visitor=?",(v,))
+                return self.json(200,{"ok":True},secrets.token_hex(32))
+            if path=="/api/checkout":
+                lines=d.get("lines")
+                if not isinstance(lines,list) or not 1<=len(lines)<=30:raise ValueError()
+                for line in lines:
+                    if not isinstance(line,dict) or not re.fullmatch(r"gid://shopify/ProductVariant/\d+",str(line.get("merchandiseId",""))) or type(line.get("quantity")) is not int or not 1<=line["quantity"]<=20:raise ValueError()
+                try:return self.json(200,{"url":checkout(lines)})
+                except Exception:return self.json(503,{"error":"Shopify checkout is not available in this preview."})
+            if path=="/api/chat" or path=="/api/admin/reply":
+                v,new=self.visitor() if not admin else (field("visitor",64),None)
+                msg=field("message",1500)
+                with db() as c:
+                    if admin and not c.execute("SELECT 1 FROM messages WHERE visitor=?",(v,)).fetchone(): return self.json(404,{"error":"Conversation not found"})
+                    c.execute("INSERT INTO messages(visitor,role,text) VALUES(?,?,?)",(v,"admin" if admin else "visitor",msg))
+                return self.json(201,{"ok":True},new)
+            if path=="/api/enquiry":
+                if d.get("honey") or d.get("consent") is not True: raise ValueError()
+                data={k:field(k,n,k in ("name","email","service","message")) for k,n in {"name":90,"email":150,"service":120,"timeline":100,"budget":100,"website":500,"message":3000}.items()}
+                if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+",data["email"]): raise ValueError()
+                ref=secrets.token_hex(6)
+                v,new=self.visitor()
+                with db() as c:
+                    c.execute("INSERT INTO enquiries(id,data) VALUES(?,?)",(ref,json.dumps(data)))
+                    user=c.execute("SELECT email FROM sessions WHERE visitor=?",(v,)).fetchone()
+                    if user:c.execute("INSERT INTO account_requests VALUES(?,?)",(user[0],ref))
+                sent=notify("V3 preview enquiry "+ref,json.dumps(data,indent=2));return self.json(201,{"ok":True,"reference":ref,"email_notified":sent},new)
+            if path=="/api/book":
+                if d.get("consent") is not True: raise ValueError()
+                slot=field("slot",30);name=field("name",90);email=field("email",150)
+                if slot not in slots() or not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+",email): raise ValueError()
+                try:
+                    with db() as c: c.execute("INSERT INTO bookings(slot,name,email) VALUES(?,?,?)",(slot,name,email))
+                except sqlite3.IntegrityError: return self.json(409,{"error":"Slot already reserved."})
+                sent=notify("V3 preview consultation request",f"{slot}\n{name}\n{email}");return self.json(201,{"ok":True,"email_notified":sent})
+            if path=="/api/analytics": return self.json(200,{"ok":True,"stored":False})
+            return self.json(404,{"error":"Not found"})
+        except (ValueError,KeyError,TypeError): return self.json(400,{"error":"Check your details and try again."})
+if __name__=="__main__": ThreadingHTTPServer((os.getenv("HOST","127.0.0.1"),int(os.getenv("PORT","8000"))),Handler).serve_forever()

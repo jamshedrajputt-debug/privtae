@@ -1,0 +1,70 @@
+# J.FLYX V1 — 60-site public-entry audit
+
+20 December 2026. Method: requested each official root via web retrieval; observed returned text (including redirects/locale choices). This is a public entry-point discovery audit, not a checkout, visual, performance, accessibility or authenticated test of competitors. Five root requests were inaccessible. Two page shells revealed limited content; location selectors are partial observations. No competitor visuals or assets copied.
+
+| # | Source | Observation / decision |
+|---|---|---|
+| 1 | [gucci.com](https://www.gucci.com) | Country selector; add market choice later, avoid blocking entry. |
+| 2 | [dior.com](https://www.dior.com) | Language and market selection; separate localization from content. |
+| 3 | [prada.com](https://www.prada.com) | Market confirmation and delivery/returns messaging; show only verified policy. |
+| 4 | [versace.com](https://www.versace.com) | Cart-loss warning on region switch; preserve or warn about bag state. |
+| 5 | [louisvuitton.com](https://www.louisvuitton.com) | Regional dispatch; future Shopify Markets mapping. |
+| 6 | [chanel.com](https://www.chanel.com) | Search, account, wishlist and bag; keep navigation compact. |
+| 7 | [hermes.com](https://www.hermes.com) | Narrative-led collection discovery; introduce editorial hero. |
+| 8 | [ysl.com](https://www.ysl.com) | Collections organized by named lines; use clear category hierarchy. |
+| 9 | [balenciaga.com](https://www.balenciaga.com) | Client service and sign-in visible; maintain concierge access. |
+| 10 | [burberry.com](https://www.burberry.com) | Country selector; only a partial view, location flow observed. |
+| 11 | [allsaints.com](https://www.allsaints.com) | Men/women segmentation and delivery info; preserve simple collection discovery. |
+| 12 | [schottnyc.com](https://www.schottnyc.com) | Jacket-specific categories and accessible skip link; use leather navigation. |
+| 13 | [belstaff.com](https://www.belstaff.com) | Outerwear and clothing grouped; distinguish category paths. |
+| 14 | [thejacketmaker.com](https://www.thejacketmaker.com) | Custom leather proposition and currency selector; prioritize custom brief and later Markets. |
+| 15 | [aeroleatherclothing.com](https://www.aeroleatherclothing.com) | Search, basket and contact utilities; keep client help discoverable. |
+| 16 | [vansonleathers.com](https://www.vansonleathers.com) | Activity-specific product taxonomy; organize around real clothing type. |
+| 17 | [wilsonsleather.com](https://www.wilsonsleather.com) | Separate women/men and clear shipping info; avoid invented delivery terms. |
+| 18 | [bodaskins.com](https://www.bodaskins.com) | Leather-focused positioning and payment/arrival information; no unverified payment claims. |
+| 19 | [dainese.com](https://www.dainese.com) | Shipping-country selector only; make destination explicit on enquiries. |
+| 20 | [lewisleathers.com](https://www.lewisleathers.com) | Account, search and new arrivals; accord returning customers their own dashboard. |
+| 21 | [zara.com](https://www.zara.com) | Market links only; regional readiness needed. |
+| 22 | [mango.com](https://www.mango.com) | Search, login, wishlist and cart; utility header. |
+| 23 | [cos.com](https://www.cos.com) | Country/currency/language selector; actual Shopify Markets needed. |
+| 24 | [massimodutti.com](https://www.massimodutti.com) | Editorial lookbooks plus detailed taxonomy; separate concept imagery from products. |
+| 25 | [reiss.com](https://www.reiss.com) | Occasion campaign, new arrivals and wishlist; use simple fashion-first sections. |
+| 26 | [hugoboss.com](https://www.hugoboss.com) | Login and shipping info alongside segmented catalogue; support customer accounts. |
+| 27 | [ralphlauren.com](https://www.ralphlauren.com) | Regional delivery and returns notices; no promises until confirmed. |
+| 28 | [armani.com](https://www.armani.com) | Fashion/lifestyle and account opening message; keep brand concise. |
+| 29 | [diesel.com](https://www.diesel.com) | Country selector only; later market support. |
+| 30 | [calvinklein.com](https://www.calvinklein.com) | Blocked at root; no observation. |
+| 31 | [houseofcb.com](https://www.houseofcb.com) | Blocked at root; no observation. |
+| 32 | [ohpolly.com](https://www.ohpolly.com) | Rewards, rental and pre-loved navigation; avoid extra offerings until real. |
+| 33 | [meshki.com](https://www.meshki.com) | New arrivals, back-in-stock and pre-order groups; only when actual catalogue supports them. |
+| 34 | [clubllondon.com](https://www.clubllondon.com) | Blocked at root; no observation. |
+| 35 | [revolve.com](https://www.revolve.com) | Help/contact and chat unavailable notice; communicate genuine concierge status. |
+| 36 | [ratandboa.com](https://www.ratandboa.com) | Page shell only; exclusive-online title, no interaction verified. |
+| 37 | [self-portrait.com](https://www.self-portrait.com) | Shop-focused menu and ready-to-wear positioning; fashion first. |
+| 38 | [karenmillen.com](https://www.karenmillen.com) | Photo-based search affordance; defer image search until implemented. |
+| 39 | [nadinemerabi.com](https://www.nadinemerabi.com) | Dress-led categories and delivery cutoff; avoid fabricated shipping. |
+| 40 | [wolfandbadger.com](https://www.wolfandbadger.com) | Independent designer positioning and tracked-delivery notices; publish only verified fulfillment. |
+| 41 | [farfetch.com](https://www.farfetch.com) | Blocked at root; no observation. |
+| 42 | [ssense.com](https://www.ssense.com) | Blocked at root; no observation. |
+| 43 | [mytheresa.com](https://www.mytheresa.com) | Women/men/kids audience segmentation; only include planned clothing categories. |
+| 44 | [net-a-porter.com](https://www.net-a-porter.com) | Shipping and extended return notices; future verified care policies. |
+| 45 | [mrporter.com](https://www.mrporter.com) | Seasonal editorial entry + delivery notices; frame collection direction. |
+| 46 | [harrods.com](https://www.harrods.com) | Wishlist, bag, womenswear taxonomy; accessible bag workflow. |
+| 47 | [selfridges.com](https://www.selfridges.com) | Search and recent searches; provide text catalogue search. |
+| 48 | [nordstrom.com](https://www.nordstrom.com) | Product/brand search and location setting; make search prominent. |
+| 49 | [asos.com](https://www.asos.com) | Accessibility entry and help; keyboard support and concise client care. |
+| 50 | [endclothing.com](https://www.endclothing.com) | New collections and shipping notice; prioritize collection discovery. |
+| 51 | [christianlouboutin.com](https://www.christianlouboutin.com) | Page returned stylesheet shell; luxury footwear positioning from page title only. |
+| 52 | [jimmychoo.com](https://www.jimmychoo.com) | Nested gift browsing; avoid overcomplicated menu. |
+| 53 | [drmartens.com](https://www.drmartens.com) | Shipping country selector; regional support only after configuration. |
+| 54 | [stevemadden.com](https://www.stevemadden.com) | Empty-cart state, discount and login controls; clear bag state. |
+| 55 | [aldoshoes.com](https://www.aldoshoes.com) | Track order, account, currency and shopping bag; don't imply live orders. |
+| 56 | [stuartweitzman.com](https://www.stuartweitzman.com) | Promotional terms visible; only real offers after launch. |
+| 57 | [clarks.com](https://www.clarks.com) | Tracking, FAQs, menus and search; client information clear. |
+| 58 | [timberland.com](https://www.timberland.com) | Account, cart, categories and assistance; genuine concierge. |
+| 59 | [nike.com](https://www.nike.com) | Customisation entry and trending search; prioritize atelier request. |
+| 60 | [adidas.com](https://www.adidas.com) | Account, order/returns navigation and empty cart; clear account and bag UX. |
+
+## Applied patterns
+Fashion-first hero and category discovery; direct atelier workflow; honest catalogue/empty bag; compact customer utilities; accessible navigation; real preview inbox, secondary studio. Future: Shopify Markets, verified stock, price, returns, checkout, and order tracking. No claim of outperforming benchmarks without comparative testing.
+
