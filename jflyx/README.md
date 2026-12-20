@@ -18,3 +18,11 @@ One consolidated responsive stylesheet, separate editorial text and photographs,
 My J.FLEX is a dedicated account page. Guest wishlist stays in the browser; the signed-in wishlist is saved server-side and isolated per account. Import guest items explicitly. Optional measurements can be saved, cleared, or copied to an atelier enquiry. Requests are associated with the signed-in session. Use test information only: this preview uses local SQLite and the free Render filesystem may reset. No live orders, customer email verification, Shopify checkout or stock updates have been activated. Concierge retains its real admin inbox; it does not promise immediate replies.
 
 Run `python test_preview.py` for API, authorization, account isolation, measurement validation, catalogue compression and static markup checks. Run `python browser_test.py` with Playwright and a real installed Chromium (set CHROMIUM_PATH if needed). In the edit environment, the Chromium shell wrapper existed but its executable was missing, so the automated viewport suite could not launch. The browser test deliberately aborts external image downloads, so it is not a live-image availability test.
+
+
+## Five-round editorial refinement
+1. Saint Laurent-inspired focus on original campaign-led identity: controllable announcement rotation and restrained translucent navigation.
+2. LOEWE/Burberry editorial storytelling benchmark: interactive three-look still-photo slideshow (not filmed footage), asymmetric photography, original catalogue links, pause/manual controls.
+3. NET-A-PORTER and AllSaints shopping benchmark: alternate catalogue density, active filter removal, photographic search, mobile touch gallery and keyboard arrow controls.
+4. Client services: useful concierge templates that fill the draft without sending; account shortcuts, measurement guidance and saved-measurement status.
+5. Regression: checked source references for genuine catalog images, unique markup IDs, protected routes, keyboard/readability styling and reduced motion, added editorial controls test. No production deployment or integrations fabricated. Automated responsive browser suite remains dependent on installed Chromium.
