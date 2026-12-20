@@ -57,4 +57,28 @@ class Preview(unittest.TestCase):
   self.assertEqual(self.req('/api/account',cookie=cookie)[1]['email'],None)
   self.assertEqual(self.req('/api/login',body={**d,'password':'incorrect-password'})[0],401)
   self.assertEqual(self.req('/api/login',body=d)[0],200)
+ def test_07_editorial_assets_and_measurements(self):
+  from html.parser import HTMLParser
+  from collections import Counter
+  class Markup(HTMLParser):
+   def __init__(self): super().__init__();self.ids=[];self.images=[]
+   def handle_starttag(self,tag,attrs):
+    a=dict(attrs)
+    if "id" in a:self.ids.append(a["id"])
+    if tag=="img":self.images.append(a)
+  status,html,h=self.req('/');self.assertEqual(status,200);html=html.decode()
+  parser=Markup();parser.feed(html)
+  self.assertFalse([k for k,v in Counter(parser.ids).items() if v>1])
+  for element in ('collection-menu','custom-form','nav','catalogue','dialog'):self.assertIn(element,parser.ids)
+  for name in ('chest','waist','hip','length','unit'): self.assertIn('name="'+name+'"',html)
+  self.assertIn('Dress without',html)
+  self.assertIn('Editorial concepts',html)
+  for img in parser.images:
+   self.assertTrue(img.get("alt"));self.assertEqual(self.req(img["src"])[0],200);self.assertEqual(self.req(img["src"],None)[0],401)
+  self.assertEqual(self.req('/assets/app.js')[0],200)
+  self.assertEqual(self.req('/assets/style.css')[0],200)
+  d={'name':'Custom test','email':'test@example.com','service':'Leather jacket','message':'Optional measurements — chest: 100 cm; waist: 84 cm','consent':True}
+  code,data,_=self.req('/api/enquiry',body=d);self.assertEqual(code,201)
+  enquiries=self.req('/api/admin/inbox','admin')[1]['enquiries']
+  entry=next(e for e in enquiries if e['id']==data['reference']);self.assertIn('chest: 100 cm',entry['data'])
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -14,7 +14,9 @@ with tempfile.TemporaryDirectory() as tmp:
     page.get_by_text('The collection is in preparation.').wait_for()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),width
     if width<721:
-     page.get_by_role('button',name='Menu',exact=True).click();assert page.locator('#nav').is_visible();page.get_by_role('button',name='Menu',exact=True).click()
+     page.get_by_role('button',name='Menu',exact=True).click();assert page.locator('#nav').is_visible()
+    page.locator('#collection-menu summary').click();assert page.locator('.mega-panel').is_visible();page.keyboard.press('Escape');assert not page.locator('.mega-panel').is_visible()
+    if width<721:page.get_by_role('button',name='Menu',exact=True).click()
     page.get_by_role('button',name='Search catalogue').click();assert page.get_by_text('Catalogue is not yet available.').is_visible();page.get_by_role('button',name='Close dialog').click()
     page.get_by_role('button',name='Account',exact=True).click();page.locator('#account-form').wait_for();page.get_by_role('button',name='Close dialog').click()
     assert not errors, errors
