@@ -21,3 +21,6 @@
  document.querySelector('#lookbook').addEventListener('focusin',e=>{if(e.target.closest('.look-slide')&&playing)stop()});
  reduced.addEventListener('change',e=>{if(e.matches)stop()});render();
 })();
+
+// Subtle entrance motion only when visible. All content remains available without JavaScript.
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;const targets=document.querySelectorAll('.collection-section .section-head,.shop .section-head,.lookbook .section-head,.house-editorial h2,.atelier-story,.founders>div:last-child,.studio>div:first-child,.contact-section>div:first-child');const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('editorial-enter');observer.unobserve(e.target)}},{threshold:.12});targets.forEach(el=>observer.observe(el))})();
