@@ -130,3 +130,6 @@ body:not([data-view]) #founders .founder-mark{font-size:clamp(3.2rem,6vw,6rem);l
 @media(max-width:800px){.signature-bottom{right:145px}.masthead-top{grid-template-columns:auto minmax(0,1fr) auto}.masthead .wordmark{justify-self:center}.signature-copy{padding-bottom:75px}}
 @media(max-width:480px){.signature-bottom{right:125px;gap:6px}.signature-bottom>span{white-space:normal;text-align:right}.signature-actions>a{min-width:0}.masthead .menu{font-size:0;min-width:44px;gap:0}.masthead .menu span{font-size:22px}}
 @media(hover:none){.signature-products .quick-view{opacity:1}}
+
+/* Campaign film: retain editorial poster until playback starts. */
+.signature-film{position:absolute;inset:0 0 0 auto;width:58%;height:100%;object-fit:contain;object-position:center;background:#171612;z-index:-2;opacity:0;transition:opacity .5s;pointer-events:none}.signature-film.is-playing{opacity:1}.signature-film-toggle{position:absolute;right:var(--page-pad);bottom:60px;z-index:3;background:#171612cc;color:#fff8ed;border:1px solid #c8ae80;padding:10px 15px;font-size:11px}.signature-film-toggle[hidden]{display:none}@media(max-width:700px){.signature-film{width:100%;object-fit:cover;object-position:center}.signature-film-toggle{bottom:52px}}@media(prefers-reduced-motion:reduce){.signature-film,.signature-film-toggle{display:none!important}}
