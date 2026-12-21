@@ -164,3 +164,17 @@ body:not([data-view]) #contact:not(:target),body:not([data-view]) #studio:not(:t
 #home.campaign .hero-copy h1{font-weight:400;letter-spacing:-.055em}#home.campaign .hero-copy .eyebrow{color:white}#home.campaign .hero-copy .button.gold{background:white;color:#111;border-color:white}#home.campaign .hero-copy .button.outline{background:transparent}#home.campaign .hero-copy .button{border-radius:0;min-height:48px;letter-spacing:.12em}
 .shop,.collection-section,.lookbook{background:#fff;color:#171717;--gold:#222;--gold-soft:#222;--muted:#555;--line:#ddd}.shop .product-info{border:0}.shop .piece-name{font-family:Arial,sans-serif;font-size:13px;line-height:1.5}.shop .product-photo{background:#f2f2f2}.shop .refine-panel{background:white;border-color:#ddd}.collection-grid .collection{outline:0}.strip{background:white}.strip a{border-color:#ddd}.detail-header,.detail-shell,.account-shell,.info-shell{background:white;--gold:#222;--gold-soft:#222;--muted:#555}.detail-shell .button.gold,.account-shell .button.gold{background:#111;border-color:#111;color:white}
 @media(max-width:800px){.masthead-top{min-height:62px}.mega-feature img{height:180px}.masthead .wordmark{letter-spacing:.12em}}
+
+/* V5.3 — single cinematic portrait with an integrated, unboxed editorial canvas */
+#home.campaign{grid-template-columns:1fr;grid-template-rows:clamp(580px,calc(100svh - 150px),940px);background:#100e0c}
+#home.campaign .hero-photo.first{grid-column:1;grid-row:1;justify-self:end;width:66%;background:#100e0c}
+#home.campaign .hero-photo.first img{object-position:center 32%;filter:saturate(.82) contrast(1.04)}
+#home.campaign .hero-photo.second{display:none}
+#home.campaign::after{background:linear-gradient(90deg,#100e0c 0%,#100e0c 28%,#100e0ce8 35%,#100e0c30 65%,transparent 85%);z-index:1}
+#home.campaign .hero-copy{align-self:center;justify-self:start;align-items:flex-start;text-align:left;width:min(54%,780px);padding:clamp(28px,7vw,110px);gap:20px}
+#home.campaign .hero-copy h1{font-size:clamp(3.7rem,6.4vw,8rem);line-height:.92;letter-spacing:-.055em}
+#home.campaign .hero-copy h1 br{display:block}#home.campaign .hero-copy h1 em::before{content:none}#home.campaign .hero-copy h1 em{color:#e2c9a0}
+#home.campaign .hero-copy .eyebrow{font-size:10px;letter-spacing:.24em;color:#e2c9a0}
+#home.campaign .hero-copy .actions{justify-content:flex-start;gap:12px}#home.campaign .hero-copy .button.gold{background:#f7f1e7;color:#171411;border-color:#f7f1e7}
+#home.campaign .campaign-edition{display:block;border:0;padding:0;color:#e2c9a0;font-size:9px;letter-spacing:.2em}
+@media(max-width:800px){#home.campaign{grid-template-rows:clamp(540px,78svh,760px)}#home.campaign .hero-photo.first{width:100%}#home.campaign::after{background:linear-gradient(0deg,#100e0cf5 0%,#100e0c99 30%,transparent 70%)}#home.campaign .hero-copy{align-self:end;justify-self:center;align-items:center;text-align:center;width:100%;padding:24px 6% 42px;gap:12px}#home.campaign .hero-copy h1{font-size:clamp(3.1rem,10vw,5rem)}#home.campaign .hero-copy .actions{justify-content:center}}
