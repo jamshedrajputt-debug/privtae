@@ -13,6 +13,8 @@ ETSY_BYTES=json.dumps(etsy_catalogue(),ensure_ascii=False,separators=(",",":")).
 ETSY_GZIP=gzip.compress(ETSY_BYTES,compresslevel=6)
 ROOT=Path(__file__).resolve().parent
 VIEWS={"/collection.html":("collection","Collection"),"/atelier.html":("atelier","Custom Atelier"),"/lookbook.html":("lookbook","Lookbook"),"/studio.html":("studio","Digital Studio"),"/contact.html":("contact","Contact")}
+CATEGORY_PAGES={"/women.html":("Women","Women","Individual silhouettes, statement finishes and considered details."),"/men.html":("Men","Men","Distinctive outerwear and confident everyday silhouettes."),"/leather.html":("Leather","Leather","Discover the character and texture of leather."),"/pvc.html":("PVC","PVC & high shine","Explore expressive high-shine silhouettes."),"/dresses.html":("Dress","Dresses & occasionwear","Discover mini, midi and maxi silhouettes."),"/accessories.html":("Accessories","Accessories","Complete your look with distinctive details.")}
+VIEWS.update({path:("collection",info[1]) for path,info in CATEGORY_PAGES.items()})
 DB=os.environ.get("DB_PATH",str(ROOT/"preview.sqlite3"))
 PREVIEW=os.environ.get("PREVIEW_PASSWORD","")
 ADMIN=os.environ.get("ADMIN_PASSWORD","")
@@ -73,6 +75,10 @@ class Handler(SimpleHTTPRequestHandler):
         if view=="lookbook":
             html=html.replace(f'<h2 id="lookbook-title">{heading}</h2>',f'<h1 class="view-title" id="lookbook-title">{heading}</h1>',1)
         html=html.replace('fetchpriority="high"','loading="lazy"')
+        if path in CATEGORY_PAGES:
+            category,label,description=CATEGORY_PAGES[path]
+            html=html.replace('data-view="collection"',f'data-view="collection" data-category-page="{category}"',1)
+            html=html.replace('<h1 class="view-title">Shop the <em>collection.</em></h1>',f'<p class="eyebrow">THE J.FLEX COLLECTION</p><h1 class="view-title">{label}</h1><p class="category-intro">{description}</p>',1)
         payload=html.encode()
         self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(payload)));self.end_headers()
         if not head:self.wfile.write(payload)
