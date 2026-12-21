@@ -243,7 +243,7 @@ class Preview(unittest.TestCase):
    self.assertIn(rule,css)
   js=self.req('/assets/app.js')[1].decode()
   self.assertIn('renderSignatureEdit()',js)
-  editids=('4594400427','4610399515','4599520689','4642586465')
+  editids=('4594400427','4595892484','4599520689','4547798611')
   products={p['id'] for p in self.req('/api/catalogue')[1]['products']}
   self.assertTrue(set(editids)<=products)
 

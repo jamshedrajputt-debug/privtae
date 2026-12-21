@@ -41,8 +41,8 @@ function renderSignatureEdit(){
  if(!host||document.body.dataset.view)return;
  host.replaceChildren();
  if(state==='etsy'){
-   const ids=['4594400427','4610399515','4599520689','4642586465'];
-   for(const id of ids){const piece=products.find(p=>String(p.id)===id);if(piece)host.append(C.card(piece,{quick:showProduct,changed:updateWish}))}
+   const ids=['4594400427','4595892484','4599520689','4547798611'];
+   for(const id of ids){const piece=products.find(p=>String(p.id)===id);if(piece){const card=C.card(piece,{quick:showProduct,changed:updateWish});const label={'4595892484':'PVC Double-Breasted Trench','4547798611':'PVC Maxi Gown'}[id];if(label)card.querySelector('.piece-name').textContent=label;host.append(card)}}
  }
  if(!host.children.length){const a=el('a','Explore available pieces ↗','signature-link');a.href='/collection.html#shop';host.append(a)}
 }

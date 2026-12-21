@@ -226,3 +226,9 @@ body:not([data-view]) #contact:not(:target),body:not([data-view]) #studio:not(:t
 .shop .grid-switch button[aria-pressed=true]{background:#211d18;color:#fff8ed;text-decoration:none}
 @media(max-width:800px){.shop .filters{gap:6px;margin-bottom:8px}.shop .filters button{padding:8px 12px;min-height:44px}.shop .catalogue-controls{gap:8px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.shop .refine-panel{padding-inline:10px}.shop .refine-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.shop .collection-tools{gap:8px;flex-wrap:wrap}.shop .grid-switch button{min-height:44px}.shop .collection-toolbar{gap:8px}}
 @media(max-width:400px){.shop .catalogue-controls{grid-template-columns:1fr}.shop .collection-tools{justify-content:space-between}.shop .refine-grid select{padding-inline:7px;font-size:12px}}
+/* J.FLEX V6.1 — align dedicated pages with the signature masthead and improve photo controls. */
+.detail-header{background:#141412;color:#f7f3e9;--gold:#d5bc91;--gold-soft:#f7f3e9;--white:#f7f3e9;--muted:#d5cab5;--line:#c8ae8055;border-bottom:1px solid #c8ae8055}
+.detail-header .wordmark,.detail-header .detail-back,.detail-header .detail-header-links{color:#f7f3e9}
+.detail-header .wordmark span{color:#d5bc91}
+.detail-shell .gallery-arrow,.detail-shell .photo-count{background:#141412e8;color:#fff7e9;border-color:#c8ae8099}
+.detail-shell .variant-choice[aria-pressed=true] *{color:#fff9ee}

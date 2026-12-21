@@ -119,3 +119,14 @@ body:not([data-view]) #founders h2 em{color:#856943}
 @media(prefers-reduced-motion:reduce){.signature-photo img,.signature-copy h1,.signature-copy h2,.signature-lead,.signature-actions{animation:none}.signature-category-image img,.signature-story-photo img,.signature-journal-photo img{transition:none}}
 /* Shared server template uses a route-specific body; never render the homepage campaign on a dedicated route. */
 body[data-view] #home.signature-campaign{display:none}
+/* V6.1: visual QA fixes following the live desktop review. */
+.signature-bottom{right:max(var(--page-pad),155px)}
+.signature-products .wish-button{background:#fffdf4f2;color:#352b1d;border:1px solid #bfae94}
+.signature-products .wish-button[aria-pressed=true]{background:#30271d;color:#fffaf0;border-color:#30271d}
+.signature-products .quick-view{background:#fffdf5f2;color:#201b15;border:1px solid #bca888}
+.signature-products .quick-view:hover,.signature-products .quick-view:focus-visible{background:#211d18;color:#fffaf0}
+@keyframes signature-copy{from{transform:translateY(10px)}to{transform:none}}
+body:not([data-view]) #founders .founder-mark{font-size:clamp(3.2rem,6vw,6rem);line-height:1;min-width:0}
+@media(max-width:800px){.signature-bottom{right:145px}.masthead-top{grid-template-columns:auto minmax(0,1fr) auto}.masthead .wordmark{justify-self:center}.signature-copy{padding-bottom:75px}}
+@media(max-width:480px){.signature-bottom{right:125px;gap:6px}.signature-bottom>span{white-space:normal;text-align:right}.signature-actions>a{min-width:0}.masthead .menu{font-size:0;min-width:44px;gap:0}.masthead .menu span{font-size:22px}}
+@media(hover:none){.signature-products .quick-view{opacity:1}}
