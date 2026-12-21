@@ -1,0 +1,121 @@
+/* J.FLEX Signature / V6 — original editorial identity. */
+:root{--signature-ink:#141412;--signature-paper:#f9f7f2;--signature-gold:#c8ae80;--signature-rule:#e1d9ca}
+.moving-announcement{min-height:30px;background:#171611;color:#eadcc2;border:0;padding-block:3px}
+.moving-announcement span{font-size:9px;font-weight:500;letter-spacing:.18em}
+.moving-announcement button{font-size:10px;color:#e3d1b0;border-color:#b6a17d99;min-height:23px;padding:2px 8px}
+.masthead{background:#141412;color:#f7f3e9;--gold:#d2ba91;--gold-soft:#f7f3e9;--line:#ffffff20;border-bottom:1px solid #c8ae8055;box-shadow:none}
+.masthead-top{min-height:73px;padding-block:10px}
+.masthead .wordmark{color:#f8f5ee;font-size:clamp(33px,3vw,47px);letter-spacing:.14em}
+.masthead .wordmark span{color:#d5bc91;letter-spacing:.66em}
+.masthead .desktop-care,.masthead .tools button,.masthead .tool-icon,.masthead .menu{color:#f7f3e9}
+.masthead .desktop-care::before{border-color:#c8ae80}
+.masthead .tools button[data-open="search"]{background:#ffffff08;border:1px solid #c8ae8077;min-width:0;min-height:39px;padding:9px 12px}
+.masthead .tools button[data-open="search"]:hover{background:#ffffff15;border-color:#d8bd89}
+.masthead .tools button[data-open="search"] .tool-text{font-size:10px;letter-spacing:.03em;text-transform:none;color:#f7f3e9}
+.masthead nav{background:#141412;border-top:1px solid #ffffff15;gap:clamp(12px,2.1vw,30px);color:#f7f3e9}
+.masthead nav>a,.masthead .mega>summary{min-height:37px;letter-spacing:.12em;color:#f7f3e9;font-size:10px}
+.masthead nav>a:hover,.masthead .mega>summary:hover{color:#d8bd89}
+.masthead .mega-panel{color:#24211c;background:#f9f7f2;border-color:#c8ae80;--gold:#795e37;--gold-soft:#24211c;--line:#ded6ca}
+.masthead .mega-panel a{color:#29251e}
+.masthead .mega-panel h3{color:#795e37}
+body:not([data-view]) main{background:var(--signature-paper)}
+/* A clean campaign cover. The image is an original concept, not a catalogue product. */
+#home.signature-campaign{display:block;min-height:clamp(560px,calc(100svh - 141px),885px);overflow:hidden;position:relative;background:#1c1a17;color:#fcf8ef;isolation:isolate}
+#home.signature-campaign::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0b0a09b8 0%,#0b0a0950 42%,transparent 72%),linear-gradient(0deg,#11100f85,transparent 22%)}
+.signature-photo{position:absolute;inset:0;z-index:-2;display:block;overflow:hidden}
+.signature-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 47%;animation:signature-image 1.2s ease-out both}
+.signature-copy{min-height:inherit;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(46px,7.1vw,122px) var(--page-pad) 100px;max-width:61%;margin-left:clamp(0px,2.3vw,45px)}
+.signature-kicker{font:500 10px/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#876e49;margin:0 0 14px}
+.signature-copy .signature-kicker{color:#e1c79c;margin-bottom:23px}
+.signature-copy h1,.signature-copy h2{font-family:var(--serif);font-size:clamp(3.8rem,7vw,7.7rem);font-weight:400;letter-spacing:-.057em;line-height:.91;color:#fffaf1;margin:0 0 24px;text-wrap:balance;animation:signature-copy .8s .12s both}
+.signature-copy h1 em,.signature-copy h2 em{color:#e3cda7;font-weight:400}
+.signature-lead{font-size:clamp(13px,1.2vw,17px);line-height:1.65;color:#f3e9d9;max-width:360px;animation:signature-copy .8s .24s both;margin-bottom:30px}
+.signature-actions{display:flex;flex-wrap:wrap;align-items:center;gap:17px;animation:signature-copy .8s .36s both}
+.signature-primary,.signature-secondary{display:inline-flex;justify-content:space-between;align-items:center;gap:25px;min-height:51px;padding:13px 20px;text-transform:uppercase;font-size:10px;font-weight:600;letter-spacing:.13em;text-decoration:none;transition:background .25s,color .25s,border-color .25s}
+.signature-primary{background:#f1e6d4;color:#151412;border:1px solid #f1e6d4}.signature-primary:hover{background:#c8ae80;color:#151412;border-color:#c8ae80}
+.signature-secondary{color:#fff8ed;border:1px solid #ede0ca66;background:#15141225}.signature-secondary:hover{background:#f1e6d4;color:#151412;border-color:#f1e6d4}
+.signature-primary span,.signature-secondary span{font-size:15px;line-height:1}
+.signature-bottom{position:absolute;left:var(--page-pad);right:var(--page-pad);bottom:25px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:10px;letter-spacing:.1em;color:#f5e7d1;text-transform:uppercase}
+#home.signature-campaign .campaign-caption{display:inline-flex;position:static;gap:12px;color:#f5e7d1;background:none;padding:0;font-size:10px;letter-spacing:.15em}
+@keyframes signature-image{from{opacity:.65;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}@keyframes signature-copy{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Homepage editorial rhythm, with genuine product photography and pricing. */
+.signature-section{max-width:1800px;margin:0 auto;padding:clamp(57px,7vw,108px) var(--page-pad);background:var(--signature-paper);color:var(--signature-ink);--gold:#775b33;--gold-soft:#2d2619;--white:#141412;--muted:#6a6258;--line:#e0d9ce;--border:#c6b9a3}
+.signature-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin:0 0 32px}
+.signature-heading h2,.signature-story h2,.signature-journal h2{font-size:clamp(2.85rem,5vw,5rem);font-weight:400;line-height:.98;letter-spacing:-.045em;margin:0}
+.signature-heading h2 em,.signature-journal h2 em{color:#8c714b}
+.signature-link{font:600 10px/1.5 var(--sans);display:inline-flex;align-items:center;gap:18px;text-transform:uppercase;letter-spacing:.12em;border-bottom:1px solid currentColor;padding:0 0 6px;text-decoration:none;color:#473722;white-space:nowrap}
+.signature-link:hover{color:#947446}.signature-link span{font-size:14px}
+.signature-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px)}
+.signature-category{display:block;min-width:0;color:var(--signature-ink)}
+.signature-category-image{aspect-ratio:4/5;overflow:hidden;background:#e8e1d5}
+.signature-category-image img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 35%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.signature-category:hover img{transform:scale(1.045)}
+.signature-category-name{display:flex;gap:10px;align-items:center;justify-content:space-between;padding-top:17px;padding-bottom:14px;border-bottom:1px solid var(--signature-rule)}
+.signature-category-name h3{font-family:var(--serif);font-size:clamp(1.55rem,2.5vw,2.65rem);font-weight:400;letter-spacing:-.035em}
+.signature-category-name>span{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#775b33;white-space:nowrap}
+.signature-category-links{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;margin-top:32px}
+.signature-category-links a{display:inline-flex;align-items:center;gap:15px;font-size:11px;min-height:44px;text-transform:uppercase;letter-spacing:.07em;color:#534432}
+.signature-category-links a:hover{text-decoration:underline}
+.signature-edit{background:#fff;border-top:1px solid #e6e0d5;padding-top:clamp(50px,6vw,90px)}
+.signature-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.7vw,26px)}
+.signature-products .luxe-piece{background:transparent;border:0;box-shadow:none;min-width:0}
+.signature-products .product-photo{aspect-ratio:4/5;background:#ece7dd}
+.signature-products .product-info{padding:14px 0 8px;border:0;background:transparent;color:#141412}
+.signature-products .piece-name{font-size:14px;line-height:1.5;font-weight:500;font-family:var(--sans);color:#21201b;min-height:0}
+.signature-products .price-line{color:#393228;font-size:13px}
+.signature-products .price-line strong{font-weight:500}
+.signature-products .price-line s{color:#736b5f}
+.signature-products .piece-variants{font-size:10px;color:#5b5348}
+.signature-products .wish-button{color:#242019}
+.signature-story{display:grid;grid-template-columns:1fr 1fr;background:#171612;color:#f4eee2;min-height:540px}
+.signature-story-photo{display:block;overflow:hidden;background:#252019;min-height:540px}
+.signature-story-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 43%;transition:transform .8s}
+.signature-story-photo:hover img{transform:scale(1.035)}
+.signature-story-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(45px,8vw,125px)}
+.signature-story-copy .signature-kicker,.signature-story h2 em{color:#d2b587}
+.signature-story-copy p:not(.signature-kicker){margin:25px 0 30px;max-width:400px;font-size:15px;line-height:1.8;color:#e6d9c6}
+.signature-journal{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(35px,6vw,100px)}
+.signature-journal>div{max-width:500px;padding:20px 0}
+.signature-journal>div p:not(.signature-kicker){font-size:15px;line-height:1.7;color:#61584c;margin:20px 0 26px}
+.signature-journal-photo{display:block;aspect-ratio:5/4;overflow:hidden;background:#ded3bf}
+.signature-journal-photo img{width:100%;height:100%;object-fit:cover;object-position:center 45%;transition:transform .7s}
+.signature-journal-photo:hover img{transform:scale(1.035)}
+/* Preserve functional pages and legacy deep links without turning the home page into a catalogue/form dump. */
+body:not([data-view]) #shop:not(:target),body:not([data-view]) #atelier:not(:target),body:not([data-view]) #lookbook:not(:target),body:not([data-view]) .legacy-house-editorial,body:not([data-view]) .legacy-house-notes{display:none}
+body:not([data-view]) #founders{background:#eae3d6;color:#211d18;--gold:#80643f;--white:#211d18;--muted:#514a3f;margin:0;max-width:none;padding:clamp(50px,7vw,100px) var(--page-pad)}
+body:not([data-view]) #founders .founder-mark{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.85;font-size:clamp(3.5rem,8vw,8rem);font-family:var(--serif);font-weight:400;letter-spacing:.04em;color:#29231b}
+body:not([data-view]) #founders .founder-mark>span{display:inline;color:#29231b}
+body:not([data-view]) #founders .founder-mark small{font:400 10px/1.5 var(--sans);letter-spacing:.6em;margin-top:20px;color:#83623d}
+body:not([data-view]) #founders h2 em{color:#856943}
+.signature-footer{padding-block:60px 28px;background:#141412;color:#f6f1e7;--gold:#d4b98c;--muted:#c6beb0;--line:#ffffff22}
+.signature-footer .signature-footer-brand{gap:18px;align-items:flex-start}
+.signature-footer .signature-footer-brand .wordmark{font-size:clamp(36px,4vw,55px);color:#f6f1e7;letter-spacing:.13em;margin:0;align-self:flex-start}
+.signature-footer .signature-footer-brand .wordmark span{color:#d4b98c}
+.signature-footer-brand p{font-size:13px;color:#c6beb0}
+.signature-footer .signature-footer-contact{color:#d4b98c;border-bottom:1px solid #d4b98c;padding-bottom:5px}
+.signature-footer strong{font-size:10px;letter-spacing:.17em;color:#d4b98c}
+.signature-footer a:not(.wordmark),.signature-footer button{min-height:28px}
+.signature-footer a:hover,.signature-footer button:hover{color:#fff}
+.concierge{position:fixed;bottom:19px;right:19px;margin:0;z-index:11;box-shadow:0 4px 20px #0003;min-height:44px}
+@media(max-width:1100px){.masthead .tools button[data-open=search] .tool-text{display:none}.masthead .tools button[data-open=search]{min-width:42px;justify-content:center}.signature-copy{max-width:66%}.signature-copy h1{font-size:clamp(3.8rem,7vw,6.5rem)}.signature-actions{gap:10px}.signature-primary,.signature-secondary{padding-inline:15px;gap:12px}}
+@media(max-width:800px){
+ .masthead-top{min-height:62px;padding:8px 4%;gap:7px}.masthead .wordmark{font-size:29px;letter-spacing:.08em}.masthead .wordmark span{font-size:8px;letter-spacing:.5em}.masthead .tools{gap:4px}.masthead .tools button[data-open=search]{min-width:36px;border:0;padding:5px}.masthead .tools button{min-height:44px}.masthead nav{gap:0}.masthead nav>a,.masthead .mega>summary{min-height:46px;font-size:11px}.masthead .mega-panel{padding:15px}.moving-announcement span{font-size:8px;letter-spacing:.04em}.moving-announcement button{min-height:28px}
+ #home.signature-campaign{min-height:clamp(580px,calc(100svh - 90px),800px)}
+ #home.signature-campaign::after{background:linear-gradient(0deg,#0a0908f2 0%,#0a0908ba 24%,#0a090838 55%,transparent 80%)}
+ .signature-photo img{object-position:76% 40%}
+ .signature-copy{max-width:none;margin:0;padding:42px 6% 72px;align-items:flex-start;justify-content:flex-end}
+ .signature-copy h1,.signature-copy h2{font-size:clamp(3.45rem,10vw,5.8rem);margin-bottom:14px;line-height:.94}
+ .signature-copy .signature-kicker{margin-bottom:12px;font-size:9px}.signature-lead{font-size:13px;margin-bottom:20px;max-width:290px}
+ .signature-actions{gap:9px}.signature-primary,.signature-secondary{min-height:46px;padding:11px 12px;font-size:9px;gap:9px;letter-spacing:.09em}.signature-bottom{bottom:17px;font-size:9px}
+ .signature-section{padding-block:48px}.signature-heading{align-items:start;gap:14px;margin-bottom:22px}.signature-heading h2,.signature-story h2,.signature-journal h2{font-size:clamp(2.5rem,6.5vw,4.5rem)}.signature-heading .signature-link{margin-top:16px;font-size:9px;gap:4px}
+ .signature-category-grid{gap:12px}.signature-category-name{display:block;padding-top:10px}.signature-category-name h3{font-size:1.5rem;line-height:1.1;margin-bottom:6px}.signature-category-name>span{font-size:9px;letter-spacing:.07em}
+ .signature-category-links{gap:3px 18px;margin-top:13px}.signature-category-links a{font-size:10px}
+ .signature-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.signature-products .piece-name{font-size:12px}
+ .signature-story{grid-template-columns:1fr;min-height:0}.signature-story-photo{aspect-ratio:5/4;min-height:0}.signature-story-copy{padding:46px var(--page-pad)}.signature-story-copy p:not(.signature-kicker){font-size:14px;margin:18px 0 22px}
+ .signature-journal{gap:18px;grid-template-columns:1fr}.signature-journal>div{padding:0}.signature-journal-photo{aspect-ratio:5/3}
+ .signature-footer{padding-block:44px 24px}.concierge{bottom:12px;right:12px;font-size:11px;min-height:44px;padding:8px 12px}
+}
+@media(max-width:480px){.signature-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.signature-category:last-child{grid-column:1/-1}.signature-category:last-child .signature-category-image{aspect-ratio:5/3}.signature-category:last-child .signature-category-image img{object-position:center 38%}.signature-category-name h3{font-size:1.45rem}.signature-copy h1{font-size:clamp(3.1rem,10.7vw,4.5rem)}.signature-actions{width:100%}.signature-actions>a{flex:1;justify-content:space-between}.signature-secondary{white-space:normal}.signature-heading{flex-wrap:wrap}.signature-heading .signature-link{margin-top:0}.signature-bottom{font-size:8px}.signature-footer .signature-footer-brand{grid-column:1/-1}.signature-footer .signature-footer-brand .wordmark{font-size:40px}}
+@media(prefers-reduced-motion:reduce){.signature-photo img,.signature-copy h1,.signature-copy h2,.signature-lead,.signature-actions{animation:none}.signature-category-image img,.signature-story-photo img,.signature-journal-photo img{transition:none}}
+/* Shared server template uses a route-specific body; never render the homepage campaign on a dedicated route. */
+body[data-view] #home.signature-campaign{display:none}

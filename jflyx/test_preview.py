@@ -73,7 +73,7 @@ class Preview(unittest.TestCase):
   self.assertFalse([k for k,v in Counter(parser.ids).items() if v>1])
   for element in ('collection-menu','custom-form','nav','catalogue','dialog'):self.assertIn(element,parser.ids)
   for name in ('chest','waist','hip','length','unit'): self.assertIn('name="'+name+'"',html)
-  self.assertIn('Luxury without',html)
+  self.assertIn('Dressed to be',html);self.assertIn('Editorial concept',html);self.assertIn('signature-products',parser.ids)
   self.assertIn('class="campaign-caption"',html)
   for img in parser.images:
    self.assertTrue(img.get("alt"))
@@ -181,7 +181,7 @@ class Preview(unittest.TestCase):
    self.assertIn(control,parser.ids)
   products=self.req('/api/catalogue')[1]['products']
   self.assertTrue(set(parser.links)<=set(p['id'] for p in products))
-  self.assertTrue(set(parser.images)<=set(u for p in products for u in p['images']))
+  self.assertTrue(set(parser.images)<=({u for p in products for u in p['images']}|{'/assets/signature-campaign.webp'}))
   self.assertEqual(self.req('/assets/editorial.js',None)[0],401)
   js=self.req('/assets/editorial.js')[1].decode()
   for expression in ("prefers-reduced-motion","clearInterval","aria-pressed","document.hidden"):self.assertIn(expression,js)
@@ -210,7 +210,7 @@ class Preview(unittest.TestCase):
    page=Page();page.feed(body.decode());self.assertEqual(page.h1,1,path)
    self.assertFalse([x for x,n in Counter(page.ids).items() if n>1],path)
    if path in aliases:self.assertEqual(page.view,aliases[path]);self.assertIn(aliases[path] if aliases[path]!='collection' else 'shop',page.ids)
-   for img in page.images:self.assertTrue(img.get('alt'));self.assertIn(img['src'],photos)
+   for img in page.images:self.assertTrue(img.get('alt'));self.assertIn(img['src'],photos|{'/assets/signature-campaign.webp'})
    for link in page.links:
     if link.startswith('/') and not link.startswith('//'):
      parts=urlsplit(link);targets.add(parts.path+('?' + parts.query if parts.query else ''))
@@ -230,5 +230,22 @@ class Preview(unittest.TestCase):
   code,res,_=self.req('/api/enquiry',body=data);self.assertEqual(code,201)
   self.assertTrue(any(x['id']==res['reference'] for x in self.req('/api/admin/inbox','admin')[1]['enquiries']))
   self.assertEqual(self.req('/api/admin/inbox','preview')[0],401)
+ def test_15_signature_home(self):
+  html=self.req('/')[1].decode()
+  self.assertIn('class="hero campaign signature-campaign"',html)
+  self.assertIn('Editorial concept',html)
+  self.assertIn('id="signature-products"',html)
+  for asset in ('/assets/signature.css','/assets/signature-campaign.webp'):
+   self.assertEqual(self.req(asset,None)[0],401)
+   self.assertEqual(self.req(asset)[0],200)
+  css=self.req('/assets/signature.css')[1].decode()
+  for rule in ('#shop:not(:target)','#atelier:not(:target)','body[data-view] #home.signature-campaign{display:none}','max-width:480px','prefers-reduced-motion'):
+   self.assertIn(rule,css)
+  js=self.req('/assets/app.js')[1].decode()
+  self.assertIn('renderSignatureEdit()',js)
+  editids=('4594400427','4610399515','4599520689','4642586465')
+  products={p['id'] for p in self.req('/api/catalogue')[1]['products']}
+  self.assertTrue(set(editids)<=products)
+
 if __name__=='__main__':unittest.main(verbosity=2)
 

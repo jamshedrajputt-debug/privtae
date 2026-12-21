@@ -68,7 +68,7 @@ class Handler(SimpleHTTPRequestHandler):
         view,title=VIEWS[path]
         html=(ROOT/"public"/"index.html").read_text().replace("<body>",f'<body data-view="{view}">',1)
         html=re.sub(r"<title>[^<]*</title>",f"<title>{title} | J.FLEX LEATHER</title>",html,count=1)
-        html=html.replace("<h1>Luxury without<br><em>limits.</em></h1>","<h2>Luxury without<br><em>limits.</em></h2>",1)
+        html=re.sub(r"<h1>(.*?)</h1>",r"<h2>\1</h2>",html,count=1,flags=re.S)
         headings={"collection":"Shop the <em>collection.</em>","atelier":"Made for <em>you.</em>","lookbook":"A study in <em>silhouette.</em>","studio":"Beyond <em>fashion.</em>","contact":"Contact <em>J.FLEX.</em>"}
         heading=headings[view]
         html=html.replace(f"<h2>{heading}</h2>",f'<h1 class="view-title">{heading}</h1>',1)
