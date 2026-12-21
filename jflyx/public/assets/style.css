@@ -178,3 +178,25 @@ body:not([data-view]) #contact:not(:target),body:not([data-view]) #studio:not(:t
 #home.campaign .hero-copy .actions{justify-content:flex-start;gap:12px}#home.campaign .hero-copy .button.gold{background:#f7f1e7;color:#171411;border-color:#f7f1e7}
 #home.campaign .campaign-edition{display:block;border:0;padding:0;color:#e2c9a0;font-size:9px;letter-spacing:.2em}
 @media(max-width:800px){#home.campaign{grid-template-rows:clamp(540px,78svh,760px)}#home.campaign .hero-photo.first{width:100%}#home.campaign::after{background:linear-gradient(0deg,#100e0cf5 0%,#100e0c99 30%,transparent 70%)}#home.campaign .hero-copy{align-self:end;justify-self:center;align-items:center;text-align:center;width:100%;padding:24px 6% 42px;gap:12px}#home.campaign .hero-copy h1{font-size:clamp(3.1rem,10vw,5rem)}#home.campaign .hero-copy .actions{justify-content:center}}
+
+/* V5.4 — signature masthead, fine jewellery accents and restrained interactions */
+.moving-announcement{min-height:34px;padding:5px 5%;background:#11100e;color:#e9d8b9;border-bottom:1px solid #a68a5c;gap:12px}
+.moving-announcement span{font-size:10px;letter-spacing:.19em}.moving-announcement button{min-height:26px;padding:3px 10px;border:1px solid #a68a5c80;font-size:10px;color:#e9d8b9}
+.masthead{background:#faf8f3;--gold:#795e37;--gold-soft:#211c16;--line:#d8cfc0;border-bottom:1px solid #bca888;box-shadow:0 5px 24px #20180e0d}
+.masthead-top{min-height:84px;padding:12px var(--page-pad);gap:20px}
+.masthead .wordmark{font-size:clamp(32px,3.1vw,49px);letter-spacing:.16em;color:#171410}
+.masthead .wordmark span{font-size:9px;letter-spacing:.65em;color:#795e37}
+.masthead .desktop-care{font-size:10px;letter-spacing:.17em;color:#55432c;text-decoration:none;gap:9px}
+.masthead .desktop-care::before{content:"";width:7px;height:7px;border:1px solid #9c8054;transform:rotate(45deg)}
+.masthead .tools{gap:18px}.masthead .tools button{font-size:10px;letter-spacing:.09em;color:#272119}
+.masthead .tools button[data-open="search"]{background:transparent;border:0;border-bottom:1px solid #aa9574;min-width:148px;padding:9px 6px;transition:background .2s,border-color .2s}
+.masthead .tools button[data-open="search"]:hover{background:#eee7db;border-color:#594326}
+.masthead .tool-icon{color:#795e37}.masthead nav{background:#faf8f3;gap:clamp(12px,2.5vw,36px)}
+.masthead nav>a,.masthead .mega>summary{min-height:43px;font-size:10px;letter-spacing:.15em;position:relative;box-shadow:none;transition:color .2s}
+.masthead nav>a::after,.masthead .mega>summary::after{content:"";position:absolute;bottom:6px;left:0;right:0;height:1px;background:#a68a5c;transform:scaleX(0);transition:transform .25s}
+.masthead nav>a:hover::after,.masthead .mega[open]>summary::after,.masthead nav>a:focus-visible::after{transform:scaleX(1)}
+.masthead .mega-panel{background:#faf8f3;border-top:1px solid #bca888;gap:clamp(18px,4vw,64px);padding-block:30px}
+.masthead .mega-panel h3{color:#795e37;border-bottom:1px solid #d8cfc0;padding-bottom:12px}.masthead .mega-panel a:hover{color:#795e37}.masthead .mega-feature img{height:270px}
+@media(max-width:1100px){.masthead .tools{gap:10px}.masthead .tools button[data-open="search"]{min-width:90px}.masthead nav{gap:12px}.masthead nav>a,.masthead .mega>summary{letter-spacing:.08em}}
+@media(max-width:800px){.masthead-top{min-height:64px;padding:8px 4%;gap:7px}.masthead .wordmark{font-size:29px;letter-spacing:.09em}.masthead .wordmark span{font-size:8px}.masthead .tools{gap:5px}.masthead .tools button[data-open="search"]{min-width:30px;border:0;padding:5px}.masthead nav{gap:0}.masthead .mega-panel{padding:15px;gap:15px}.masthead .mega-feature img{height:140px}.moving-announcement span{font-size:9px;letter-spacing:.06em}}
+@media(prefers-reduced-motion:reduce){.masthead nav>a::after,.masthead .mega>summary::after,.masthead .tools button{transition:none}}
