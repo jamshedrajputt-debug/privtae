@@ -23,7 +23,7 @@ class Preview(unittest.TestCase):
   except:pass
   return r.status,data,r.headers
  def test_01_auth(self):
-  self.assertEqual(self.req('/',None)[0],401);self.assertEqual(self.req('/admin.html')[0],401);self.assertEqual(self.req('/api/admin/inbox')[0],401);self.assertEqual(self.req('/',role='preview')[0],200);self.assertEqual(self.req('/admin.html',role='admin')[0],200)
+  self.assertEqual(self.req('/',None)[0],200);self.assertEqual(self.req('/admin.html')[0],401);self.assertEqual(self.req('/api/admin/inbox')[0],401);self.assertEqual(self.req('/',role='preview')[0],200);self.assertEqual(self.req('/admin.html',role='admin')[0],200)
  def test_02_chat(self):
   _,_,h=self.req('/api/chat');cookie=h['Set-Cookie'].split(';')[0]
   self.assertEqual(self.req('/api/chat',body={'message':'test'},cookie=cookie,csrf=False)[0],403)
@@ -46,7 +46,7 @@ class Preview(unittest.TestCase):
  def test_06_customer_and_catalogue(self):
   d=self.req('/api/catalogue')[1];self.assertEqual(d['state'],'etsy');self.assertEqual(len(d['products']),256);self.assertEqual(sum(len(p['images']) for p in d['products']),2214);self.assertEqual(len({p['id'] for p in d['products']}),256)
   self.assertTrue(all(p['url']=='https://www.etsy.com/listing/'+p['id'] and p['currency']=='USD' and all(u.startswith('https://i.etsystatic.com/') for u in p['images']) for p in d['products']))
-  self.assertEqual(self.req('/api/catalogue',None)[0],401)
+  self.assertEqual(self.req('/api/catalogue',None)[0],200)
   self.assertEqual(self.req('/api/checkout',body={'lines':[{'merchandiseId':'gid://shopify/ProductVariant/1','quantity':1}]})[0],503)
   d={'email':'customer@example.com','password':'test-password-123'}
   self.assertEqual(self.req('/api/account')[1]['email'],None)
@@ -80,7 +80,7 @@ class Preview(unittest.TestCase):
    if img["src"].startswith("https://"):
     self.assertIn(img["src"],{u for p in self.req("/api/catalogue")[1]["products"] for u in p["images"]})
    else:
-    self.assertEqual(self.req(img["src"])[0],200);self.assertEqual(self.req(img["src"],None)[0],401)
+    self.assertEqual(self.req(img["src"])[0],200);self.assertEqual(self.req(img["src"],None)[0],200)
   self.assertEqual(self.req('/assets/app.js')[0],200)
   self.assertEqual(self.req('/assets/style.css')[0],200)
   d={'name':'Custom test','email':'test@example.com','service':'Leather jacket','message':'Optional measurements — chest: 100 cm; waist: 84 cm','consent':True}
@@ -94,7 +94,7 @@ class Preview(unittest.TestCase):
   self.assertEqual(h['X-Robots-Tag'],'noindex, nofollow')
   self.assertIn(b'id="product-detail"',html);self.assertIn(b'id="buy-piece"',html)
   for asset in (path,'/assets/collection.js','/assets/product.js'):
-   self.assertEqual(self.req(asset,None)[0],401)
+   self.assertEqual(self.req(asset,None)[0],200)
    self.assertEqual(self.req(asset)[0],200)
   self.assertIn(b'id="wishlist-filter"',self.req('/')[1])
   self.assertIn(b'id="material-filter"',self.req('/')[1])
@@ -126,7 +126,7 @@ class Preview(unittest.TestCase):
   self.assertEqual(self.req('/api/account',cookie=a)[1]['saved'],[])
   self.assertEqual(self.req('/api/account',cookie=a)[1]['measurements'],{})
   for path in ('/account.html','/assets/account.js'):
-   self.assertEqual(self.req(path,None)[0],401);self.assertEqual(self.req(path)[0],200)
+   self.assertEqual(self.req(path,None)[0],200);self.assertEqual(self.req(path)[0],200)
   self.assertEqual(self.req('/api/measurements',body={'clear':True})[0],401)
  def test_10_catalogue_performance(self):
   import gzip
@@ -182,7 +182,7 @@ class Preview(unittest.TestCase):
   products=self.req('/api/catalogue')[1]['products']
   self.assertTrue(set(parser.links)<=set(p['id'] for p in products))
   self.assertTrue(set(parser.images)<=({u for p in products for u in p['images']}|{'/assets/signature-campaign.webp'}))
-  self.assertEqual(self.req('/assets/editorial.js',None)[0],401)
+  self.assertEqual(self.req('/assets/editorial.js',None)[0],200)
   js=self.req('/assets/editorial.js')[1].decode()
   for expression in ("prefers-reduced-motion","clearInterval","aria-pressed","document.hidden"):self.assertIn(expression,js)
   self.assertIn(b'data-chat-prompt',self.req('/')[1])
@@ -204,7 +204,7 @@ class Preview(unittest.TestCase):
   photos={u for p in self.req('/api/catalogue')[1]['products'] for u in p['images']}
   targets=set()
   for path in pages:
-   self.assertEqual(self.req(path,None)[0],401,path)
+   self.assertEqual(self.req(path,None)[0],200,path)
    code,body,headers=self.req(path);self.assertEqual(code,200,path)
    self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow');self.assertIn("frame-ancestors 'none'",headers['Content-Security-Policy'])
    page=Page();page.feed(body.decode());self.assertEqual(page.h1,1,path)
@@ -236,7 +236,7 @@ class Preview(unittest.TestCase):
   self.assertIn('Editorial concept',html)
   self.assertIn('id="signature-products"',html)
   for asset in ('/assets/signature.css','/assets/signature-campaign.webp'):
-   self.assertEqual(self.req(asset,None)[0],401)
+   self.assertEqual(self.req(asset,None)[0],200)
    self.assertEqual(self.req(asset)[0],200)
   css=self.req('/assets/signature.css')[1].decode()
   for rule in ('#shop:not(:target)','#atelier:not(:target)','body[data-view] #home.signature-campaign{display:none}','max-width:480px','prefers-reduced-motion'):
