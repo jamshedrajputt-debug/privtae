@@ -124,3 +124,20 @@ body:not([data-view]) #contact:not(:target),body:not([data-view]) #studio:not(:t
 @media(max-width:1100px){.masthead-top{min-height:78px}.masthead nav{gap:12px}.masthead nav>a,.mega>summary{font-size:10px}}
 @media(max-width:800px){.masthead-top{min-height:70px}.masthead .wordmark{font-size:32px}.masthead nav{background:#faf7f0;color:#201c17;max-height:75dvh;overflow:auto}.mega-panel{background:#f0e9dd;max-height:none;padding:16px;box-shadow:none}.mega-panel h3{font-size:1.2rem}.mega-feature img{height:140px}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip a{padding:13px 8px;font-size:9px;border-bottom:1px solid #d9d0c2}.shop .product-info{padding:12px 9px}.campaign-edition{font-size:8px}.moving-announcement span{letter-spacing:.06em}.collection-grid .collection{outline-offset:2px}}
 @media(prefers-reduced-motion:reduce){.shop .luxe-piece{transition:none}}
+
+/* V5 Signature — compact navigation, photographic catalogue and coherent client pages */
+.masthead-top{min-height:72px;padding-block:10px}.masthead nav>a,.mega>summary{min-height:42px}.masthead .wordmark{font-size:clamp(32px,3.5vw,48px)}
+.masthead .wordmark::before{content:"JF";font:italic 400 17px/1 var(--serif);letter-spacing:-.13em;margin-bottom:7px;color:#755a33}
+.mega-panel{padding-block:24px}.mega-feature img{height:260px}.mega-panel a{padding-block:7px}
+.shop .catalogue-controls{margin:12px 0;gap:10px}.shop .filters{margin-bottom:8px}.shop .refine-panel{padding:0 12px}.shop .refine-panel[open]{padding-bottom:12px}.shop .collection-toolbar{margin:10px 0 18px}
+.shop .luxe-piece{border:0;background:transparent;box-shadow:none}.shop .luxe-piece:hover{box-shadow:none}.shop .product-info{padding:12px 0 16px;border-bottom:1px solid #d7cfc2}.shop .product-photo{background:#eee8df}.shop .piece-name{font-weight:400;letter-spacing:.01em}
+.detail-header,.detail-shell,.account-shell,.info-shell{--white:#252018;--muted:#635b50;--gold:#795d35;--gold-soft:#493720;--border:#cbbda7;--line:#ded5c8;color:#252018;color-scheme:light}
+.detail-header{background:#faf7f0;min-height:72px;padding-block:12px}.detail-shell,.account-shell,.info-shell{background:#faf7f0;max-width:none}
+.detail-shell .detail-image{background:#e9e3da}.detail-shell .variant-choice{background:#fffdf8;color:#29231b;border-color:#cbbda7}.detail-shell .variant-choice[aria-pressed=true]{background:#30271d;color:#fff9ee;border-color:#30271d}
+.detail-shell .button.gold,.account-shell .button.gold,.info-shell .button.gold{background:#30271d;color:#fff9ee;border-color:#30271d}
+.detail-shell .button.outline,.account-shell .button.outline,.info-shell .button.outline{color:#493720;background:transparent;border-color:#a18b6c}
+.account-shell .panel,.info-shell .care-card{background:#fffdf8;border:1px solid #d8cbb7;box-shadow:none;color:#252018}.account-shell .account-hero{background:transparent}.account-shell input,.account-shell select,.account-shell textarea{background:#fffdf8;color:#252018;border-color:#b9aa94}.account-shell input::placeholder{color:#756b5d}
+.detail-shell .piece-name,.account-shell .piece-name{color:#252018}.detail-shell .product-info,.account-shell .product-info{background:transparent}.detail-shell .detail-wish,.account-shell .detail-wish{color:#493720}
+.editorial-enter{animation:none}.concierge{position:static;display:block;margin:16px var(--page-pad) 24px auto;width:max-content;max-width:calc(100% - 40px)}
+@media(min-width:1101px){.campaign{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);grid-template-rows:clamp(530px,48vw,760px)}.campaign .hero-photo.first{grid-column:1;grid-row:1}.campaign .hero-copy{grid-column:2;grid-row:1;border:0}.campaign .hero-photo.second{display:none}.campaign .hero-copy h1{font-size:clamp(3.5rem,5.6vw,7rem)}}
+@media(max-width:800px){.masthead-top{min-height:60px}.masthead .wordmark{font-size:29px}.masthead .wordmark::before{font-size:13px;margin-bottom:4px}.shop .product-info{padding:10px 0}.detail-header{min-height:65px}.concierge{margin-bottom:20px}.shop .catalogue-controls{gap:8px}}
