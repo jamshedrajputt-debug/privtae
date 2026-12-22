@@ -70,7 +70,7 @@ class Handler(SimpleHTTPRequestHandler):
         html=(ROOT/"public"/"index.html").read_text().replace("<body>",f'<body data-view="{view}">',1)
         html=re.sub(r"<title>[^<]*</title>",f"<title>{title} | J.FLEX LEATHER</title>",html,count=1)
         html=re.sub(r"<h1>(.*?)</h1>",r"<h2>\1</h2>",html,count=1,flags=re.S)
-        headings={"collection":"Shop the <em>collection.</em>","atelier":"Made for <em>you.</em>","lookbook":"A study in <em>silhouette.</em>","studio":"Beyond <em>fashion.</em>","contact":"Contact <em>J.FLEX.</em>"}
+        headings={"collection":"The J.FLEX <em>collection.</em>","atelier":"Made for <em>you.</em>","lookbook":"A study in <em>silhouette.</em>","studio":"Beyond <em>fashion.</em>","contact":"Contact <em>J.FLEX.</em>"}
         heading=headings[view]
         html=html.replace(f"<h2>{heading}</h2>",f'<h1 class="view-title">{heading}</h1>',1)
         if view=="lookbook":
@@ -79,7 +79,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path in CATEGORY_PAGES:
             category,label,description=CATEGORY_PAGES[path]
             html=html.replace('data-view="collection"',f'data-view="collection" data-category-page="{category}"',1)
-            html=html.replace('<h1 class="view-title">Shop the <em>collection.</em></h1>',f'<p class="eyebrow">THE J.FLEX COLLECTION</p><h1 class="view-title">{label}</h1><p class="category-intro">{description}</p>',1)
+            html=html.replace('<h1 class="view-title">The J.FLEX <em>collection.</em></h1>',f'<p class="eyebrow">THE J.FLEX COLLECTION</p><h1 class="view-title">{label}</h1><p class="category-intro">{description}</p>',1)
         payload=html.encode()
         self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(payload)));self.end_headers()
         if not head:self.wfile.write(payload)
