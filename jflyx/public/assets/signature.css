@@ -343,3 +343,13 @@ body:not([data-view]) #home .signature-copy{max-width:760px!important;padding:65
 body:not([data-view]) #home .signature-film-toggle{left:auto;right:4%;top:auto;bottom:42px;z-index:3}
 @media(max-width:800px){body:not([data-view]) #home.signature-campaign{min-height:580px}body:not([data-view]) #home .signature-copy{max-width:100%!important;padding:100px 6% 75px}body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#090705d9, #09070555 48%,transparent 85%)!important}}
 
+
+/* V19 seamless leather still and cinematic film */
+body:not([data-view]) #home.signature-campaign .signature-photo{display:block!important;inset:0!important;width:100%!important;height:100%!important;z-index:1!important;pointer-events:none;overflow:hidden}
+body:not([data-view]) #home.signature-campaign .signature-photo img{visibility:hidden}
+body:not([data-view]) #home.signature-campaign .signature-photo::after{content:"";position:absolute;inset:0 0 0 42%;background:#594432 url('/assets/derick-mckinney-3OFBcQQTN64-unsplash.jpg') center 56%/cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,#000 32%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
+body:not([data-view]) #home.signature-campaign .signature-film{inset:0!important;width:100%!important;height:100%!important;z-index:0!important;clip-path:none!important}
+body:not([data-view]) #home.signature-campaign::after{z-index:1!important;background:linear-gradient(90deg,#090705a8,transparent 60%)!important;pointer-events:none}
+body:not([data-view]) #home .signature-copy{max-width:52%!important}
+body:not([data-view]) #home .signature-actions{flex-wrap:wrap}
+@media(max-width:800px){body:not([data-view]) #home.signature-campaign .signature-photo::after{inset:0 0 0 38%;background-position:55% center;mask-image:linear-gradient(90deg,transparent,#000 55%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%)}body:not([data-view]) #home .signature-copy{max-width:100%!important}body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#090705e8,transparent 85%)!important}}
