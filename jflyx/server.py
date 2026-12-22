@@ -49,7 +49,7 @@ class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT/"public"),**kw)
     def log_message(self,fmt,*args): pass
     def end_headers(self):
-        self.send_header("Cache-Control","no-store");self.send_header("X-Robots-Tag","noindex, nofollow");self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","DENY");self.send_header("Referrer-Policy","no-referrer");self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' data: https://cdn.shopify.com https://i.etsystatic.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://drive.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+        self.send_header("Cache-Control","public, max-age=300, must-revalidate" if urlsplit(self.path).path.startswith("/assets/") and self.command in ("GET","HEAD") else "no-store");self.send_header("X-Robots-Tag","noindex, nofollow");self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","DENY");self.send_header("Referrer-Policy","no-referrer");self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' data: https://cdn.shopify.com https://i.etsystatic.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://drive.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
         super().end_headers()
     def auth(self,admin=False):
         if not admin: return True
@@ -80,6 +80,18 @@ class Handler(SimpleHTTPRequestHandler):
             category,label,description=CATEGORY_PAGES[path]
             html=html.replace('data-view="collection"',f'data-view="collection" data-category-page="{category}"',1)
             html=html.replace('<h1 class="view-title">The J.FLEX <em>collection.</em></h1>',f'<p class="eyebrow">THE J.FLEX COLLECTION</p><h1 class="view-title">{label}</h1><p class="category-intro">{description}</p>',1)
+        canonical="https://jflyx-leather-v1-private-preview.onrender.com"+path
+        description=CATEGORY_PAGES[path][2] if path in CATEGORY_PAGES else {
+            "collection":"Explore the J.FLEX LEATHER collection of distinctive leather, PVC and occasionwear.",
+            "atelier":"Explore custom clothing and personalised design with J.FLEX LEATHER.",
+            "lookbook":"Discover the editorial lookbook and individual silhouettes of J.FLEX LEATHER.",
+            "studio":"Explore ecommerce and digital design services from the J.FLEX studio.",
+            "contact":"Contact J.FLEX LEATHER for enquiries, fit guidance and client care."
+        }[view]
+        html=re.sub(r'(<link rel="canonical" href=")[^"]+(")',lambda m:m[1]+canonical+m[2],html,count=1)
+        for attr,key,value in (("name","description",description),("property","og:description",description),("property","og:title",title+" | J.FLEX LEATHER"),("property","og:url",canonical)):
+            pattern=rf'(<meta {attr}="{key}" content=")[^"]*(")'
+            html=re.sub(pattern,lambda m:m[1]+value+m[2],html,count=1)
         payload=html.encode()
         self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(payload)));self.end_headers()
         if not head:self.wfile.write(payload)

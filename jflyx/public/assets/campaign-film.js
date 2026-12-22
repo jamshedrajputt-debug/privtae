@@ -1,2 +1,48 @@
-(()=>{const v=document.querySelector('.signature-film'),b=document.querySelector('.signature-film-toggle');if(!v||!b||document.body.hasAttribute('data-view'))return;const motion=matchMedia('(prefers-reduced-motion: reduce)');if(motion.matches)return;v.muted=true;v.src=v.dataset.src;v.addEventListener('playing',()=>{v.classList.add('is-playing');b.hidden=false;b.textContent='Pause film';b.setAttribute('aria-label','Pause campaign video')});v.addEventListener('pause',()=>{b.textContent='Play film';b.setAttribute('aria-label','Play campaign video')});v.addEventListener('error',()=>{v.classList.remove('is-playing');b.hidden=true});b.addEventListener('click',()=>{if(v.paused)v.play().catch(()=>{});else v.pause()});motion.addEventListener('change',e=>{if(e.matches){v.pause();v.classList.remove('is-playing');b.hidden=true}});v.play().catch(()=>{b.hidden=false;b.textContent='Play film';b.setAttribute('aria-label','Play campaign video')});})();
-(()=>{const v=document.querySelector('.editorial-full-film video'),b=document.querySelector('.editorial-film-pause');if(!v)return;const m=matchMedia('(prefers-reduced-motion: reduce)');v.muted=true;const sync=()=>{if(!b)return;b.toggleAttribute('data-paused',v.paused);b.textContent=v.paused?'Play':'Pause';b.setAttribute('aria-label',v.paused?'Play editorial film':'Pause editorial film')};v.addEventListener('playing',sync);v.addEventListener('pause',sync);if(b)b.addEventListener('click',()=>{if(v.paused)v.play().catch(sync);else v.pause()});if(m.matches){v.autoplay=false;v.pause();sync()}else v.play().catch(sync);})();
+'use strict';
+// Campaigns stay muted and only load when the viewer approaches them.
+(()=>{
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const hero=document.querySelector('.signature-film');
+ const entries=[
+  [hero,document.querySelector('.signature-film-toggle')],
+  [document.querySelector('.v8-film-embed video'),document.querySelector('.v8-film-pause')],
+  [document.querySelector('.editorial-full-film video'),document.querySelector('.editorial-film-pause')]
+ ];
+ for(const [video,button] of entries){
+  if(!video||!button)continue;
+  const isHero=video===hero;
+  if(isHero&&document.body.hasAttribute('data-view'))continue;
+  let loaded=false,visible=false,userPaused=false,manual=false;
+  video.autoplay=false;video.muted=true;
+  const sync=()=>{
+   button.hidden=false;
+   button.textContent=video.paused?'Play film':'Pause film';
+   button.setAttribute('aria-label',(video.paused?'Play':'Pause')+' '+(isHero?'hero campaign':'editorial campaign')+' film');
+  };
+  const start=()=>{
+   if(!loaded){
+    if(video.dataset.src)video.src=video.dataset.src;
+    for(const source of video.querySelectorAll('source[data-src]'))source.src=source.dataset.src;
+    loaded=true;video.load();
+   }
+   video.play().catch(sync);
+  };
+  const update=()=>{
+   if(visible&&!document.hidden&&!userPaused&&(!motion.matches||manual))start();
+   else video.pause();
+  };
+  video.addEventListener('playing',()=>{if(isHero)video.classList.add('is-playing');sync()});
+  video.addEventListener('pause',sync);
+  video.addEventListener('error',()=>{if(isHero)video.classList.remove('is-playing');sync()});
+  button.addEventListener('click',()=>{
+   if(!video.paused){userPaused=true;video.pause()}
+   else{visible=true;manual=true;userPaused=false;start()}
+  });
+  sync();
+  if('IntersectionObserver' in window){
+   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()},{threshold:0.05}).observe(video);
+  }else{visible=!!video.getClientRects().length;update()}
+  document.addEventListener('visibilitychange',update);
+  motion.addEventListener('change',()=>{manual=false;update()});
+ }
+})();

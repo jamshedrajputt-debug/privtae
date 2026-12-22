@@ -254,5 +254,34 @@ class Preview(unittest.TestCase):
   products={p['id'] for p in self.req('/api/catalogue')[1]['products']}
   self.assertTrue(set(editids)<=products)
 
+ def test_16_v36_audit_guards(self):
+  from html.parser import HTMLParser
+  class Audit(HTMLParser):
+   def __init__(self):super().__init__();self.images=[];self.videos=[];self.sources=[];self.links=[];self.meta=[]
+   def handle_starttag(self,t,attrs):
+    a=dict(attrs)
+    if t in ('img','video','source','link','meta'):getattr(self,{'img':'images','video':'videos','source':'sources','link':'links','meta':'meta'}[t]).append(a)
+  VIEWS=["/"+p+".html" for p in ("collection","atelier","lookbook","studio","contact","women","men","leather","pvc","dresses","accessories","jackets","trousers","tops","footwear","bags","gloves","belts","corsets","mini-dresses","midi-dresses","maxi-dresses","maid-styles","costumes")]
+  for path in ['/',*VIEWS,'/about.html','/client-care.html','/size-guide.html','/privacy.html','/account.html','/product.html']:
+   code,data,headers=self.req(path,None);self.assertEqual(code,200,path)
+   self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow')
+   self.assertEqual(headers['Cache-Control'],'no-store')
+   page=Audit();page.feed(data.decode())
+   self.assertTrue(any(x.get('rel')=='icon' for x in page.links),path)
+   self.assertTrue(any(x.get('name')=='robots' and 'noindex' in x.get('content','') for x in page.meta),path)
+   for img in page.images:self.assertTrue(img.get('width') and img.get('height'),path)
+   if path=='/' or path in VIEWS:
+    canonical='https://jflyx-leather-v1-private-preview.onrender.com'+path
+    self.assertTrue(any(x.get('rel')=='canonical' and x.get('href')==canonical for x in page.links),path)
+    self.assertTrue(all(v.get('preload')=='none' for v in page.videos),path)
+    self.assertTrue(all('src' not in v for v in page.sources),path)
+    self.assertEqual(len(page.videos),3)
+  home=self.req('/')[1].decode()
+  self.assertIn('v8-film-pause',home)
+  self.assertIn('class="menu-heading"',home)
+  self.assertNotIn('id="dialog-title"></h2>',home)
+  self.assertEqual(self.req('/assets/favicon.svg',None)[0],200)
+  self.assertIn('Disallow: /',self.req('/robots.txt',None)[1].decode())
+
 if __name__=='__main__':unittest.main(verbosity=2)
 
