@@ -235,3 +235,14 @@ body:not([data-view]) #contact:not(:target),body:not([data-view]) #studio:not(:t
 
 /* V29 shared luxury social identity */
 footer .house-social{display:flex;flex-direction:column;gap:12px;min-width:0;color:inherit}footer .house-social-icons{display:flex;flex-wrap:wrap;gap:9px}footer .house-social-icon{display:inline-flex;align-items:center;justify-content:center;width:39px;height:39px;border:1px solid #b99a7077;border-radius:50%;color:#d5b58b;background:transparent}footer .house-social small{font-size:11px;line-height:1.5;opacity:.8}footer .house-social strong{letter-spacing:.08em}footer .house-social svg{flex:none}footer .house-social-icon:hover{border-color:#d5b58b}footer .house-social-icons span{margin:0} @media(max-width:480px){footer .house-social{grid-column:1/-1}}
+
+/* V30 maison footer: dedicated horizontal social rail */
+footer .house-social{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between;gap:16px;padding:22px 0;border-top:1px solid #b99a7040}
+footer .house-social .house-social-icons{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start;flex-wrap:nowrap!important;gap:10px}
+footer .house-social-icon{flex:0 0 39px;width:39px;height:39px}
+footer .house-social strong{margin:0;white-space:nowrap}
+footer .house-social small{margin:0}
+footer a:not(.wordmark):focus-visible,footer button:focus-visible{outline:1px solid #d5b58b;outline-offset:4px}
+footer>p{letter-spacing:.025em;line-height:1.7}
+@media(max-width:700px){footer .house-social{flex-direction:column!important;align-items:flex-start!important;gap:12px}footer .house-social .house-social-icons{gap:10px}}
+@media(max-width:350px){footer .house-social-icon{flex-basis:34px;width:34px;height:34px}footer .house-social .house-social-icons{gap:7px}}
