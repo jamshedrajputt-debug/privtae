@@ -288,3 +288,35 @@ body[data-view=collection] #shop .catalogue{gap:32px 20px}
 body[data-view=collection] #shop .button.outline{color:#d4b98c;border-color:#d4b98c}
 @media(max-width:800px){body[data-view=collection] #shop .catalogue{gap:18px 10px}body[data-view=collection] #shop .product-info{padding:10px}body[data-view=collection] #shop .section-head{flex-wrap:wrap;gap:12px}}
 @media(prefers-reduced-motion:reduce){body[data-view=collection] #shop .luxe-piece{transition:none}}
+
+/* V33 Royal Noir editorial collection */
+.noir-banner,.noir-categories{display:none}
+body[data-view=collection] #shop{padding:0 clamp(14px,2vw,32px) 60px}
+body[data-view=collection] #shop .noir-banner{display:flex;align-items:center;min-height:clamp(320px,29vw,480px);margin-inline:calc(-1 * clamp(14px,2vw,32px));padding:40px 6%;background:linear-gradient(90deg,#090909 5%,#090909e8 28%,#09090920 75%),url('/assets/signature-campaign.webp') center 38%/cover no-repeat;border-bottom:1px solid #b99a70}
+.noir-banner>div{max-width:570px;text-align:center}
+.noir-banner h2{font-family:Georgia,serif;font-size:clamp(36px,4.5vw,72px);line-height:1.03;font-weight:400;margin:14px 0;color:#f5efe5}
+.noir-banner h2 em{color:#d4b98c;font-style:normal}
+.noir-banner p{color:#d4b98c;font-size:10px;letter-spacing:.18em}
+.noir-banner .noir-subtitle{font:italic clamp(18px,2vw,26px) Georgia,serif;color:#f5efe5;letter-spacing:0}
+.noir-banner .noir-motto{margin:24px 0}
+.noir-banner a{display:inline-block;padding:14px 28px;border:1px solid #d4b98c;color:#d4b98c;text-transform:uppercase;font-size:11px;letter-spacing:.14em}
+body[data-view=collection] #shop .noir-categories{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0 24px}
+.noir-categories a{position:relative;display:flex;align-items:center;justify-content:flex-end;min-height:112px;border:1px solid #b99a70;background:#090909;overflow:hidden;padding:14px;color:#f5efe5}
+.noir-categories img{position:absolute;inset:0;width:55%;height:100%;object-fit:cover;object-position:center 30%;mask-image:linear-gradient(90deg,#000 65%,transparent)}
+.noir-categories span{position:relative;font:clamp(18px,2vw,28px) Georgia,serif;text-transform:uppercase}
+.noir-categories small{display:block;font:10px Arial,sans-serif;letter-spacing:.13em;margin-top:8px;color:#d4b98c}
+body[data-view=collection] #shop .section-head{padding:0 0 12px;margin-bottom:12px}
+body[data-view=collection] #shop .section-head h2{font-size:clamp(22px,2.5vw,36px)}
+body[data-view=collection] #shop .section-head>div:before{display:none}
+body[data-view=collection] #shop .noir-layout{display:grid;grid-template-columns:minmax(190px,245px) minmax(0,1fr);gap:22px}
+body[data-view=collection] #shop .noir-sidebar{border:1px solid #b99a7055;padding:15px;align-self:start;min-width:0}
+body[data-view=collection] #shop .noir-sidebar:before{content:"FILTERS";display:block;color:#d4b98c;letter-spacing:.16em;padding-bottom:14px;border-bottom:1px solid #b99a7055;margin-bottom:12px}
+body[data-view=collection] #shop .noir-sidebar .filters{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:visible}
+body[data-view=collection] #shop .noir-sidebar .filters button{white-space:normal;padding:8px 5px;font-size:10px}
+body[data-view=collection] #shop .noir-sidebar :is(.catalogue-controls,.refine-grid){display:grid;grid-template-columns:1fr}
+body[data-view=collection] #shop .noir-sidebar :is(input,select){width:100%;min-width:0}
+body[data-view=collection] #shop .noir-results{min-width:0}
+body[data-view=collection] #shop .catalogue:not(.editorial-grid){grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+body[data-view=collection] #shop .catalogue.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1100px){body[data-view=collection] #shop .catalogue:not(.editorial-grid){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){body[data-view=collection] #shop .noir-layout{display:block}body[data-view=collection] #shop .noir-sidebar{margin-bottom:14px}body[data-view=collection] #shop .noir-sidebar .filters{display:flex;overflow:auto}body[data-view=collection] #shop .noir-sidebar .catalogue-controls{grid-template-columns:1fr 1fr}body[data-view=collection] #shop .noir-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body[data-view=collection] #shop .catalogue:not(.editorial-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body[data-view=collection] #shop .catalogue.editorial-grid{grid-template-columns:1fr}}
