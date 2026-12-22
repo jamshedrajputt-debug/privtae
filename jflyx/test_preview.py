@@ -314,6 +314,8 @@ class Preview(unittest.TestCase):
   for path in ('/','/collection.html','/about.html','/client-care.html','/size-guide.html','/privacy.html','/account.html','/product.html','/admin.html'):
    parser=Audit();parser.feed(self.req(path,'admin' if path=='/admin.html' else None)[1].decode())
  def test_20_v37_category_photos(self):
+  self.assertIn("if(category&&validCategory(category))",self.req("/assets/app.js")[1].decode())
+  self.assertIn(b"/assets/app.js?v=37", self.req("/")[1])
   from html.parser import HTMLParser
   class Cards(HTMLParser):
    def __init__(self):super().__init__();self.path='';self.photos={}
