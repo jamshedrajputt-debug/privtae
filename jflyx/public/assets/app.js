@@ -64,7 +64,7 @@ function renderProducts(){
 }
 let searchTimer;$('#product-search').oninput=()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{limit=12;renderProducts()},180)};
 for(const id of ['#sort-products','#material-filter','#size-filter','#color-filter','#price-filter'])$(id).onchange=()=>{limit=12;renderProducts()};
-$('#wishlist-filter').onclick=()=>{wishlistOnly=!wishlistOnly;limit=12;$('#wishlist-filter').setAttribute('aria-pressed',String(wishlistOnly));renderProducts()};$('[data-header-wishlist]').forEach(b=>b.onclick=()=>{const f=$('#wishlist-filter');if(f){if(!document.body.hasAttribute('data-view'))location.hash='shop';if(f.getAttribute('aria-pressed')!=='true')f.click();$('#shop')?.scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#wishlist-filter').onclick=()=>{wishlistOnly=!wishlistOnly;limit=12;$('#wishlist-filter').setAttribute('aria-pressed',String(wishlistOnly));renderProducts()};$$('[data-header-wishlist]').forEach(b=>b.onclick=()=>{const f=$('#wishlist-filter');if(f){if(!document.body.hasAttribute('data-view'))location.hash='shop';if(f.getAttribute('aria-pressed')!=='true')f.click();$('#shop')?.scrollIntoView({behavior:'smooth',block:'start'})}});
 $('#clear-filters').onclick=()=>{for(const id of ['#material-filter','#size-filter','#color-filter','#price-filter'])$(id).value='';$('#sort-products').value='edit';refreshFilter('')};
 $('#clear-recent').onclick=()=>{try{localStorage.removeItem('jflex-recent-pieces-v1')}catch{}renderRecent()};
 $('#load-more').onclick=()=>{const previous=limit;limit+=12;renderProducts();const next=$('#catalogue').children[previous]?.querySelector('a');if(next)next.focus({preventScroll:true})};
