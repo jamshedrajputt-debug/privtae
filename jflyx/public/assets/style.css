@@ -246,3 +246,19 @@ footer a:not(.wordmark):focus-visible,footer button:focus-visible{outline:1px so
 footer>p{letter-spacing:.025em;line-height:1.7}
 @media(max-width:700px){footer .house-social{flex-direction:column!important;align-items:flex-start!important;gap:12px}footer .house-social .house-social-icons{gap:10px}}
 @media(max-width:350px){footer .house-social-icon{flex-basis:34px;width:34px;height:34px}footer .house-social .house-social-icons{gap:7px}}
+
+/* V31 Maison design system — shared customer pages */
+:root{--maison-ink:#211b16;--maison-paper:#faf7f1;--maison-gold:#795e37;--maison-dark:#14110e}
+.info-shell,.detail-shell,.account-shell{background:var(--maison-paper);color:var(--maison-ink)}
+.info-shell h1,.detail-shell h1,.account-shell h1{font-weight:400;letter-spacing:-.035em;line-height:1.08;overflow-wrap:anywhere}
+.info-shell h2,.account-shell h2{font-weight:400;line-height:1.2}
+.info-shell p,.account-shell p,.detail-info p{line-height:1.7}
+.info-shell .care-card,.account-shell .panel{border-radius:0;border-color:#d8cbb7}
+.shop .piece-name,.signature-products .piece-name{overflow-wrap:anywhere;line-height:1.5}
+.shop .product-photo,.signature-products .product-photo{aspect-ratio:4/5;overflow:hidden;background:#eae4da}
+.shop .product-photo img,.signature-products .product-photo img{transition:transform .45s ease}
+@media(hover:hover){.shop .product-photo:hover img,.signature-products .product-photo:hover img{transform:scale(1.025)}}
+:is(main,footer) :is(a,button,input,select,textarea):focus-visible{outline:2px solid #9d8056;outline-offset:3px}
+footer .house-social .house-social-icons{flex-direction:row!important}
+@media(max-width:600px){.info-shell h1,.detail-shell h1,.account-shell h1{font-size:clamp(32px,8vw,48px)}.info-shell,.detail-shell,.account-shell{min-width:0}.detail-info,.detail-gallery,.account-shell .panel{min-width:0}.detail-info .variant-choice{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.shop .product-photo img,.signature-products .product-photo img{transition:none}}
