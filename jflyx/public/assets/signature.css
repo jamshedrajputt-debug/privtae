@@ -392,3 +392,16 @@ body:not([data-view]) #home.signature-campaign .signature-copy{width:100%;max-wi
 .editorial-film-pause{position:absolute;right:20px;bottom:20px;background:#100c09aa;color:#e6c69b;border:1px solid #b99a70;padding:8px 12px;opacity:0;transition:opacity .2s}
 .editorial-full-film:hover .editorial-film-pause,.editorial-film-pause:focus-visible,.editorial-film-pause[data-paused]{opacity:1}
 @media(max-width:800px){body:not([data-view]) #home.signature-campaign{min-height:clamp(580px,calc(100svh - 90px),800px)!important}body:not([data-view]) #home.signature-campaign .signature-copy{max-width:100%!important}.editorial-full-film video{height:65svh}}
+
+/* V31 consistent editorial hierarchy */
+.signature-section{padding-block:clamp(48px,6vw,90px)}
+.signature-heading h2,.signature-story h2,.signature-journal h2{font-size:clamp(34px,4.3vw,66px);line-height:1.05;letter-spacing:-.035em}
+.signature-section:not(.signature-collections):not(.v8-gallery-1):not(.v8-concierge-strip) .signature-kicker{color:#795e37}
+.signature-heading p:not(.signature-kicker){line-height:1.65;max-width:55ch}
+.signature-edit,.signature-journal{background:#faf7f1}
+.v8-gallery-0{background:#f5efe5}.v8-gallery-2{background:#eee5d7}
+.v8-gallery-grid>*{min-width:0}
+.signature-story-copy{padding:clamp(36px,6vw,90px)}
+.signature-products .product-info{padding-block:15px 10px}
+.signature-products .price-line{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.signature-heading{flex-wrap:wrap;align-items:flex-start;gap:12px}.signature-heading .signature-link{margin-top:0}.signature-heading h2,.signature-story h2,.signature-journal h2{font-size:clamp(32px,8vw,48px)}.signature-section{padding-block:42px}.signature-story-copy{padding:40px 6%}}
