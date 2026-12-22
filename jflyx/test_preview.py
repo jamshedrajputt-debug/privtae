@@ -241,7 +241,7 @@ class Preview(unittest.TestCase):
   self.assertIn('/assets/jflex-web.mp4',html)
   self.assertIn('/assets/J_Flex_20_Second_Cinematic_Leather_Ad.mp4',html)
   self.assertIn('autoplay muted loop playsinline',html)
-  self.assertIn('The art of<br><em>leather.</em>',html)
+  self.assertIn('Leather.<br><em>Defined by you.</em>',html)
   for asset in ('/assets/signature.css','/assets/signature-campaign.webp'):
    self.assertEqual(self.req(asset,None)[0],200)
    self.assertEqual(self.req(asset)[0],200)
