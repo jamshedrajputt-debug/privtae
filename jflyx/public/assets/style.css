@@ -232,3 +232,6 @@ body:not([data-view]) #contact:not(:target),body:not([data-view]) #studio:not(:t
 .detail-header .wordmark span{color:#d5bc91}
 .detail-shell .gallery-arrow,.detail-shell .photo-count{background:#141412e8;color:#fff7e9;border-color:#c8ae8099}
 .detail-shell .variant-choice[aria-pressed=true] *{color:#fff9ee}
+
+/* V29 shared luxury social identity */
+footer .house-social{display:flex;flex-direction:column;gap:12px;min-width:0;color:inherit}footer .house-social-icons{display:flex;flex-wrap:wrap;gap:9px}footer .house-social-icon{display:inline-flex;align-items:center;justify-content:center;width:39px;height:39px;border:1px solid #b99a7077;border-radius:50%;color:#d5b58b;background:transparent}footer .house-social small{font-size:11px;line-height:1.5;opacity:.8}footer .house-social strong{letter-spacing:.08em}footer .house-social svg{flex:none}footer .house-social-icon:hover{border-color:#d5b58b}footer .house-social-icons span{margin:0} @media(max-width:480px){footer .house-social{grid-column:1/-1}}
