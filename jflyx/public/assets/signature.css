@@ -263,3 +263,25 @@ body:not([data-view]) #home.signature-campaign::after{background:linear-gradient
 .v8-gallery-1 .signature-kicker,.v8-gallery-1 .signature-link,.v8-concierge-strip .signature-kicker{color:#f0f0f0}
 .v8-gallery-1 .signature-heading h2 em{color:#d7d7d7}
 @media(max-width:1100px){.royal-masthead .mega-panel{position:static;max-height:none;overflow:visible}}
+
+/* V10 — Runway Noir collection editorial; original catalogue photography retained. */
+#collections.signature-collections{background:linear-gradient(125deg,#171717,#090909 75%);color:#f5f3ef;padding:clamp(24px,3vw,48px) var(--page-pad);border-top:1px solid #ffffff35;--signature-ink:#fff;--signature-rule:#ffffff30}
+#collections .signature-heading{margin-bottom:clamp(18px,2vw,30px);align-items:end}
+#collections .signature-heading h2{font-size:clamp(2.5rem,4.5vw,5rem);color:#fff;line-height:1.05}
+#collections .signature-heading h2 em{color:#bdbdbd}
+#collections .signature-kicker{color:#bdbdbd}
+#collections .signature-link{color:#fff;border-color:#ffffff70}
+#collections .signature-category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.5vw,24px)}
+#collections .signature-category{position:relative;isolation:isolate;overflow:hidden;border:1px solid #ffffff35;border-radius:12px;color:#fff;background:#161616}
+#collections .signature-category-image{aspect-ratio: 5/4;background:#161616}
+#collections .signature-category-image img{object-position:center 28%;filter:saturate(.78) brightness(.88)}
+#collections .signature-category::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000e 0%,#0008 23%,transparent 65%);pointer-events:none}
+#collections .signature-category-name{position:absolute;z-index:1;bottom:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 10px 24px;border:0;text-align:center}
+#collections .signature-category-name h3{font-size:clamp(1.5rem,2.6vw,2.9rem);text-transform:uppercase;letter-spacing:.045em;color:#fff;margin:0}
+#collections .signature-category-name>span{color:#fff;border:1px solid #ffffffa0;padding:9px 18px;font-size:10px;letter-spacing:.15em;transition:background .2s,color .2s}
+#collections .signature-category:hover .signature-category-name>span{background:#fff;color:#111}
+#collections .signature-category-links{margin-top:18px}
+#collections .signature-category-links a{color:#ddd}
+#collections a:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:700px){#collections .signature-category-grid{display:grid;grid-template-columns:repeat(3,minmax(220px,76%));overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 3px 12px;scrollbar-width:thin;scrollbar-color:#777 #171717}#collections .signature-category{scroll-snap-align:start}#collections .signature-category:last-child{grid-column:auto}#collections .signature-category .signature-category-image{aspect-ratio:4/5}#collections .signature-category-name{padding-bottom:20px}#collections .signature-heading{align-items:start}#collections .signature-category-links{justify-content:flex-start;gap:4px 16px}}
+@media(prefers-reduced-motion:reduce){#collections .signature-category-name>span{transition:none}}
