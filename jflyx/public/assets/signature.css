@@ -166,3 +166,32 @@ body[data-category-page] #shop{background:#f9f7f2;color:#171612;--gold:#795e37;-
 @media(max-width:1250px){.royal-masthead .masthead-top{min-height:165px;grid-template-columns:minmax(80px,1fr) minmax(180px,1.7fr) minmax(142px,1fr)}.royal-masthead .royal-wordmark strong{font-size:clamp(65px,7vw,100px)}.royal-masthead nav{gap:9px;padding:0 15px}.royal-masthead nav>a,.royal-masthead .mega>summary{font-size:11px;min-height:52px}}
 @media(max-width:800px){.royal-benefits{justify-content:flex-start;overflow:hidden;flex-wrap:nowrap;gap:13px;min-height:34px;padding:7px 12px}.royal-benefit{font-size:11px}.royal-benefit svg{width:18px;height:18px}.royal-benefit:nth-of-type(n+3),.royal-divider:nth-of-type(n+3){display:none}.royal-masthead .masthead-top{min-height:99px;grid-template-columns:minmax(47px,1fr) auto minmax(80px,1fr);gap:3px;padding:8px 3%}.royal-masthead .royal-wordmark strong{font-size:clamp(38px,8vw,65px)}.royal-crown-row{height:20px;width:85px;gap:5px}.royal-crown{width:28px;height:20px}.royal-leather-row{gap:5px;margin-top:1px!important}.royal-leather-row>span{font-size:10px!important;letter-spacing:.3em}.royal-masthead .royal-menu{gap:5px;font-size:0;padding:2px}.royal-menu-label{display:none}.royal-hamburger{width:25px;gap:5px}.royal-tools{gap:2px}.royal-masthead .royal-tools button{width:32px;min-width:30px;height:42px}.royal-tools svg{width:23px;height:23px}.royal-tools button[data-header-wishlist],.royal-tools button[data-open="account"]{display:none}.royal-wish-count,.royal-bag-count{right:-2px;top:2px}.royal-masthead nav{display:none;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;max-height:75dvh;overflow:auto;padding:0 5%}.royal-masthead nav.open{display:flex}.royal-masthead nav>a,.royal-masthead .mega>summary{min-height:46px;font-size:14px;letter-spacing:.08em}.royal-masthead .mega-panel{position:static;display:grid;grid-template-columns:1fr;gap:14px;box-shadow:none;padding:15px}}
 @media(max-width:390px){.royal-masthead .royal-wordmark strong{font-size:36px}.royal-masthead .masthead-top{grid-template-columns:39px 1fr 70px}.royal-masthead .royal-tools button{width:29px;min-width:29px}.royal-tools svg{width:20px;height:20px}.royal-leather-row>span{font-size:9px!important}.royal-benefit:nth-of-type(n+2){display:none}.royal-divider{display:none}}
+
+/* V8.2 polish: compact fashion-house header, retained approved colors and interactions */
+.royal-benefits{min-height:30px;padding:4px 2%;gap:clamp(9px,1.3vw,23px);font-size:clamp(10px,.86vw,12px);border-bottom-color:#9b7955}
+.royal-benefit{gap:7px}.royal-benefit svg{height:17px;width:17px}.royal-divider{font-size:13px}
+.royal-masthead .masthead-top{min-height:106px;padding:8px clamp(18px,3vw,50px);grid-template-columns:minmax(115px,1fr) minmax(220px,1.5fr) minmax(165px,1fr);gap:12px}
+.royal-masthead .royal-menu{font-size:12px;gap:10px}.royal-hamburger{width:25px;gap:5px}
+.royal-masthead .royal-wordmark{gap:1px}
+.royal-masthead .royal-wordmark strong{font-size:clamp(45px,4.1vw,72px);line-height:.94}
+.royal-crown-row{width:108px;height:21px;gap:7px}.royal-crown{width:31px;height:23px}
+.royal-leather-row{gap:12px;margin-top:4px!important}.royal-leather-row>span{font-size:clamp(10px,1vw,14px)!important;letter-spacing:.45em}
+.royal-tools{gap:clamp(5px,.85vw,13px)}.royal-masthead .royal-tools button{width:36px;min-width:34px;height:44px}.royal-tools svg{width:24px;height:24px}
+.royal-masthead nav{gap:clamp(6px,1vw,18px);padding:0 clamp(16px,2.6vw,44px)}
+.royal-masthead nav>a,.royal-masthead .mega>summary{font-size:clamp(9px,.77vw,12px);min-height:43px;letter-spacing:.045em}
+@media(min-width:801px) and (max-width:1250px){
+ .royal-masthead .masthead-top{min-height:94px;grid-template-columns:minmax(100px,1fr) minmax(180px,1.35fr) minmax(140px,1fr)}
+ .royal-masthead .royal-wordmark strong{font-size:clamp(43px,4.4vw,59px)}
+ .royal-masthead nav{justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;gap:18px;padding-inline:18px}
+ .royal-masthead nav>a,.royal-masthead .mega>summary{min-height:41px;font-size:10px}
+}
+@media(max-width:800px){
+ .royal-benefits{min-height:27px;max-height:30px;gap:9px;padding:4px 12px}
+ .royal-benefit{font-size:10px}.royal-benefit svg{width:15px;height:15px}
+ .royal-masthead .masthead-top{min-height:70px;grid-template-columns:minmax(42px,1fr) auto minmax(72px,1fr);padding:6px 3%}
+ .royal-masthead .royal-wordmark strong{font-size:clamp(34px,7.1vw,49px)}
+ .royal-crown-row{width:65px;height:14px}.royal-crown{width:21px;height:15px}
+ .royal-leather-row{gap:5px;margin-top:0!important}.royal-leather-row>span{font-size:9px!important;letter-spacing:.23em}
+ .royal-hamburger{width:22px;gap:4px}.royal-masthead .royal-tools button{width:32px;min-width:30px;height:40px}.royal-tools svg{width:21px;height:21px}
+}
+@media(max-width:390px){.royal-masthead .masthead-top{grid-template-columns:35px 1fr 64px}.royal-masthead .royal-wordmark strong{font-size:32px}.royal-leather-row>span{font-size:8px!important}.royal-tools svg{width:19px;height:19px}}
