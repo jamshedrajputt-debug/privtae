@@ -301,3 +301,20 @@ body:not([data-view]) #home.signature-campaign::after{background:linear-gradient
 #collections .signature-category-name>span{border-color:#c7a576;color:#e6c69b}
 @media(max-width:1000px){#collections .signature-heading{flex-direction:column;gap:12px}#collections .signature-heading .signature-link{position:static}}
 @media(max-width:700px){#collections .signature-category .signature-category-image{aspect-ratio:5/4}#collections .signature-category-name{width:58%}}
+
+/* V12 — champagne campaign split; preserve both campaign films. */
+body:not([data-view]) .royal-masthead{margin-bottom:0;background:#080706;border-bottom:1px solid #b99a70}
+body:not([data-view]) .royal-masthead nav{border-top-color:#b99a7070}
+body:not([data-view]) #home.signature-campaign{min-height:clamp(350px,32vw,560px);background:#090705;border-bottom:1px solid #b99a70}
+body:not([data-view]) #home.signature-campaign .signature-photo{inset:0 0 0 50%}
+body:not([data-view]) #home.signature-campaign .signature-photo img{filter:none;object-position:85% center}
+body:not([data-view]) #home.signature-campaign .signature-film{inset:0 auto 0 0;width:50%;filter:none;object-fit:cover;background:#090705}
+body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(90deg,#090705a8 0%,#09070565 38%,#090705 50%,transparent 72%)}
+body:not([data-view]) #home .signature-copy{max-width:50%;padding:38px 4vw 60px}
+body:not([data-view]) #home .signature-copy h1{font-size:clamp(2.7rem,4.8vw,5.8rem);letter-spacing:.01em}
+body:not([data-view]) #home .signature-copy h1 em{color:#e6c69b;font-style:normal}
+body:not([data-view]) #home .signature-copy .signature-primary,body:not([data-view]) #home .signature-copy .signature-secondary{background:#090705b0;color:#e6c69b;border:1px solid #c7a576}
+body:not([data-view]) #home .signature-film-toggle{left:4vw;right:auto;bottom:12px;border-color:#c7a576;color:#e6c69b}
+body:not([data-view]) #home .signature-bottom{bottom:12px;left:25%;right:4%}
+body:not([data-view]) .royal-bag-count{background:#e6c69b}
+@media(max-width:800px){body:not([data-view]) #home.signature-campaign{min-height:590px}body:not([data-view]) #home.signature-campaign .signature-photo{inset:0 0 0 0}body:not([data-view]) #home.signature-campaign .signature-film{width:50%;height:46%;inset:0 auto auto 0}body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#090705 0%,#090705d9 32%,transparent 80%)}body:not([data-view]) #home .signature-copy{max-width:100%;padding:300px 6% 65px}body:not([data-view]) #home .signature-film-toggle{top:12px;bottom:auto}body:not([data-view]) #home .signature-bottom{left:6%;right:6%}}
