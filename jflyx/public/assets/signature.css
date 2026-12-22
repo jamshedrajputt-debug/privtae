@@ -405,3 +405,6 @@ body:not([data-view]) #home.signature-campaign .signature-copy{width:100%;max-wi
 .signature-products .product-info{padding-block:15px 10px}
 .signature-products .price-line{font-variant-numeric:tabular-nums}
 @media(max-width:700px){.signature-heading{flex-wrap:wrap;align-items:flex-start;gap:12px}.signature-heading .signature-link{margin-top:0}.signature-heading h2,.signature-story h2,.signature-journal h2{font-size:clamp(32px,8vw,48px)}.signature-section{padding-block:42px}.signature-story-copy{padding:40px 6%}}
+
+/* V35 House editorial film */
+.signature-discover+.editorial-full-film{background:#090909;border-block:1px solid #b99a7055;position:relative;overflow:hidden}.signature-discover+.editorial-full-film video{display:block;width:100%;height:clamp(380px,65vw,760px);object-fit:contain;background:#090909}.signature-discover+.editorial-full-film .editorial-film-caption{color:#f5efe5}.signature-discover+.editorial-full-film .signature-kicker{color:#d4b98c}@media(max-width:700px){.signature-discover+.editorial-full-film video{height:clamp(320px,95vw,560px)}}
