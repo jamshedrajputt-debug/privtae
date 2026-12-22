@@ -285,3 +285,19 @@ body:not([data-view]) #home.signature-campaign::after{background:linear-gradient
 #collections a:focus-visible{outline:2px solid white;outline-offset:3px}
 @media(max-width:700px){#collections .signature-category-grid{display:grid;grid-template-columns:repeat(3,minmax(220px,76%));overflow-x:auto;scroll-snap-type:x mandatory;padding:3px 3px 12px;scrollbar-width:thin;scrollbar-color:#777 #171717}#collections .signature-category{scroll-snap-align:start}#collections .signature-category:last-child{grid-column:auto}#collections .signature-category .signature-category-image{aspect-ratio:4/5}#collections .signature-category-name{padding-bottom:20px}#collections .signature-heading{align-items:start}#collections .signature-category-links{justify-content:flex-start;gap:4px 16px}}
 @media(prefers-reduced-motion:reduce){#collections .signature-category-name>span{transition:none}}
+
+/* V11 Signature Collection — champagne editorial */
+#collections.signature-collections{background:radial-gradient(ellipse at 50% 0,#292016 0,#090807 55%,#050505 100%);border-top:1px solid #b99a70;padding-top:24px}
+#collections .signature-heading{position:relative;display:flex;justify-content:center;text-align:center;margin-bottom:24px;align-items:center}
+#collections .signature-heading h2{font-size:clamp(1.65rem,3vw,3rem);letter-spacing:.08em;text-transform:uppercase;color:#e6c69b;margin:0 0 12px}
+#collections .signature-kicker{color:#d5c5b0;font-size:10px;letter-spacing:.18em;margin:0}
+#collections .signature-heading .signature-link{position:absolute;right:0;bottom:0;color:#e6c69b;font-size:10px}
+#collections .signature-category{border:1px solid #b99a70;border-radius:10px}
+#collections .signature-category-image{aspect-ratio: 5/3}
+#collections .signature-category-image img{object-position:70% 25%;filter:saturate(.85) brightness(.9)}
+#collections .signature-category::after{background:linear-gradient(90deg,#090705f5 0%,#090705c9 25%,#09070535 62%,transparent 100%)}
+#collections .signature-category-name{top:0;bottom:0;right:auto;width:52%;justify-content:center;align-items:flex-start;text-align:left;padding:16px;gap:12px}
+#collections .signature-category-name h3{font-size:clamp(1.15rem,2vw,2.3rem);color:#f3dfc4}
+#collections .signature-category-name>span{border-color:#c7a576;color:#e6c69b}
+@media(max-width:1000px){#collections .signature-heading{flex-direction:column;gap:12px}#collections .signature-heading .signature-link{position:static}}
+@media(max-width:700px){#collections .signature-category .signature-category-image{aspect-ratio:5/4}#collections .signature-category-name{width:58%}}
