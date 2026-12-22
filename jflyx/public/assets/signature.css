@@ -343,13 +343,3 @@ body:not([data-view]) #home .signature-copy{max-width:760px!important;padding:65
 body:not([data-view]) #home .signature-film-toggle{left:auto;right:4%;top:auto;bottom:42px;z-index:3}
 @media(max-width:800px){body:not([data-view]) #home.signature-campaign{min-height:580px}body:not([data-view]) #home .signature-copy{max-width:100%!important;padding:100px 6% 75px}body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#090705d9, #09070555 48%,transparent 85%)!important}}
 
-/* V17 diagonal editorial campaign */
-body:not([data-view]) #home.signature-campaign .signature-photo{display:block!important;inset:0!important;width:100%!important;height:100%!important;background:#17100b;z-index:0!important}
-body:not([data-view]) #home.signature-campaign .signature-photo img{visibility:hidden}
-body:not([data-view]) #home.signature-campaign .signature-photo::after{content:"";position:absolute;inset:0 0 0 42%;background:url('/assets/jflex-reference-model.webp') center 65%/cover no-repeat;transform:scale(1.02);transform-origin:right center}
-body:not([data-view]) #home.signature-campaign .signature-film{inset:0!important;width:70%!important;height:100%!important;clip-path:polygon(0 0,60% 0,100% 100%,0 100%);z-index:1!important}
-body:not([data-view]) #home.signature-campaign::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:#d5aa72;clip-path:polygon(42% 0,42.15% 0,70.15% 100%,70% 100%)}
-body:not([data-view]) #home.signature-campaign::after{z-index:1!important;background:linear-gradient(90deg,#090705a8,transparent 65%)!important}
-body:not([data-view]) #home .signature-copy{max-width:42%!important;padding-inline:4vw}
-body:not([data-view]) #home .signature-actions{flex-wrap:wrap}
-@media(max-width:800px){body:not([data-view]) #home .signature-copy{max-width:100%!important;padding:260px 6% 65px}body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#090705e8,transparent 85%)!important}}
