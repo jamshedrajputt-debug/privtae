@@ -283,5 +283,49 @@ class Preview(unittest.TestCase):
   self.assertEqual(self.req('/assets/favicon.svg',None)[0],200)
   self.assertIn('Disallow: /',self.req('/robots.txt',None)[1].decode())
 
+
+ def test_17_v37_normalized_routes(self):
+  import http.client
+  for path in ('/%61dmin.html','/assets/../admin.html','/assets/%2e%2e/admin.html','/api/%61dmin/inbox'):
+   for method in ('GET','HEAD'):
+    conn=http.client.HTTPConnection('127.0.0.1',8765)
+    conn.request(method,path);resp=conn.getresponse()
+    self.assertIn(resp.status,(401,404),path);resp.read();conn.close()
+  status,_,headers=self.req('/')
+  self.assertEqual(headers['Cross-Origin-Opener-Policy'],'same-origin')
+  self.assertIn('geolocation=()',headers['Permissions-Policy'])
+  self.assertEqual(self.req('/assets/admin.js',None)[0],200)
+ def test_18_session_expiry(self):
+  import sqlite3
+  d={'email':'expiry@example.com','password':'test-password-123'}
+  status,_,h=self.req('/api/register',body=d);self.assertEqual(status,200)
+  cookie=h['Set-Cookie'].split(';')[0]
+  self.assertEqual(self.req('/api/account',cookie=cookie)[1]['email'],d['email'])
+  with sqlite3.connect(self.tmp.name+'/test.db') as c:
+   c.execute('UPDATE sessions SET expires=0 WHERE visitor=?',(cookie.split('=',1)[1],))
+  self.assertIsNone(self.req('/api/account',cookie=cookie)[1]['email'])
+  self.assertEqual(self.req('/api/measurements',body={'clear':True},cookie=cookie)[0],401)
+ def test_19_v37_markup(self):
+  from html.parser import HTMLParser
+  class Audit(HTMLParser):
+   def handle_starttag(self,tag,attrs):
+    names=[k for k,v in attrs]
+    if len(names)!=len(set(names)):raise AssertionError((tag,names))
+  for path in ('/','/collection.html','/about.html','/client-care.html','/size-guide.html','/privacy.html','/account.html','/product.html','/admin.html'):
+   parser=Audit();parser.feed(self.req(path,'admin' if path=='/admin.html' else None)[1].decode())
+ def test_20_v37_category_photos(self):
+  from html.parser import HTMLParser
+  class Cards(HTMLParser):
+   def __init__(self):super().__init__();self.path='';self.photos={}
+   def handle_starttag(self,t,attrs):
+    a=dict(attrs)
+    if t=='a':self.path=a.get('href','')
+    if t=='img' and self.path.endswith('#shop'):self.photos[self.path]=a['src']
+  parser=Cards();parser.feed(self.req('/')[1].decode())
+  products={x['id']:x for x in self.req('/api/catalogue')[1]['products']}
+  for category,pid in {'trousers':'4585700072','mini-dresses':'4642581016','maxi-dresses':'4606941123','footwear':'4628864397','gloves':'4575736338','costumes':'4643967624'}.items():
+   self.assertEqual(parser.photos['/'+category+'.html#shop'],products[pid]['images'][0])
+  self.assertEqual(parser.photos['/bags.html#shop'],'/assets/signature-campaign.webp')
+
 if __name__=='__main__':unittest.main(verbosity=2)
 

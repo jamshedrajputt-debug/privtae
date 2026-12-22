@@ -68,3 +68,11 @@
 ## Applied patterns
 Fashion-first hero and category discovery; direct atelier workflow; honest catalogue/empty bag; compact customer utilities; accessible navigation; real preview inbox, secondary studio. Future: Shopify Markets, verified stock, price, returns, checkout, and order tracking. No claim of outperforming benchmarks without comparative testing.
 
+
+## V37 Platinum — preview technical hardening
+- Normalize routes for authorization; reject dot segments and control characters; protect admin GET and HEAD aliases; secure cookies on Render HTTPS, HSTS on HTTPS, COOP and permissions policy.
+- Seven-day authenticated session expiry with additive SQLite migration; bounded request limiter and separate account throttling; notification failure logging without message data.
+- Repair category deep links and editorial labels, header wishlist routing, invalid stored Shopify bag entries and gallery image selection fallback; disable stale checkout in Etsy mode.
+- Correct category gallery images with existing catalogue listings; bag category uses an editorial concept rather than an unrelated product (no verified bags). Deduplicate markup attributes and supply smaller image candidates.
+- Preserve every catalogue listing, all three campaign films, noindex and existing style. Captions for audio-bearing films remain pending verified transcription; no fabricated captions. Preview data remains ephemeral on the existing hosting plan.
+- Regression checks cover all 31 public routes, 256 products and 2,214 photo references, account isolation, session expiry, normalized admin paths, noindex, markup and category image correctness.

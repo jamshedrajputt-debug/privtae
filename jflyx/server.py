@@ -4,8 +4,11 @@ from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit, parse_qs, unquote
 import hashlib
+import posixpath
+import logging
+SESSION_TTL=7*24*60*60
 from shopify_adapter import catalogue, checkout
 from etsy_catalogue import etsy_catalogue, PRODUCTS
 PRODUCT_IDS={p["id"] for p in PRODUCTS}
@@ -32,6 +35,12 @@ with db() as c:
     CREATE TABLE IF NOT EXISTS wishlist(email TEXT NOT NULL, product_id TEXT NOT NULL, PRIMARY KEY(email,product_id));
     CREATE TABLE IF NOT EXISTS measurements(email TEXT PRIMARY KEY, data TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS bookings(slot TEXT PRIMARY KEY,name TEXT NOT NULL,email TEXT NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP);""")
+    if "expires" not in {r[1] for r in c.execute("PRAGMA table_info(sessions)")}:
+        c.execute("ALTER TABLE sessions ADD COLUMN expires INTEGER NOT NULL DEFAULT 0")
+        c.execute("UPDATE sessions SET expires=?", (int(time.time())+SESSION_TTL,))
+    c.execute("DELETE FROM sessions WHERE expires <= ?", (int(time.time()),))
+def active_session(c, visitor):
+    return c.execute("SELECT email FROM sessions WHERE visitor=? AND expires>?", (visitor,int(time.time()))).fetchone()
 def slots():
     now=datetime.now(timezone.utc); return [(now+timedelta(days=d)).strftime("%Y-%m-%d")+f"T{h:02d}:00:00Z" for d in range(1,15) if (now+timedelta(days=d)).weekday()<5 for h in (10,14,16)]
 def notify(subject, body):
@@ -43,13 +52,37 @@ def notify(subject, body):
         with smtplib.SMTP_SSL(host,int(os.getenv("SMTP_PORT","465")),timeout=5,context=ssl.create_default_context()) as s:
             s.login(os.environ["SMTP_USER"],os.environ["SMTP_PASSWORD"]);s.send_message(m)
         return True
-    except Exception: return False
+    except Exception as exc:
+        logging.warning("Enquiry notification failed: %s", type(exc).__name__)
+        return False
 limits={}; lock=threading.Lock()
+def rate_allowed(key, maximum):
+    now=time.monotonic()
+    with lock:
+        # Remove expired keys and bound memory even under distributed traffic.
+        for k in list(limits):
+            if not limits[k] or now-limits[k][-1]>=60: del limits[k]
+        if key not in limits and len(limits)>=4096: return False
+        prior=[x for x in limits.get(key,[]) if now-x<60]
+        if len(prior)>=maximum:return False
+        limits[key]=prior+[now]
+        return True
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self,*a,**kw): super().__init__(*a,directory=str(ROOT/"public"),**kw)
     def log_message(self,fmt,*args): pass
+    def secure(self):
+        return os.getenv("HTTPS_ONLY")=="1" or (os.getenv("RENDER")=="true" and self.headers.get("X-Forwarded-Proto","").split(",")[0].strip()=="https")
+    def route(self):
+        try: decoded=unquote(urlsplit(self.path).path,errors="strict")
+        except (UnicodeError,ValueError): return None
+        if any(x==".." or x=="." for x in decoded.split("/")) or "\\" in decoded or any(ord(x)<32 for x in decoded):
+            return None
+        return posixpath.normpath("/"+decoded.lstrip("/"))
     def end_headers(self):
-        self.send_header("Cache-Control","public, max-age=300, must-revalidate" if urlsplit(self.path).path.startswith("/assets/") and self.command in ("GET","HEAD") else "no-store");self.send_header("X-Robots-Tag","noindex, nofollow");self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","DENY");self.send_header("Referrer-Policy","no-referrer");self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' data: https://cdn.shopify.com https://i.etsystatic.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://drive.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+        if self.secure(): self.send_header("Strict-Transport-Security","max-age=31536000")
+        self.send_header("Cross-Origin-Opener-Policy","same-origin")
+        self.send_header("Permissions-Policy","camera=(), microphone=(), geolocation=()")
+        self.send_header("Cache-Control","public, max-age=300, must-revalidate" if (self.route() or "").startswith("/assets/") and self.command in ("GET","HEAD") else "no-store");self.send_header("X-Robots-Tag","noindex, nofollow");self.send_header("X-Content-Type-Options","nosniff");self.send_header("X-Frame-Options","DENY");self.send_header("Referrer-Policy","no-referrer");self.send_header("Content-Security-Policy","default-src 'self'; img-src 'self' data: https://cdn.shopify.com https://i.etsystatic.com; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://drive.google.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
         super().end_headers()
     def auth(self,admin=False):
         if not admin: return True
@@ -61,7 +94,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_response(401);self.send_header("WWW-Authenticate",'Basic realm="J.FLEX admin" ' if admin else 'Basic realm="J.FLEX private preview"');self.end_headers();return False
     def json(self,status,data,cookie=None):
         b=json.dumps(data,ensure_ascii=False).encode();self.send_response(status);self.send_header("Content-Type","application/json; charset=utf-8");self.send_header("Content-Length",str(len(b)))
-        if cookie: self.send_header("Set-Cookie",f"mjvisitor={cookie}; Path=/; HttpOnly; SameSite=Strict"+("; Secure" if os.getenv("HTTPS_ONLY")=="1" else ""))
+        if cookie: self.send_header("Set-Cookie",f"mjvisitor={cookie}; Path=/; HttpOnly; SameSite=Strict"+("; Secure" if self.secure() else ""))
         self.end_headers();self.wfile.write(b)
     def visitor(self):
         m=re.search(r"(?:^|;\s*)mjvisitor=([a-f0-9]{64})(?:;|$)",self.headers.get("Cookie",""));return (m.group(1),None) if m else (v:=secrets.token_hex(32),v)
@@ -96,14 +129,18 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(payload)));self.end_headers()
         if not head:self.wfile.write(payload)
     def do_HEAD(self):
-        path=urlsplit(self.path).path
+        path=self.route()
+        if path is None: self.send_error(404);return
         if self.auth(path.startswith("/admin") or path.startswith("/api/admin")):
             if path in VIEWS:return self.send_view(path,head=True)
             if path=="/":self.path="/index.html"
-            if not Path(self.translate_path(self.path)).is_file():self.send_error(404);return
+            target=Path(self.translate_path(self.path))
+            if target.name.startswith("admin") and target.parent==ROOT/"public" and not path.startswith("/admin") and not self.auth(True):return
+            if not target.is_file():self.send_error(404);return
             super().do_HEAD()
     def do_GET(self):
-        path=urlsplit(self.path).path
+        path=self.route()
+        if path is None: return self.json(404,{"error":"Not found"})
         if path=="/healthz": return self.json(200,{"ok":True})
         if path=="/preview-login":
             self.send_response(303);self.send_header("Location","/");self.end_headers();return
@@ -120,7 +157,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path=="/api/account":
             v,new=self.visitor()
             with db() as c:
-                user=c.execute("SELECT email FROM sessions WHERE visitor=?",(v,)).fetchone()
+                user=active_session(c,v)
                 records=[] if not user else [dict(r) for r in c.execute("SELECT e.id,e.data,e.created FROM enquiries e JOIN account_requests a ON e.id=a.ref WHERE a.email=? ORDER BY e.created DESC",(user[0],))]
                 saved=[] if not user else [r[0] for r in c.execute("SELECT product_id FROM wishlist WHERE email=? ORDER BY rowid DESC",(user[0],))]
                 measurements=None if not user else c.execute("SELECT data FROM measurements WHERE email=?",(user[0],)).fetchone()
@@ -140,31 +177,28 @@ class Handler(SimpleHTTPRequestHandler):
         # Serve only regular public files; never enumerate directories.
         if path=="/": self.path="/index.html"
         target=Path(self.translate_path(self.path))
+        if target.name.startswith("admin") and target.parent==ROOT/"public" and not path.startswith("/admin") and not self.auth(True):return
         if not target.is_file(): return self.json(404,{"error":"Not found"})
         super().do_GET()
     def do_POST(self):
-        path=urlsplit(self.path).path; admin=path.startswith("/api/admin")
+        path=self.route()
+        if path is None:return self.json(404,{"error":"Not found"})
+        admin=path.startswith("/api/admin") or path.startswith("/admin")
         if path=="/preview-login":
             if self.headers.get("Sec-Fetch-Site")=="cross-site":return self.json(403,{"error":"Invalid origin"})
-            with lock:
-                now=time.monotonic();key="login:"+self.client_address[0];prior=[x for x in limits.get(key,[]) if now-x<60]
-                if len(prior)>=10:return self.json(429,{"error":"Try later"})
-                limits[key]=prior+[now]
+            if not rate_allowed("preview:"+self.client_address[0],10):return self.json(429,{"error":"Try later"})
             try:
                 n=int(self.headers.get("Content-Length",0))
                 if not 0<n<1024:raise ValueError()
                 pw=parse_qs(self.rfile.read(n).decode()).get("password",[""])[0]
                 if not hmac.compare_digest(pw,PREVIEW):return self.json(401,{"error":"Incorrect preview password"})
                 token=hmac.new(PREVIEW.encode(),b"jflyx-preview",hashlib.sha256).hexdigest()
-                self.send_response(303);self.send_header("Location","/");self.send_header("Set-Cookie",f"jflyxpreview={token}; Path=/; HttpOnly; SameSite=Strict"+("; Secure" if os.getenv("HTTPS_ONLY")=="1" else ""));self.end_headers();return
+                self.send_response(303);self.send_header("Location","/");self.send_header("Set-Cookie",f"jflyxpreview={token}; Path=/; HttpOnly; SameSite=Strict"+("; Secure" if self.secure() else ""));self.end_headers();return
             except Exception:return self.json(400,{"error":"Invalid login"})
         if not self.auth(admin): return
         if self.headers.get("X-MJ-Request")!="1" or self.headers.get("Sec-Fetch-Site")=="cross-site": return self.json(403,{"error":"Invalid request origin"})
-        with lock:
-            now=time.monotonic(); key=self.client_address[0]
-            prior=[x for x in limits.get(key,[]) if now-x<60]
-            if len(prior)>=60: return self.json(429,{"error":"Please wait before trying again."})
-            limits[key]=prior+[now]
+        if not rate_allowed("post:"+self.client_address[0],120):return self.json(429,{"error":"Please wait before trying again."})
+        if path in ("/api/login","/api/register") and not rate_allowed("account:"+self.client_address[0],20):return self.json(429,{"error":"Please wait before trying to sign in again."})
         try:
             length=int(self.headers.get("Content-Length",0))
             if not 0<length<=16000: raise ValueError()
@@ -188,8 +222,8 @@ class Handler(SimpleHTTPRequestHandler):
                         salt=row[0] if row else "0"*32
                         hashed=hashlib.scrypt(password.encode(),salt=bytes.fromhex(salt),n=16384,r=8,p=1).hex()
                         if not row or not hmac.compare_digest(row[1],hashed):return self.json(401,{"error":"Incorrect email or password"})
-                    old=c.execute("SELECT email FROM sessions WHERE visitor=?",(v,)).fetchone();c.execute("DELETE FROM sessions WHERE visitor=?",(v,))
-                    previous=v;v=secrets.token_hex(32);c.execute("INSERT INTO sessions VALUES(?,?)",(v,email))
+                    old=active_session(c,v);c.execute("DELETE FROM sessions WHERE visitor=?",(v,))
+                    previous=v;v=secrets.token_hex(32);c.execute("DELETE FROM sessions WHERE expires <= ?",(int(time.time()),));c.execute("INSERT INTO sessions(visitor,email,expires) VALUES(?,?,?)",(v,email,int(time.time())+SESSION_TTL))
                     if not old or old[0]==email:c.execute("UPDATE messages SET visitor=? WHERE visitor=?",(v,previous))
                 return self.json(200,{"ok":True},v)
             if path=="/api/logout":
@@ -199,7 +233,7 @@ class Handler(SimpleHTTPRequestHandler):
             if path in ("/api/wishlist","/api/measurements"):
                 v,_=self.visitor()
                 with db() as c:
-                    user=c.execute("SELECT email FROM sessions WHERE visitor=?",(v,)).fetchone()
+                    user=active_session(c,v)
                     if not user:return self.json(401,{"error":"Sign in to save to your account."})
                     email=user[0]
                     if path=="/api/wishlist":
@@ -244,7 +278,7 @@ class Handler(SimpleHTTPRequestHandler):
                 v,new=self.visitor()
                 with db() as c:
                     c.execute("INSERT INTO enquiries(id,data) VALUES(?,?)",(ref,json.dumps(data)))
-                    user=c.execute("SELECT email FROM sessions WHERE visitor=?",(v,)).fetchone()
+                    user=active_session(c,v)
                     if user:c.execute("INSERT INTO account_requests VALUES(?,?)",(user[0],ref))
                 sent=notify("V3 preview enquiry "+ref,json.dumps(data,indent=2));return self.json(201,{"ok":True,"reference":ref,"email_notified":sent},new)
             if path=="/api/book":
