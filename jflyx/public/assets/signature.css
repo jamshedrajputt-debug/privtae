@@ -353,3 +353,12 @@ body:not([data-view]) #home.signature-campaign::after{z-index:1!important;backgr
 body:not([data-view]) #home .signature-copy{max-width:52%!important}
 body:not([data-view]) #home .signature-actions{flex-wrap:wrap}
 @media(max-width:800px){body:not([data-view]) #home.signature-campaign .signature-photo::after{inset:0 0 0 38%;background-position:55% center;mask-image:linear-gradient(90deg,transparent,#000 55%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%)}body:not([data-view]) #home .signature-copy{max-width:100%!important}body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#090705e8,transparent 85%)!important}}
+
+/* V23 full bleed cinematic hero */
+body:not([data-view]) #home.signature-campaign .signature-photo::after{content:none!important;display:none!important}
+body:not([data-view]) #home.signature-campaign .signature-photo{z-index:0!important}
+body:not([data-view]) #home.signature-campaign .signature-photo img{visibility:visible!important;width:100%!important;height:100%!important;object-fit:cover!important}
+body:not([data-view]) #home.signature-campaign .signature-film{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;z-index:1!important;clip-path:none!important;mask-image:none!important;-webkit-mask-image:none!important}
+body:not([data-view]) #home.signature-campaign::after{z-index:2!important;background:linear-gradient(90deg,rgba(8,6,5,.65),transparent 80%)!important}
+body:not([data-view]) #home.signature-campaign .signature-copy,body:not([data-view]) #home.signature-campaign .signature-bottom,body:not([data-view]) #home.signature-campaign .signature-film-toggle{z-index:3!important}
+@media(max-width:800px){body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,rgba(8,6,5,.85),transparent 90%)!important}}
