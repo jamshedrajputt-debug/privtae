@@ -195,3 +195,71 @@ body[data-category-page] #shop{background:#f9f7f2;color:#171612;--gold:#795e37;-
  .royal-hamburger{width:22px;gap:4px}.royal-masthead .royal-tools button{width:32px;min-width:30px;height:40px}.royal-tools svg{width:21px;height:21px}
 }
 @media(max-width:390px){.royal-masthead .masthead-top{grid-template-columns:35px 1fr 64px}.royal-masthead .royal-wordmark strong{font-size:32px}.royal-leather-row>span{font-size:8px!important}.royal-tools svg{width:19px;height:19px}}
+
+/* V9 — Runway Noir: restrained monochrome luxury, original J.FLEX identity. */
+:root{--signature-ink:#141414;--signature-paper:#f5f4f1;--signature-rule:#d9d8d5}
+.royal-benefits{background:#111;color:#ededed;border-bottom:1px solid #ffffff25;min-height:28px;padding:4px 3%;font:400 10px/1.4 var(--sans);letter-spacing:.045em}
+.royal-benefit svg{stroke:#eee;width:15px;height:15px}.royal-divider{color:#737373}
+.royal-masthead{background:#101010e8;color:#fff;--gold:#fff;--gold-soft:#fff;--line:#ffffff25;border:0;border-bottom:1px solid #ffffff26;box-shadow:none;backdrop-filter:blur(12px)}
+.royal-masthead .masthead-top{min-height:60px;height:60px;padding:4px clamp(16px,3vw,48px);grid-template-columns:minmax(100px,1fr) auto minmax(100px,1fr);gap:12px}
+.royal-masthead .royal-wordmark{font-family:Georgia,'Times New Roman',serif;color:#fff;gap:1px;min-width:0}
+.royal-masthead .royal-wordmark strong{background:none;color:#fff;-webkit-text-fill-color:#fff;font:400 clamp(29px,2.7vw,39px)/.9 Georgia,'Times New Roman',serif;letter-spacing:.08em}
+.royal-leather-row{justify-content:center;margin-top:5px!important;width:auto;gap:0}
+.royal-leather-row>i{display:none}.royal-leather-row>span{color:#eee!important;font:400 8px/1 var(--sans)!important;letter-spacing:.42em;padding-left:.42em}
+.royal-masthead .royal-menu{font:500 10px/1 var(--sans);letter-spacing:.13em;color:white;gap:10px;min-height:44px}
+.royal-hamburger{width:22px;gap:5px}.royal-hamburger i{background:#fff;height:1px}
+.royal-masthead .royal-tools{gap:clamp(5px,1vw,15px)}
+.royal-masthead .royal-tools button,.royal-masthead .royal-tools button[data-open=search]{color:#fff;border:none;background:none;width:36px;min-width:36px;min-height:44px;padding:5px}
+.royal-tools svg{width:22px;height:22px;stroke:#fff;stroke-width:1.5}.royal-wish-count,.royal-bag-count{background:#fff;color:#111!important;top:2px;right:-2px}
+.royal-masthead nav{background:transparent;border-top:1px solid #ffffff20;justify-content:center;gap:clamp(10px,1.7vw,27px);padding-inline:16px;overflow:visible}
+.royal-masthead nav>a,.royal-masthead .mega>summary{font:500 10px/1.4 var(--sans);letter-spacing:.08em;min-height:37px;color:#fff}
+.royal-masthead nav>a:hover,.royal-masthead .mega>summary:hover{color:#ccc}.royal-masthead nav>a::after,.royal-masthead .mega>summary::after{background:#eee}
+.royal-masthead .mega-panel{background:#151515;color:#fff;--gold:#eee;--gold-soft:#fff;--line:#ffffff26;border-color:#444}
+.royal-masthead .mega-panel a,.royal-masthead .mega-panel h3{color:#fff}.royal-masthead .mega-panel a:hover{color:#ccc}
+.royal-masthead :is(a,button,summary):focus-visible{outline:2px solid #fff;outline-offset:3px}
+body:not([data-view]) .royal-masthead{margin-bottom:-98px;background:linear-gradient(180deg,#000c,#0008);backdrop-filter:blur(4px)}
+body:not([data-view]) #home.signature-campaign{min-height:max(620px,calc(100svh - 28px));background:#111;color:#fff}
+body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(90deg,rgba(0,0,0,.81),rgba(0,0,0,.47) 40%,rgba(0,0,0,.06) 78%),linear-gradient(0deg,#0009,transparent 30%)}
+.signature-photo img{filter:grayscale(1);object-position:center 42%}
+.signature-film{width:100%;height:100%;inset:0;object-fit:cover;object-position:center;filter:grayscale(1);background:#111}
+.signature-copy{max-width:min(68%,900px);padding:150px var(--page-pad) 100px;margin-left:0}
+.signature-copy .signature-kicker{color:#fff;letter-spacing:.25em;margin-bottom:18px}
+.signature-copy h1{font-size:clamp(4rem,8.2vw,9rem);font-weight:400;letter-spacing:-.055em;line-height:.91;text-transform:uppercase;color:#fff}
+.signature-copy h1 em{color:#fff;font-style:italic;font-weight:400}
+.signature-copy .signature-lead{color:#eee;font-size:15px;max-width:400px}
+.signature-copy .signature-primary{background:#fff;color:#111;border-color:#fff}.signature-copy .signature-primary:hover{background:#d9d9d9}
+.signature-copy .signature-secondary{color:#fff;background:#0003;border-color:#ffffffa0}.signature-copy .signature-secondary:hover{background:#fff;color:#111;border-color:#fff}
+.signature-bottom, #home.signature-campaign .campaign-caption{color:#eee}
+.signature-film-toggle{background:#111b;color:#fff;border:1px solid #fff7;font-size:10px;opacity:1;transition:opacity .2s}
+.signature-film.is-playing+.signature-film-toggle{opacity:0}
+.signature-film.is-playing+.signature-film-toggle:is(:focus-visible,:hover),#home.signature-campaign:hover .signature-film.is-playing+.signature-film-toggle{opacity:1}
+.signature-heading h2 em,.signature-journal h2 em{color:#606060}.signature-section .signature-kicker,.signature-section .signature-link{color:#444}
+.v8-film-feature{background:#121212;color:#fff}.v8-film-feature .signature-kicker,.v8-film-header .signature-link,.v8-film-header h2 em,.v8-film-side h3 em,.v8-film-link{color:#ddd}.v8-film-layout{background:#1b1b1b;border-color:#ffffff2e}.v8-film-header p:not(.signature-kicker),.v8-film-side p:not(.signature-kicker){color:#d6d6d6}.v8-film-side .signature-primary{background:#fff;border-color:#fff;color:#111}
+@media(max-width:1100px){
+ .royal-masthead .masthead-top{height:64px;min-height:64px;grid-template-columns:minmax(44px,1fr) auto minmax(144px,1fr);gap:5px}
+ body:not([data-view]) .royal-masthead{margin-bottom:-65px}
+ .royal-masthead nav{display:none;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 5%;max-height:72dvh;overflow:auto;background:#141414}
+ .royal-masthead nav.open{display:flex}.royal-masthead nav>a,.royal-masthead .mega>summary{font-size:12px;min-height:44px;border-bottom:1px solid #ffffff20}
+ .royal-masthead .mega-panel{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:15px;box-shadow:none}
+}
+@media(max-width:800px){
+ .royal-benefits{justify-content:center;min-height:26px;max-height:26px}.royal-benefit{font-size:9px}
+ .royal-masthead .masthead-top{grid-template-columns:42px minmax(0,1fr) auto;padding:4px 12px;gap:5px}
+ .royal-masthead .royal-menu{font-size:0;padding:2px}.royal-masthead .royal-wordmark strong{font-size:30px}
+ .royal-masthead .royal-tools{gap:0}.royal-masthead .royal-tools button,.royal-masthead .royal-tools button[data-open=search]{display:flex;width:34px;min-width:34px;height:44px;padding:4px}
+ .royal-tools svg{width:20px;height:20px}.royal-wish-count,.royal-bag-count{font-size:8px!important;min-width:13px;height:13px;line-height:10px!important;right:0;top:3px}
+ body:not([data-view]) #home.signature-campaign{min-height:max(540px,calc(100svh - 26px))}
+ body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#000e 0%,#000a 32%,#0003 65%,#0004 100%)}
+ .signature-copy{max-width:none;padding:95px 6% 65px;justify-content:flex-end}
+ .signature-copy h1{font-size:clamp(3rem,11vw,6rem);line-height:.91;margin-bottom:18px}
+ .signature-copy .signature-lead{font-size:13px;margin-bottom:20px}
+ .signature-copy .signature-kicker{font-size:9px;margin-bottom:12px}
+ .signature-bottom{right:6%;left:6%;bottom:15px}.signature-film-toggle{bottom:46px;right:6%}
+ .signature-photo img{object-position:70% center}.signature-film{object-position:center}
+}
+@media(max-width:390px){.royal-masthead .masthead-top{padding-inline:8px;grid-template-columns:38px minmax(0,1fr) auto;gap:3px}.royal-masthead .royal-wordmark strong{font-size:26px}.royal-masthead .royal-tools button,.royal-masthead .royal-tools button[data-open=search]{width:31px;min-width:31px}.royal-masthead .mega-panel{grid-template-columns:1fr}.signature-actions{flex-direction:column;align-items:stretch}.signature-actions>a{width:100%}}
+@media(prefers-reduced-motion:reduce){.signature-photo img,.signature-copy h1,.signature-lead,.signature-actions{animation:none}.signature-film-toggle{transition:none}}
+
+.v8-gallery-1 .signature-kicker,.v8-gallery-1 .signature-link,.v8-concierge-strip .signature-kicker{color:#f0f0f0}
+.v8-gallery-1 .signature-heading h2 em{color:#d7d7d7}
+@media(max-width:1100px){.royal-masthead .mega-panel{position:static;max-height:none;overflow:visible}}

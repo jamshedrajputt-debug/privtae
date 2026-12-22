@@ -73,7 +73,7 @@ class Preview(unittest.TestCase):
   self.assertFalse([k for k,v in Counter(parser.ids).items() if v>1])
   for element in ('collection-menu','custom-form','nav','catalogue','dialog'):self.assertIn(element,parser.ids)
   for name in ('chest','waist','hip','length','unit'): self.assertIn('name="'+name+'"',html)
-  self.assertIn('Dressed to be',html);self.assertIn('Editorial concept',html);self.assertIn('signature-products',parser.ids)
+  self.assertIn('The art of',html);self.assertIn('Editorial concept',html);self.assertIn('signature-products',parser.ids)
   self.assertIn('class="campaign-caption"',html)
   for img in parser.images:
    self.assertTrue(img.get("alt"))
@@ -181,7 +181,7 @@ class Preview(unittest.TestCase):
    self.assertIn(control,parser.ids)
   self.assertIn(b'class="masthead royal-masthead"',self.req('/')[1])
   self.assertIn(b'Worldwide Shipping',self.req('/')[1])
-  self.assertIn(b'royal-crown',self.req('/')[1])
+  self.assertNotIn(b'class="royal-crown-row"',self.req('/')[1])
   products=self.req('/api/catalogue')[1]['products']
   self.assertTrue(set(parser.links)<=set(p['id'] for p in products))
   self.assertTrue(set(parser.images)<=({u for p in products for u in p['images']}|{'/assets/signature-campaign.webp'}))
@@ -238,6 +238,10 @@ class Preview(unittest.TestCase):
   self.assertIn('class="hero campaign signature-campaign"',html)
   self.assertIn('Editorial concept',html)
   self.assertIn('id="signature-products"',html)
+  self.assertIn('/assets/jflex-web.mp4',html)
+  self.assertIn('/assets/J_Flex_20_Second_Cinematic_Leather_Ad.mp4',html)
+  self.assertIn('autoplay muted loop playsinline',html)
+  self.assertIn('The art of<br><em>leather.</em>',html)
   for asset in ('/assets/signature.css','/assets/signature-campaign.webp'):
    self.assertEqual(self.req(asset,None)[0],200)
    self.assertEqual(self.req(asset)[0],200)

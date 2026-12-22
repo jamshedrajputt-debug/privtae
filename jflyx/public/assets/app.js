@@ -8,10 +8,10 @@ const C=window.JFlexCollection;
 try{bag=JSON.parse(localStorage.getItem('jflyx-bag')||'[]');if(!Array.isArray(bag))bag=[]}catch{}
 const save=()=>{try{localStorage.setItem('jflyx-bag',JSON.stringify(bag))}catch{} $('#bag-count').textContent=bag.reduce((n,x)=>n+x.quantity,0)};
 save();
-$('.menu').onclick=()=>{const mobile=matchMedia('(max-width:800px)').matches;if(!mobile){const mega=$('#collection-menu');mega.open=!mega.open;$('.menu').setAttribute('aria-expanded',String(mega.open));return}let open=$('#nav').classList.toggle('open');$('.menu').setAttribute('aria-expanded',String(open))};
+$('.menu').onclick=()=>{const mobile=matchMedia('(max-width:1100px)').matches;if(!mobile){const mega=$('#collection-menu');mega.open=!mega.open;$('.menu').setAttribute('aria-expanded',String(mega.open));return}let open=$('#nav').classList.toggle('open');$('.menu').setAttribute('aria-expanded',String(open))};
 $$('#nav a').forEach(a=>a.addEventListener('click',()=>{$('#nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');$('#collection-menu').open=false}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const mega=$('#collection-menu');if(mega.open){mega.open=false;mega.querySelector('summary').focus()}else if($('#nav').classList.contains('open')){$('#nav').classList.remove('open');$('.menu').setAttribute('aria-expanded','false');$('.menu').focus()}}});
-document.addEventListener('click',e=>{const m=$('#collection-menu');if(m.open&&!m.contains(e.target))m.open=false});
+document.addEventListener('click',e=>{const m=$('#collection-menu');if(m.open&&!m.contains(e.target)&&!e.target.closest('.menu'))m.open=false});
 function refreshFilter(s){for(const id of ['#material-filter','#size-filter','#color-filter','#price-filter'])$(id).value='';filter=s;wishlistOnly=false;$('#wishlist-filter').setAttribute('aria-pressed','false');limit=12;$('#product-search').value='';$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===s)));renderProducts()}
 $$('[data-filter]').forEach(b=>b.onclick=()=>refreshFilter(b.dataset.filter));
 $$('[data-category]').forEach(a=>{if(a.getAttribute('href').startsWith('#'))a.onclick=()=>refreshFilter(a.dataset.category)});
