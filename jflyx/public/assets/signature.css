@@ -373,3 +373,13 @@ body:not([data-view]) #home .signature-copy{max-width:38%!important}
 .editorial-full-film video{display:block;width:100%;height:85svh;object-fit:contain;background:#100c09}
 .editorial-full-film .editorial-film-caption{position:absolute;bottom:48px;left:5%;right:5%;pointer-events:none;text-shadow:0 2px 12px #000}
 @media(max-width:800px){body:not([data-view]) #home.signature-campaign{min-height:85svh}body:not([data-view]) #home .signature-copy{max-width:100%!important;align-self:end;padding:20px 6% 65px!important}body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#100c09c0,transparent 45%)!important}.editorial-full-film,.editorial-full-film video{min-height:65svh;height:65svh}}
+
+/* V26 full bleed original campaign with refined typography */
+body:not([data-view]) #home.signature-campaign{min-height:clamp(480px,48vw,780px)}
+body:not([data-view]) #home.signature-campaign .signature-film{object-fit:cover!important;object-position:center!important}
+body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(90deg,#100c09d0 0%,#100c0970 32%,transparent 72%)!important}
+body:not([data-view]) #home .signature-copy{max-width:55%!important;padding:clamp(40px,6vw,100px) 5vw 75px!important;align-self:center}
+body:not([data-view]) #home .signature-copy h1{font-size:clamp(48px,6.4vw,108px)!important;line-height:.98!important;letter-spacing:-.035em!important;font-weight:400!important}
+body:not([data-view]) #home .signature-copy .signature-kicker{letter-spacing:.23em!important;font-size:11px!important;color:#e6c69b!important}
+body:not([data-view]) #home .signature-lead{max-width:36ch;line-height:1.65;color:#f1e7db!important}
+@media(max-width:800px){body:not([data-view]) #home.signature-campaign{min-height:650px}body:not([data-view]) #home .signature-copy{max-width:100%!important;align-self:end;padding:30px 6% 75px!important}body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#100c09e0,transparent 80%)!important}body:not([data-view]) #home .signature-copy h1{font-size:clamp(44px,10vw,70px)!important}}
