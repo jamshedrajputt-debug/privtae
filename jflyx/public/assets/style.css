@@ -262,3 +262,29 @@ footer>p{letter-spacing:.025em;line-height:1.7}
 footer .house-social .house-social-icons{flex-direction:row!important}
 @media(max-width:600px){.info-shell h1,.detail-shell h1,.account-shell h1{font-size:clamp(32px,8vw,48px)}.info-shell,.detail-shell,.account-shell{min-width:0}.detail-info,.detail-gallery,.account-shell .panel{min-width:0}.detail-info .variant-choice{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.shop .product-photo img,.signature-products .product-photo img{transition:none}}
+
+/* V32 Royal Noir — collection destinations */
+body[data-view=collection] #shop{color-scheme:dark;background:#090909;color:#f5efe5;--white:#f5efe5;--gold:#d4b98c;--gold-soft:#e6cda5;--muted:#c3b7a7;--line:#b99a7040;--border:#b99a7060;padding-block:clamp(36px,5vw,80px)}
+body[data-view=collection] #shop .section-head{border-bottom:1px solid #b99a7055;padding-bottom:24px;margin-bottom:24px}
+body[data-view=collection] #shop .section-head :is(h1,h2){color:#f5efe5;font-size:clamp(38px,5.5vw,78px);font-weight:400;letter-spacing:-.035em;line-height:1.08}
+body[data-view=collection] #shop .section-head em{color:#d4b98c}
+body[data-view=collection] #shop .section-head>div:before{content:"J.FLEX LEATHER  /  ROYAL NOIR";display:block;color:#d4b98c;font-size:10px;letter-spacing:.23em;margin-bottom:14px}
+body[data-view=collection] #shop .section-head p{color:#c3b7a7}
+body[data-view=collection] #shop :is(.filters button,.catalogue-controls input,.catalogue-controls select,.refine-grid select,.refine-panel,.grid-switch){background:#171411;color:#f5efe5;border-color:#b99a7055}
+body[data-view=collection] #shop .filters button{min-height:44px;letter-spacing:.08em}
+body[data-view=collection] #shop :is(.filters button,.grid-switch button)[aria-pressed=true]{background:#d4b98c;color:#15110e;border-color:#d4b98c}
+body[data-view=collection] #shop .filters button:hover:not([aria-pressed=true]){background:#30271d;color:#f5efe5;border-color:#d4b98c}
+body[data-view=collection] #shop :is(.catalogue-controls label,.refine-grid label,.refine-panel summary,.collection-tools button,.textbutton){color:#d4b98c}
+body[data-view=collection] #shop :is(#catalogue-info,.refine-panel p,input::placeholder){color:#c3b7a7}
+body[data-view=collection] #shop .collection-toolbar{border-color:#b99a7040}
+body[data-view=collection] #shop .luxe-piece{background:#141210;border:1px solid #b99a7040;min-width:0;transition:border-color .25s}
+body[data-view=collection] #shop .luxe-piece:hover{border-color:#d4b98c}
+body[data-view=collection] #shop .product-photo{background:#eae4da;aspect-ratio:4/5}
+body[data-view=collection] #shop .product-info{padding:16px;border:0}
+body[data-view=collection] #shop .piece-name{color:#f5efe5;font-family:var(--sans);font-size:clamp(13px,1.15vw,16px);font-weight:400}
+body[data-view=collection] #shop .price-line strong{color:#d4b98c}
+body[data-view=collection] #shop .price-line s{color:#b5aa9b}
+body[data-view=collection] #shop .catalogue{gap:32px 20px}
+body[data-view=collection] #shop .button.outline{color:#d4b98c;border-color:#d4b98c}
+@media(max-width:800px){body[data-view=collection] #shop .catalogue{gap:18px 10px}body[data-view=collection] #shop .product-info{padding:10px}body[data-view=collection] #shop .section-head{flex-wrap:wrap;gap:12px}}
+@media(prefers-reduced-motion:reduce){body[data-view=collection] #shop .luxe-piece{transition:none}}
