@@ -333,3 +333,12 @@ body:not([data-view]) .royal-masthead .royal-wordmark strong{color:#e6c69b!impor
 body:not([data-view]) .royal-masthead nav>a,body:not([data-view]) .royal-masthead .mega>summary,body:not([data-view]) .royal-leather-row>span{color:#e6c69b!important}
 body:not([data-view]) .royal-tools svg{stroke:#e6c69b}
 @media(max-width:800px){body:not([data-view]) #home.signature-campaign{min-height:620px;grid-template-columns:1fr}body:not([data-view]) #home.signature-campaign .signature-photo{inset:0 0 auto 50%!important;height:52%!important}body:not([data-view]) #home.signature-campaign .signature-film{height:52%!important}body:not([data-view]) #home .signature-copy{padding:340px 6% 65px}body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#17100b 0%,#17100b 43%,transparent 75%)!important}}
+
+/* V15 — full-bleed cinematic hero, no split photo panel */
+body:not([data-view]) #home.signature-campaign{grid-template-columns:1fr;min-height:clamp(480px,48vw,760px)}
+body:not([data-view]) #home.signature-campaign .signature-photo{inset:0!important;width:100%!important;height:100%!important}
+body:not([data-view]) #home.signature-campaign .signature-film{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(90deg,#090705b8, #09070544 55%,transparent 90%),linear-gradient(0deg,#09070566,transparent 35%)!important}
+body:not([data-view]) #home .signature-copy{max-width:760px!important;padding:65px 5vw 75px}
+body:not([data-view]) #home .signature-film-toggle{left:auto;right:4%;top:auto;bottom:42px;z-index:3}
+@media(max-width:800px){body:not([data-view]) #home.signature-campaign{min-height:580px}body:not([data-view]) #home .signature-copy{max-width:100%!important;padding:100px 6% 75px}body:not([data-view]) #home.signature-campaign::after{background:linear-gradient(0deg,#090705d9, #09070555 48%,transparent 85%)!important}}
