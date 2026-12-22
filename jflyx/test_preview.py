@@ -177,8 +177,11 @@ class Preview(unittest.TestCase):
     if tag=='img':self.images.append(a.get('src'))
   parser=Looks();parser.feed(self.req('/')[1].decode())
   self.assertEqual(parser.slides,[(False,'0'),(True,'1'),(True,'2')])
-  for control in ('announcement-toggle','look-prev','look-next','look-play','grid-compact','grid-editorial','active-filters'):
+  for control in ('header-wish-count','bag-count','look-prev','look-next','look-play','grid-compact','grid-editorial','active-filters'):
    self.assertIn(control,parser.ids)
+  self.assertIn(b'class="masthead royal-masthead"',self.req('/')[1])
+  self.assertIn(b'Worldwide Shipping',self.req('/')[1])
+  self.assertIn(b'royal-crown',self.req('/')[1])
   products=self.req('/api/catalogue')[1]['products']
   self.assertTrue(set(parser.links)<=set(p['id'] for p in products))
   self.assertTrue(set(parser.images)<=({u for p in products for u in p['images']}|{'/assets/signature-campaign.webp'}))
