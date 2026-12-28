@@ -215,3 +215,7 @@ body[data-view=atelier] #atelier,body[data-view=lookbook] #lookbook{background:v
 #collections.signature-collections{background:#141210!important;color:#F7F3EC!important}
 #collections.signature-collections .signature-heading h2,#collections.signature-collections .signature-heading .signature-link,#collections.signature-collections .signature-category-name h3,#collections.signature-collections .signature-category-name span,#collections.signature-collections .signature-category-links a{color:#F7F3EC!important}
 #collections.signature-collections .signature-heading .signature-kicker{color:#D4B98C!important}
+
+/* V45.2: readable collection heading in the ivory signature preview. */
+html[data-palette-preview="signature"] body[data-view="collection"] #shop .section-head h2{color:#141210!important;opacity:1!important;-webkit-text-fill-color:#141210!important}
+html[data-palette-preview="signature"] body[data-view="collection"] #shop .section-head h2 em,html[data-palette-preview="signature"] body[data-view="collection"] #shop .section-head .textbutton,html[data-palette-preview="signature"] body[data-view="collection"] #shop .section-head .eyebrow{color:#745333!important;-webkit-text-fill-color:#745333!important;opacity:1!important}
