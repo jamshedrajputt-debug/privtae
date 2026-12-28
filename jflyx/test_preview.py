@@ -364,7 +364,7 @@ class Preview(unittest.TestCase):
 
  def test_22_v40_atelier_and_lookbook(self):
   atelier=self.req('/atelier.html')[1].decode();look=self.req('/lookbook.html')[1].decode()
-  for key in ('name="material"','name="colour"','name="desired_date"','name="inspiration"','v40-atelier-photo','v40.css?v=45.1'):
+  for key in ('name="material"','name="colour"','name="desired_date"','name="inspiration"','v40-atelier-photo','v40.css?v=45.2'):
    self.assertIn(key,atelier)
   for key in ('data-look-jump="0"','data-look-jump="1"','data-look-jump="2"','v40-look-caption'):
    self.assertIn(key,look)
@@ -428,7 +428,7 @@ class Preview(unittest.TestCase):
    status,html,headers=self.req(path)
    self.assertEqual(status,200,path)
    self.assertIn(b'/assets/motion.js?v=45',html,path)
-   self.assertIn(b'/assets/v40.css?v=45.1',html,path)
+   self.assertIn(b'/assets/v40.css?v=45.2',html,path)
    self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow',path)
   _,css,_=self.req('/assets/v40.css');_,js,_=self.req('/assets/motion.js')
   for key in (b'maison-curtain',b'maison-frame-left',b'maison-frame-right',b'maison-frame-top',b'maison-text',b'prefers-reduced-motion:reduce'):
