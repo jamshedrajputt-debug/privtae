@@ -427,13 +427,13 @@ class Preview(unittest.TestCase):
   for path in ('/','/collection.html','/women.html','/atelier.html','/lookbook.html','/studio.html','/contact.html','/about.html','/product.html','/client-care.html','/account.html','/size-guide.html','/privacy.html'):
    status,html,headers=self.req(path)
    self.assertEqual(status,200,path)
-   self.assertIn(b'/assets/motion.js?v=44',html,path)
+   self.assertIn(b'/assets/motion.js?v=44.1',html,path)
    self.assertIn(b'/assets/v40.css?v=44',html,path)
    self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow',path)
   _,css,_=self.req('/assets/v40.css');_,js,_=self.req('/assets/motion.js')
   for key in (b'maison-curtain',b'maison-frame-left',b'maison-frame-right',b'maison-frame-top',b'maison-text',b'prefers-reduced-motion:reduce'):
    self.assertIn(key,css)
-  for key in (b'IntersectionObserver',b'prefers-reduced-motion: reduce',b'focusin',b'.piece-media .product-photo'):
+  for key in (b'IntersectionObserver',b'prefers-reduced-motion: reduce',b'focusin',b'.piece-media .product-photo',b'.atelier-story :is(h1,h2)',b'.studio :is(h1,h2)',b'.contact-section :is(h1,h2)'):
    self.assertIn(key,js)
   self.assertNotIn(b'.signature-section img',js)
   self.assertNotIn(b'runway-visible',self.req('/assets/app.js')[1])
