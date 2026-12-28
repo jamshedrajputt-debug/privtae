@@ -76,3 +76,10 @@ Fashion-first hero and category discovery; direct atelier workflow; honest catal
 - Correct category gallery images with existing catalogue listings; bag category uses an editorial concept rather than an unrelated product (no verified bags). Deduplicate markup attributes and supply smaller image candidates.
 - Preserve every catalogue listing, all three campaign films, noindex and existing style. Captions for audio-bearing films remain pending verified transcription; no fabricated captions. Preview data remains ephemeral on the existing hosting plan.
 - Regression checks cover all 31 public routes, 256 products and 2,214 photo references, account isolation, session expiry, normalized admin paths, noindex, markup and category image correctness.
+
+## V39 — Haute Couture Experience, phase one
+- Introduce a scoped luxury mega menu and mobile navigation with four category groups, two existing catalogue photographs, real working category links, explicit close control, Escape and synchronized expanded state.
+- Refine product-detail visual hierarchy, portrait photography, thumbnails, enlargement controls, sizing preferences, wishlist/share, Etsy listing CTA and client care. Existing item prices, original photos, variant data, and checkout source remain unchanged.
+- Style the existing shopping bag as a native accessible side drawer; Etsy products remain purchased through Etsy.
+- Restore the previously temporary public crawler exception to Semrush-only access; noindex remains active and admin/account paths remain disallowed. This does not password-protect the publicly accessible preview.
+- Retain the homepage layout, editorial films, original catalogue and all existing routes. More extensive Atelier upload flows and editorial journal are deferred to a separate phase.

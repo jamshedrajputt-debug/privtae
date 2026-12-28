@@ -315,7 +315,7 @@ class Preview(unittest.TestCase):
    parser=Audit();parser.feed(self.req(path,'admin' if path=='/admin.html' else None)[1].decode())
  def test_20_v37_category_photos(self):
   self.assertIn("if(category&&validCategory(category))",self.req("/assets/app.js")[1].decode())
-  self.assertIn(b"/assets/app.js?v=37", self.req("/")[1])
+  self.assertIn(b"/assets/app.js?v=39", self.req("/")[1])
   from html.parser import HTMLParser
   class Cards(HTMLParser):
    def __init__(self):super().__init__();self.path='';self.photos={}
@@ -328,6 +328,38 @@ class Preview(unittest.TestCase):
   for category,pid in {'trousers':'4585700072','mini-dresses':'4642581016','maxi-dresses':'4606941123','footwear':'4628864397','gloves':'4575736338','costumes':'4643967624'}.items():
    self.assertEqual(parser.photos['/'+category+'.html#shop'],products[pid]['images'][0])
   self.assertEqual(parser.photos['/bags.html#shop'],'/assets/signature-campaign.webp')
+
+
+ def test_21_v39_navigation_and_product_detail(self):
+  from html.parser import HTMLParser
+  class P(HTMLParser):
+   def __init__(self): super().__init__();self.ids=set();self.hrefs=set();self.imgs=[]
+   def handle_starttag(self,t,attrs):
+    a=dict(attrs)
+    if 'id' in a:self.ids.add(a['id'])
+    if t=='a' and 'href' in a:self.hrefs.add(a['href'])
+    if t=='img':self.imgs.append(a)
+  home=self.req('/')[1].decode();self.assertIn('v39-menu-columns',home);self.assertIn('v39-menu-edits',home)
+  nav=P();nav.feed(home)
+  for route in ('gloves','belts','maid-styles','costumes','footwear','bags','leather','dresses'):
+   self.assertIn('/'+route+'.html',nav.hrefs)
+   self.assertEqual(self.req('/'+route+'.html',None)[0],200)
+  self.assertIn('v39-mega-panel',nav.ids)
+  d=self.req('/product.html?id=4594400427',None);self.assertEqual(d[0],200)
+  self.assertEqual(d[2]['X-Robots-Tag'],'noindex, nofollow')
+  product=P();product.feed(d[1].decode())
+  for required in ('detail-thumbs','zoom-photo','photo-dialog','enlarge-photo','save-piece','buy-piece','piece-options','related-grid','custom-piece'):
+   self.assertIn(required,product.ids)
+  self.assertIn('/atelier.html#atelier',product.hrefs)
+  self.assertIn('/collection.html?wishlist=1#shop',product.hrefs)
+  self.assertIn(b'View piece on Etsy',d[1])
+  css=self.req('/assets/v39.css',None);self.assertEqual(css[0],200)
+  for rule in (b'.v39-bag-drawer',b'.v39-gallery-layout',b'@media(max-width:800px)',b'@media(prefers-reduced-motion:reduce)'):
+   self.assertIn(rule,css[1])
+  robots=self.req('/robots.txt',None)[1].decode()
+  self.assertIn('User-agent: *\nDisallow: /\n',robots)
+  self.assertIn('User-agent: SiteAuditBot\nAllow: /\n',robots)
+  self.assertIn('Disallow: /api/admin',robots)
 
 if __name__=='__main__':unittest.main(verbosity=2)
 

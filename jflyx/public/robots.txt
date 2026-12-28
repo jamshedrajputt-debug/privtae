@@ -1,9 +1,9 @@
 User-agent: *
+Disallow: /
+
+User-agent: SiteAuditBot
 Allow: /
 Disallow: /admin
 Disallow: /api/admin
 Disallow: /api/account
 Disallow: /api/chat
-
-User-agent: SiteAuditBot
-Allow: /
