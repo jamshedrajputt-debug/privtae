@@ -210,3 +210,8 @@ body[data-view=atelier] #atelier,body[data-view=lookbook] #lookbook{background:v
  body.v44-page-intro main,[data-v44-motion][data-v44-run="on"]{animation:none!important}
  body.v44-page-intro::before{display:none!important}
 }
+
+/* V45.1: retain dark signature collection and readable heading across palette previews. */
+#collections.signature-collections{background:#141210!important;color:#F7F3EC!important}
+#collections.signature-collections .signature-heading h2,#collections.signature-collections .signature-heading .signature-link,#collections.signature-collections .signature-category-name h3,#collections.signature-collections .signature-category-name span,#collections.signature-collections .signature-category-links a{color:#F7F3EC!important}
+#collections.signature-collections .signature-heading .signature-kicker{color:#D4B98C!important}
