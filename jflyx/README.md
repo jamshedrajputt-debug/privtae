@@ -34,3 +34,9 @@ The preview adds independent authenticated collection, atelier, lookbook, studio
 Benchmark references: Saint Laurent UK leather collection (density controls and restrained product naming), AllSaints leather sizing guidance (fit information), and NET-A-PORTER leather product pages (size/fit and delivery detail separation). These are functional design benchmarks, not copies of their interfaces, products or photographs.
 
 Each of five passes was checked with the local API/markup suite; the fifth adds protected-route/link/photo/header tests and contact-to-inbox verification. The actual mobile browser suite remains unavailable where the installed Chromium launcher lacks a binary; validate real photos and responsive behavior in an available browser. No production change, no fabricated product images, no real checkout or Shopify connection.
+
+### V40 account and media readiness
+
+The preview runs SQLite on the free Render service. Its local data is not durable across hosting deployments or restarts. Do not enter real customer details. A dedicated persistent data store, backup and recovery policy, account verification and an authorized migration are required before commercial launch. For a future mounted SQLite volume, configure DB_PATH to a secured existing mount (outside public assets), use a single instance, and arrange an operator-managed backup/restore workflow. Do not mark production storage as active just because SQLite opens.
+
+Site prices are catalogue snapshots. Etsy remains the checkout, availability, delivery and return authority for imported pieces. The site does not collect payment details.

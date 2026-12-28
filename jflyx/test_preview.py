@@ -18,10 +18,11 @@ class Preview(unittest.TestCase):
   req=urllib.request.Request('http://127.0.0.1:8765'+path,data=json.dumps(body).encode() if body is not None else None,headers=headers)
   try:r=urllib.request.urlopen(req)
   except urllib.error.HTTPError as e:r=e
-  data=r.read()
+  with r:
+   code,headers,data=r.status,r.headers,r.read()
   try:data=json.loads(data)
   except:pass
-  return r.status,data,r.headers
+  return code,data,headers
  def test_01_auth(self):
   self.assertEqual(self.req('/',None)[0],200);self.assertEqual(self.req('/admin.html')[0],401);self.assertEqual(self.req('/api/admin/inbox')[0],401);self.assertEqual(self.req('/',role='preview')[0],200);self.assertEqual(self.req('/admin.html',role='admin')[0],200)
  def test_02_chat(self):
@@ -315,7 +316,7 @@ class Preview(unittest.TestCase):
    parser=Audit();parser.feed(self.req(path,'admin' if path=='/admin.html' else None)[1].decode())
  def test_20_v37_category_photos(self):
   self.assertIn("if(category&&validCategory(category))",self.req("/assets/app.js")[1].decode())
-  self.assertIn(b"/assets/app.js?v=39", self.req("/")[1])
+  self.assertIn(b"/assets/app.js?v=40", self.req("/")[1])
   from html.parser import HTMLParser
   class Cards(HTMLParser):
    def __init__(self):super().__init__();self.path='';self.photos={}
@@ -360,6 +361,63 @@ class Preview(unittest.TestCase):
   self.assertIn('User-agent: *\nDisallow: /\n',robots)
   self.assertIn('User-agent: SiteAuditBot\nAllow: /\n',robots)
   self.assertIn('Disallow: /api/admin',robots)
+
+ def test_22_v40_atelier_and_lookbook(self):
+  atelier=self.req('/atelier.html')[1].decode();look=self.req('/lookbook.html')[1].decode()
+  for key in ('name="material"','name="colour"','name="desired_date"','name="inspiration"','v40-atelier-photo','v40.css?v=40'):
+   self.assertIn(key,atelier)
+  for key in ('data-look-jump="0"','data-look-jump="1"','data-look-jump="2"','v40-look-caption'):
+   self.assertIn(key,look)
+  data={'name':'V40 test','email':'v40-test@example.com','service':'Leather jacket','message':'Test design brief','consent':True,'material':'Leather','colour':'Black','desired_date':'2027-02-01','budget':'GBP 250','inspiration':'Reference only','measurements':{'unit':'cm','waist':85.2}}
+  for invalid in ({'desired_date':'2027-02-31'},{'measurements':{'unit':'in','waist':300}},{'measurements':{'unit':'cm','waist':True}},{'measurements':{'unit':'cm','unexpected':100}}):
+   self.assertEqual(self.req('/api/enquiry',body={**data,**invalid})[0],400)
+  code,res,_=self.req('/api/enquiry',body=data);self.assertEqual(code,201)
+  row=next(e for e in self.req('/api/admin/inbox','admin')[1]['enquiries'] if e['id']==res['reference'])
+  stored=json.loads(row['data']);self.assertEqual(stored['measurements']['waist'],85.2);self.assertEqual(stored['colour'],'Black');self.assertEqual(stored['desired_date'],'2027-02-01')
+  self.assertEqual(self.req('/api/account')[1]['storage'],'temporary')
+ def test_23_v40_compressed_documents_and_assets(self):
+  import gzip
+  for path in ('/','/atelier.html','/lookbook.html','/assets/v40.css','/assets/app.js'):
+   url='http://127.0.0.1:8765'+path
+   with urllib.request.urlopen(urllib.request.Request(url,headers={'Accept-Encoding':'gzip'})) as r:
+    encoded=r.read();self.assertEqual(r.headers['Content-Encoding'],'gzip');self.assertEqual(r.headers['Vary'],'Accept-Encoding')
+    self.assertEqual(gzip.decompress(encoded),self.req(path,None)[1])
+    self.assertLess(len(encoded),len(gzip.decompress(encoded)))
+   with urllib.request.urlopen(urllib.request.Request(url,headers={'Accept-Encoding':'gzip'},method='HEAD')) as r:
+    self.assertEqual(int(r.headers['Content-Length']),len(encoded));self.assertFalse(r.read())
+   with urllib.request.urlopen(urllib.request.Request(url,headers={'Accept-Encoding':'gzip;q=0'})) as r:
+    self.assertIsNone(r.headers.get('Content-Encoding'))
+ def test_24_v40_original_video_ranges(self):
+  path='/assets/jflex-web.mp4';url='http://127.0.0.1:8765'+path
+  local=(ROOT/'public/assets/jflex-web.mp4').read_bytes()
+  for value,expected in [('bytes=0-99',local[:100]),('bytes=-100',local[-100:]),('bytes=100-199',local[100:200])]:
+   with urllib.request.urlopen(urllib.request.Request(url,headers={'Range':value})) as r:
+    self.assertEqual(r.status,206);self.assertEqual(r.headers['Accept-Ranges'],'bytes');self.assertEqual(r.read(),expected)
+  with urllib.request.urlopen(urllib.request.Request(url,method='HEAD')) as r:
+   self.assertEqual(r.headers['Content-Length'],str(len(local)));self.assertEqual(r.headers['Accept-Ranges'],'bytes')
+  with self.assertRaises(urllib.error.HTTPError) as ctx:
+   urllib.request.urlopen(urllib.request.Request(url,headers={'Range':'bytes=999999999999-'}))
+  with ctx.exception as r:
+   self.assertEqual(r.status,416);self.assertEqual(r.headers['Content-Range'],'bytes */'+str(len(local)))
+  for small,original in [('campaign-web-v40.mp4','J_Flex_20_Second_Cinematic_Leather_Ad.mp4'),('editorial-web-v40.mp4','leather Jacket Ad _ Made with AI🤖🔥 #leatherjacket  #ai #fashion #womensclothing #jacket #ads_1080p.mp4')]:
+   self.assertLess((ROOT/'public/assets'/small).stat().st_size,(ROOT/'public/assets'/original).stat().st_size//3)
+   self.assertIn(('data-mobile-src="/assets/'+small+'"').encode(),self.req('/')[1])
+  for asset in ('hero-description.vtt','campaign-description.vtt','editorial-description.vtt'):
+   code,data,headers=self.req('/assets/'+asset,None);self.assertEqual(code,200);self.assertTrue(data.startswith(b'WEBVTT'));self.assertIn('text/vtt',headers['Content-Type'])
+ def test_25_v40_verified_midi_image_and_noindex(self):
+  from html.parser import HTMLParser
+  class P(HTMLParser):
+   def __init__(self):super().__init__();self.current='';self.image=None
+   def handle_starttag(self,t,attrs):
+    a=dict(attrs)
+    if t=='a':self.current=a.get('href','')
+    if t=='img' and self.current=='/midi-dresses.html#shop':self.image=a['src']
+  page=P();page.feed(self.req('/')[1].decode())
+  products={x['id']:x for x in self.req('/api/catalogue')[1]['products']}
+  self.assertEqual(page.image,products['4610399515']['images'][0])
+  self.assertIn('Midi Dress',products['4610399515']['title'])
+  self.assertEqual(self.req('/atelier.html')[2]['X-Robots-Tag'],'noindex, nofollow')
+  self.assertEqual(self.req('/api/catalogue')[1]['state'],'etsy')
 
 if __name__=='__main__':unittest.main(verbosity=2)
 

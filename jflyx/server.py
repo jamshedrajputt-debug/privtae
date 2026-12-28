@@ -8,6 +8,9 @@ from urllib.parse import urlsplit, parse_qs, unquote
 import hashlib
 import posixpath
 import logging
+import io
+import math
+from contextlib import contextmanager
 SESSION_TTL=7*24*60*60
 from shopify_adapter import catalogue, checkout
 from etsy_catalogue import etsy_catalogue, PRODUCTS
@@ -24,9 +27,16 @@ PREVIEW=os.environ.get("PREVIEW_PASSWORD","")
 ADMIN=os.environ.get("ADMIN_PASSWORD","")
 if min(len(PREVIEW),len(ADMIN))<16 or PREVIEW==ADMIN:
     raise SystemExit("Set separate PREVIEW_PASSWORD and ADMIN_PASSWORD (min 16 characters).")
+os.umask(0o077)
+@contextmanager
 def db():
-    c=sqlite3.connect(DB,timeout=10); c.row_factory=sqlite3.Row; return c
+    c=sqlite3.connect(DB,timeout=10); c.row_factory=sqlite3.Row
+    try:
+        with c: yield c
+    finally: c.close()
 with db() as c:
+    c.execute("PRAGMA journal_mode=WAL")
+    c.execute("PRAGMA foreign_keys=ON")
     c.executescript("""CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY,visitor TEXT NOT NULL,role TEXT NOT NULL,text TEXT NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP);
     CREATE TABLE IF NOT EXISTS enquiries(id TEXT PRIMARY KEY,data TEXT NOT NULL,created TEXT DEFAULT CURRENT_TIMESTAMP);
     CREATE TABLE IF NOT EXISTS accounts(email TEXT PRIMARY KEY, salt TEXT NOT NULL, hash TEXT NOT NULL);
@@ -98,6 +108,65 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers();self.wfile.write(b)
     def visitor(self):
         m=re.search(r"(?:^|;\s*)mjvisitor=([a-f0-9]{64})(?:;|$)",self.headers.get("Cookie",""));return (m.group(1),None) if m else (v:=secrets.token_hex(32),v)
+    def accepts_gzip(self):
+        for item in self.headers.get("Accept-Encoding","").lower().split(","):
+            parts=item.strip().split(";")
+            if parts[0].strip()!="gzip": continue
+            try:
+                q=next((float(p.split("=",1)[1]) for p in parts[1:] if p.strip().startswith("q=")),1.0)
+                if 0 < q <= 1: return True
+            except (ValueError,IndexError): continue
+        return False
+    def text_payload(self,payload,mime):
+        compressed=self.accepts_gzip() and len(payload)>512
+        if compressed: payload=gzip.compress(payload,compresslevel=5,mtime=0)
+        self.send_response(200); self.send_header("Content-Type",mime)
+        self.send_header("Vary","Accept-Encoding")
+        if compressed: self.send_header("Content-Encoding","gzip")
+        self.send_header("Content-Length",str(len(payload))); self.end_headers()
+        return io.BytesIO(payload)
+    def send_head(self):
+        # All callers have already gated access to existing public files.
+        target=Path(self.translate_path(self.path))
+        if target.is_file() and target.suffix.lower() in (".html",".css",".js",".svg",".vtt"):
+            mime=self.guess_type(str(target))
+            if target.suffix==".vtt": mime="text/vtt"
+            return self.text_payload(target.read_bytes(),mime+"; charset=utf-8")
+        if target.is_file() and target.suffix.lower()==".mp4":
+            # Single byte ranges let supported clients progressively seek and stop
+            # instead of downloading the complete source film on initial playback.
+            f=target.open("rb"); size=target.stat().st_size; first=0; last=size-1
+            raw=self.headers.get("Range","") if not self.headers.get("If-Range") else ""
+            if raw:
+                m=re.fullmatch(r"bytes=(\d*)-(\d*)",raw.strip())
+                try:
+                    if not m or not (m[1] or m[2]): raise ValueError()
+                    if m[1]: first=int(m[1]);last=min(int(m[2]),size-1) if m[2] else size-1
+                    else:
+                        suffix=int(m[2])
+                        if suffix<=0: raise ValueError()
+                        first=max(0,size-suffix)
+                    if first>=size or first>last: raise ValueError()
+                except ValueError:
+                    f.close();self.send_response(416);self.send_header("Content-Range",f"bytes */{size}");self.send_header("Content-Length","0");self.end_headers();return None
+            count=last-first+1
+            self.send_response(206 if raw else 200);self.send_header("Content-Type","video/mp4")
+            self.send_header("Accept-Ranges","bytes");self.send_header("Content-Length",str(count))
+            self.send_header("Last-Modified",self.date_time_string(target.stat().st_mtime))
+            if raw: self.send_header("Content-Range",f"bytes {first}-{last}/{size}")
+            self.end_headers();f.seek(first);self._video_remaining=count
+            return f
+        return super().send_head()
+    def copyfile(self,source,outputfile):
+        remaining=getattr(self,"_video_remaining",None)
+        if remaining is None: return super().copyfile(source,outputfile)
+        try:
+            while remaining:
+                chunk=source.read(min(65536,remaining))
+                if not chunk: break
+                outputfile.write(chunk);remaining-=len(chunk)
+        except (BrokenPipeError,ConnectionResetError): pass
+        finally: self._video_remaining=None
     def send_view(self,path,head=False):
         view,title=VIEWS[path]
         html=(ROOT/"public"/"index.html").read_text().replace("<body>",f'<body data-view="{view}">',1)
@@ -125,9 +194,8 @@ class Handler(SimpleHTTPRequestHandler):
         for attr,key,value in (("name","description",description),("property","og:description",description),("property","og:title",title+" | J.FLEX LEATHER"),("property","og:url",canonical)):
             pattern=rf'(<meta {attr}="{key}" content=")[^"]*(")'
             html=re.sub(pattern,lambda m:m[1]+value+m[2],html,count=1)
-        payload=html.encode()
-        self.send_response(200);self.send_header("Content-Type","text/html; charset=utf-8");self.send_header("Content-Length",str(len(payload)));self.end_headers()
-        if not head:self.wfile.write(payload)
+        with self.text_payload(html.encode(),"text/html; charset=utf-8") as response:
+            if not head:self.copyfile(response,self.wfile)
     def do_HEAD(self):
         path=self.route()
         if path is None: self.send_error(404);return
@@ -161,7 +229,7 @@ class Handler(SimpleHTTPRequestHandler):
                 records=[] if not user else [dict(r) for r in c.execute("SELECT e.id,e.data,e.created FROM enquiries e JOIN account_requests a ON e.id=a.ref WHERE a.email=? ORDER BY e.created DESC",(user[0],))]
                 saved=[] if not user else [r[0] for r in c.execute("SELECT product_id FROM wishlist WHERE email=? ORDER BY rowid DESC",(user[0],))]
                 measurements=None if not user else c.execute("SELECT data FROM measurements WHERE email=?",(user[0],)).fetchone()
-                return self.json(200,{"email":user[0] if user else None,"requests":records,"saved":saved,"measurements":json.loads(measurements[0]) if measurements else {}},new)
+                return self.json(200,{"email":user[0] if user else None,"requests":records,"saved":saved,"measurements":json.loads(measurements[0]) if measurements else {},"storage":"temporary"},new)
         if path=="/api/chat":
             v,new=self.visitor()
             with db() as c: rows=c.execute("SELECT role,text,created FROM (SELECT id,role,text,created FROM messages WHERE visitor=? ORDER BY id DESC LIMIT 300) ORDER BY id",(v,)).fetchall()
@@ -241,10 +309,10 @@ class Handler(SimpleHTTPRequestHandler):
                         if pid not in PRODUCT_IDS or type(d.get("saved")) is not bool:raise ValueError()
                         if d["saved"]:c.execute("INSERT OR IGNORE INTO wishlist(email,product_id) VALUES(?,?)",(email,pid))
                         else:c.execute("DELETE FROM wishlist WHERE email=? AND product_id=?",(email,pid))
-                        return self.json(200,{"saved":d["saved"]})
+                        c.commit();return self.json(200,{"saved":d["saved"]})
                     if d.get("clear") is True:
                         c.execute("DELETE FROM measurements WHERE email=?",(email,))
-                        return self.json(200,{"measurements":{}})
+                        c.commit();return self.json(200,{"measurements":{}})
                     unit=field("unit",2)
                     if unit not in ("cm","in") or d.get("consent") is not True:raise ValueError()
                     measurements={"unit":unit}
@@ -255,7 +323,7 @@ class Handler(SimpleHTTPRequestHandler):
                         measurements[k]=round(value,1)
                     if len(measurements)==1:raise ValueError()
                     c.execute("INSERT INTO measurements VALUES(?,?) ON CONFLICT(email) DO UPDATE SET data=excluded.data",(email,json.dumps(measurements)))
-                    return self.json(200,{"measurements":measurements})
+                    c.commit();return self.json(200,{"measurements":measurements})
             if path=="/api/checkout":
                 lines=d.get("lines")
                 if not isinstance(lines,list) or not 1<=len(lines)<=30:raise ValueError()
@@ -274,6 +342,23 @@ class Handler(SimpleHTTPRequestHandler):
                 if d.get("honey") or d.get("consent") is not True: raise ValueError()
                 data={k:field(k,n,k in ("name","email","service","message")) for k,n in {"name":90,"email":150,"service":120,"timeline":100,"budget":100,"website":500,"message":3000}.items()}
                 if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+",data["email"]): raise ValueError()
+                for k,n in {"material":80,"colour":80,"desired_date":10,"inspiration":500}.items():
+                    value=field(k,n,False)
+                    if value:data[k]=value
+                if "desired_date" in data:
+                    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}",data["desired_date"]):raise ValueError()
+                    datetime.strptime(data["desired_date"],"%Y-%m-%d")
+                if "measurements" in d:
+                    m=d["measurements"]
+                    if not isinstance(m,dict) or set(m)-{"unit","chest","waist","hip","length"} or m.get("unit") not in ("cm","in"):raise ValueError()
+                    maximum=300 if m["unit"]=="cm" else 118.1
+                    checked={"unit":m["unit"]}
+                    for k in ("chest","waist","hip","length"):
+                        if k not in m:continue
+                        v=m[k]
+                        if type(v) not in (float,int) or not math.isfinite(v) or not 1<=v<=maximum:raise ValueError()
+                        checked[k]=round(v,1)
+                    if len(checked)>1:data["measurements"]=checked
                 ref=secrets.token_hex(6)
                 v,new=self.visitor()
                 with db() as c:
@@ -292,4 +377,8 @@ class Handler(SimpleHTTPRequestHandler):
             if path=="/api/analytics": return self.json(200,{"ok":True,"stored":False})
             return self.json(404,{"error":"Not found"})
         except (ValueError,KeyError,TypeError): return self.json(400,{"error":"Check your details and try again."})
+        except sqlite3.IntegrityError: return self.json(409,{"error":"This request conflicts with an existing record. Please try again."})
+        except sqlite3.OperationalError:
+            logging.warning("Preview storage temporarily unavailable")
+            return self.json(503,{"error":"Preview storage is temporarily unavailable. Please try again."})
 if __name__=="__main__": ThreadingHTTPServer((os.getenv("HOST","127.0.0.1"),int(os.getenv("PORT","8000"))),Handler).serve_forever()

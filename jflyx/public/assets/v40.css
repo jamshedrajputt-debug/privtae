@@ -1,0 +1,91 @@
+/* V40 Luxury Perfection — focused editorial and usability refinements. */
+.v40-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.v40-look-index,.v40-look-end,.v40-look-caption{margin-block:18px}
+#lookbook .v40-look-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid #ad9778}
+.v40-look-index button{min-height:55px;background:transparent;color:#554329;border:0;border-right:1px solid #ad9778;text-align:left;padding:12px clamp(10px,2vw,25px);font:500 12px/1.35 var(--sans);cursor:pointer}
+.v40-look-index button:last-child{border-right:0}.v40-look-index button span{display:block;font-size:clamp(12px,1.3vw,17px);margin-top:3px}
+.v40-look-index button[aria-pressed=true]{background:#211b16;color:#fff5e6}
+body[data-view=lookbook] #lookbook{background:#f5f0e6;color:#211b16;padding:clamp(32px,5vw,76px) clamp(17px,5vw,84px);--gold:#745333;--muted:#554d42;--line:#ac987a;max-width:none}
+body[data-view=lookbook] #lookbook .section-head{margin-bottom:30px;align-items:end}
+body[data-view=lookbook] #lookbook .view-title{font:400 clamp(42px,6vw,92px)/.99 var(--serif);letter-spacing:-.04em}
+body[data-view=lookbook] #lookbook .look-slide{grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(18px,4vw,64px);max-width:1450px;margin:0 auto}
+#lookbook .look-slide[hidden]{display:none!important}
+body[data-view=lookbook] .look-primary{aspect-ratio:4/5;max-height:840px}
+body[data-view=lookbook] .look-side{min-width:0;gap:14px}
+body[data-view=lookbook] .look-note{padding:clamp(14px,4vw,50px) 0!important}
+body[data-view=lookbook] .look-note h3{font:400 clamp(28px,4vw,58px)/1.05 var(--serif);color:#211b16}
+body[data-view=lookbook] .look-note p{color:#554d42}
+body[data-view=lookbook] .look-side>img{width:100%;max-width:400px;max-height:460px;object-fit:cover;aspect-ratio:4/5}
+#lookbook .look-controls .button,#lookbook .v40-look-end .button{color:#2a2016;border-color:#90734e;min-height:44px}
+#lookbook .v40-look-caption{font-size:13px;color:#554d42}.v40-look-end{display:flex;gap:10px;flex-wrap:wrap}
+#lookbook :is(button,a):focus-visible{outline:2px solid #4d351e;outline-offset:3px}
+body[data-view=atelier] #atelier,#atelier:target{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(26px,5vw,82px);background:#f5f0e6;color:#211b16;padding:clamp(26px,6vw,84px) clamp(17px,5vw,84px);max-width:none;--white:#211b16;--gold:#745333;--muted:#554d42;--line:#c3b399;--border:#ae997b}
+#atelier .atelier-story{min-width:0;padding-top:0}
+#atelier .atelier-story :is(h1,h2){font:400 clamp(38px,5vw,76px)/1.03 var(--serif);letter-spacing:-.04em}
+#atelier .atelier-story p{color:#554d42}
+.v40-atelier-photo{margin:24px 0;background:#ddd1bf;aspect-ratio:4/5;max-height:540px;overflow:hidden}
+.v40-atelier-photo img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+#atelier .steps{display:grid;gap:0;margin:25px 0}
+#atelier .steps>div{display:flex;align-items:flex-start;gap:17px;border-bottom:1px solid #c3b399;padding:17px 0}
+#atelier .steps span{color:#745333;font:400 28px/1.3 var(--serif)}
+#atelier .steps strong{font-size:15px;font-weight:600;color:#211b16}
+#atelier .steps p{font-size:13px;line-height:1.55;margin:5px 0 0}
+#atelier .v40-atelier-note{font-size:13px;background:#e8decd;padding:14px 16px;border-left:2px solid #8d6f49}
+#atelier #custom-form{align-self:start;min-width:0;background:#fffaf1;color:#211b16;border:1px solid #c3b399;padding:clamp(17px,3vw,38px);box-shadow:0 12px 40px #251c100c}
+#custom-form h3{font:400 clamp(27px,3vw,44px)/1.12 var(--serif);margin:8px 0}
+#custom-form .v40-form-intro,#custom-form .v40-detail-help,#custom-form .measurements p{color:#554d42;font-size:13px;line-height:1.6}
+#custom-form .v40-field-heading{font:500 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#62482b;margin:16px 0 2px;border-bottom:1px solid #c3b399;padding-bottom:8px}
+#custom-form .fields{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#custom-form :is(input:not([type=checkbox]),select,textarea){background:#fffdf8;color:#211b16;border:1px solid #ad9778;min-height:46px;max-width:100%;min-width:0;width:100%;font-size:16px}
+#custom-form textarea{min-height:125px;resize:vertical}
+#custom-form input::placeholder,#custom-form textarea::placeholder{color:#746858;opacity:1}
+#custom-form :is(label,legend,summary){color:#3b3023}
+#custom-form .measurements{min-width:0;border:1px solid #ad9778;padding:14px}
+#custom-form a{color:#664623;text-decoration:underline;text-underline-offset:3px}
+#custom-form .button.outline{color:#3b3023;border-color:#90734e}
+#custom-form .button.gold{background:#211b16;color:#fff5e6;border:1px solid #211b16;width:100%;min-height:48px}
+#custom-form .feedback{color:#34271a;font-size:14px;overflow-wrap:anywhere}
+#custom-form .check input{accent-color:#694b2e;width:20px;height:20px}
+#custom-form :is(input,select,textarea,a,button,summary):focus-visible{outline:2px solid #694b2e;outline-offset:2px}
+.v40-search-form{display:flex;gap:8px;align-items:stretch;margin:0 0 12px}.v40-search-form input{min-width:0;flex:1;font-size:16px}
+.v40-search-form button{flex:none;min-height:44px}.v40-search-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.v40-search-suggestions button{min-height:44px;padding:8px 13px;border:1px solid #a98c61;background:transparent;color:inherit;cursor:pointer;font:inherit}
+.v40-search-results{min-width:0}.v40-search-results .search-piece{min-height:70px}
+.v40-search-status{font-size:13px;padding:6px 0}
+.v40-fit-assist{border-top:1px solid #cfbfaa;padding:13px 0;color:#46382b;font-size:13px;line-height:1.55}
+.v40-fit-assist p{margin:6px 0}.v40-fit-assist a{color:#654626;text-decoration:underline;text-underline-offset:3px}
+.v40-storage-notice{background:#28221b;border:1px solid #a98c61;padding:14px;color:#fff5e6;line-height:1.5;font-size:14px}
+.house-social-icons{display:flex!important;flex-direction:row!important;align-items:center;flex-wrap:wrap!important;gap:9px!important}
+.house-social-icons .house-social-icon{flex:none;width:38px;height:38px;display:inline-grid;place-items:center}
+footer .house-social small{color:#c9bca6}
+@media(max-width:800px){
+ body[data-view=atelier] #atelier,#atelier:target,body[data-view=lookbook] #lookbook .look-slide{grid-template-columns:minmax(0,1fr)}
+ #atelier .atelier-story{display:flex;flex-direction:column}.v40-atelier-photo{aspect-ratio:5/4;max-height:390px;margin:16px 0}
+ #atelier .steps{margin:5px 0 12px}.v40-atelier-note{margin-bottom:0}
+ body[data-view=lookbook] #lookbook .section-head{align-items:flex-start}
+ body[data-view=lookbook] .look-primary{aspect-ratio:4/5;max-height:640px}
+ body[data-view=lookbook] .look-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);align-items:center;gap:16px}
+ body[data-view=lookbook] .look-side>img{max-height:260px;align-self:center}
+ body[data-view=lookbook] .look-note{padding:0!important}
+ body[data-view=lookbook] .look-note .button{font-size:12px}
+ body[data-view=lookbook] .look-controls{justify-content:space-between}
+ .v40-look-end>a{flex:1 1 180px;text-align:center}
+ .v40-search-form button{padding-inline:12px}
+ .signature-footer .house-social{min-width:0}
+ #shop .catalogue-controls,#shop .refine-grid{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #shop :is(input,select){max-width:100%;min-width:0;font-size:16px}
+ #shop .filters button,#shop .collection-tools button{min-height:44px}
+ .signature-footer a,.signature-footer button{min-height:32px}
+}
+@media(max-width:420px){
+ #custom-form .fields{grid-template-columns:minmax(0,1fr)}
+ #custom-form .wide{grid-column:1/-1}
+ #custom-form .measurements .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lookbook .v40-look-index button{padding:9px 7px;font-size:11px}
+ #lookbook .v40-look-index button span{font-size:11px;overflow-wrap:anywhere}
+ body[data-view=lookbook] .look-side{grid-template-columns:minmax(0,1fr)}
+ body[data-view=lookbook] .look-side>img{width:100%;max-height:240px;object-position:center 30%;aspect-ratio:16/9}
+ #shop .catalogue-controls{grid-template-columns:minmax(0,1fr)}
+ .house-social-icons .house-social-icon{width:34px;height:34px}
+}
+@media(prefers-reduced-motion:reduce){#lookbook .look-slide,#lookbook img,#atelier .atelier-story{animation:none!important;transition:none!important;transform:none!important}}
