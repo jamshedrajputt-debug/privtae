@@ -364,7 +364,7 @@ class Preview(unittest.TestCase):
 
  def test_22_v40_atelier_and_lookbook(self):
   atelier=self.req('/atelier.html')[1].decode();look=self.req('/lookbook.html')[1].decode()
-  for key in ('name="material"','name="colour"','name="desired_date"','name="inspiration"','v40-atelier-photo','v40.css?v=40'):
+  for key in ('name="material"','name="colour"','name="desired_date"','name="inspiration"','v40-atelier-photo','v40.css?v=42'):
    self.assertIn(key,atelier)
   for key in ('data-look-jump="0"','data-look-jump="1"','data-look-jump="2"','v40-look-caption'):
    self.assertIn(key,look)
