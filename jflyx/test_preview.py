@@ -446,11 +446,11 @@ class Preview(unittest.TestCase):
   for path in ('/', *('/'+route+'.html' for route in routes)):
    status, html, headers = self.req(path)
    self.assertEqual(status, 200, path)
-   self.assertEqual(html.count(b'/assets/maison.css?v=48'),1,path)
+   self.assertEqual(html.count(b'/assets/maison.css?v=48.1'),1,path)
    self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow',path)
   status,css,_=self.req('/assets/maison.css')
   self.assertEqual(status,200)
-  for key in (b'html:is(:not([data-palette-preview]),[data-palette-preview=signature])',b'--maison-paper:#F7F3EC',b'--maison-ink:#141210',b'.section-head>div::before',b'.wish-button[aria-pressed=true]',b'.quick-view:is(:hover,:focus-visible)'):
+  for key in (b'html:is(:not([data-palette-preview]),[data-palette-preview=signature])',b'--maison-paper:#F7F3EC',b'--maison-ink:#141210',b'.section-head>div::before',b'.wish-button[aria-pressed=true]',b'.quick-view:is(:hover,:focus-visible)',b'.collection-tools .grid-switch button[aria-pressed=true]'):
    self.assertIn(key,css)
   self.assertNotIn(b'/assets/maison.css',self.req('/admin.html','admin')[1])
 

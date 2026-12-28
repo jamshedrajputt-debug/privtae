@@ -1,4 +1,4 @@
-/* V48 — J.FLEX Maison: permanent, paired colour and typography tokens.
+/* V48.1 — J.FLEX Maison: permanent, paired colour and typography tokens.
    The default and explicit signature preview share the same CSS, even without
    JavaScript. Other opt-in palette comparisons remain isolated. */
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]){
@@ -37,9 +37,10 @@ html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .section-head .eyebrow{
  color:var(--maison-accent);font-size:var(--maison-label);letter-spacing:.16em;font-weight:600;
 }
-html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop :is(.catalogue-controls label,.refine-grid label,.refine-panel summary,.collection-tools button,.textbutton,#catalogue-info,.refine-panel p,.price-line s,.button.outline,.variant-extra){
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop :is(.catalogue-controls label,.refine-grid label,.refine-panel summary,.collection-tools button:not([aria-pressed=true]),.textbutton,.refine-panel p,.price-line s,.button.outline,.variant-extra){
  color:var(--maison-muted);-webkit-text-fill-color:currentColor;
 }
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop #catalogue-info{color:var(--maison-muted);font-size:12px}
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop :is(.luxe-piece,.product-info,.refine-panel,.grid-switch,.catalogue-controls input,.catalogue-controls select,.refine-grid select){
  background:var(--maison-card);color:var(--maison-ink);border-color:var(--maison-rule);
 }
@@ -123,7 +124,9 @@ html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.sign
 }
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.info-heading,.account-hero) h1,
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=lookbook] #lookbook .view-title,
-html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #atelier .atelier-story :is(h1,h2){
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #atelier .atelier-story :is(h1,h2),
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=studio] #studio h1,
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=contact] #contact h1{
  font-size:var(--maison-page-title);line-height:1.1;overflow-wrap:anywhere;
 }
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.info-shell,.account-shell,.detail-info,.atelier-story,.look-note) :is(p,li){line-height:1.65}
@@ -156,3 +159,12 @@ html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(#shop
  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .catalogue-controls{grid-template-columns:minmax(0,1fr)}
  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .refine-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Product selections and selected grid labels: paired text in every state. */
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .collection-tools .grid-switch button[aria-pressed=true]{
+ background:var(--maison-gold);color:var(--maison-ink);-webkit-text-fill-color:currentColor;
+}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .detail-info .variant-choice{
+ font-size:13px;line-height:1.4;
+}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .detail-info .eyebrow{font-size:12px}
