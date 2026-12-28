@@ -219,3 +219,23 @@ body[data-view=atelier] #atelier,body[data-view=lookbook] #lookbook{background:v
 /* V45.2: readable collection heading in the ivory signature preview. */
 html[data-palette-preview="signature"] body[data-view="collection"] #shop .section-head h2{color:#141210!important;opacity:1!important;-webkit-text-fill-color:#141210!important}
 html[data-palette-preview="signature"] body[data-view="collection"] #shop .section-head h2 em,html[data-palette-preview="signature"] body[data-view="collection"] #shop .section-head .textbutton,html[data-palette-preview="signature"] body[data-view="collection"] #shop .section-head .eyebrow{color:#745333!important;-webkit-text-fill-color:#745333!important;opacity:1!important}
+
+/* V45.3 semantic contrast pairs; keep photography and layout intact. */
+html[data-palette-preview=signature] :is(.signature-edit,.v8-gallery,.signature-journal,.info-shell,.account-shell,.detail-shell,#atelier,#lookbook){--white:#141210;--gold:#745333;--gold-soft:#745333;--muted:#554d42;color:#141210}
+html[data-palette-preview=signature] :is(.signature-edit,.v8-gallery,.signature-journal,.info-shell,.account-shell,.detail-shell,#atelier,#lookbook) :is(h1,h2,h3,h4,.piece-name,.product-info,.detail-note,.signature-link,.signature-kicker,.eyebrow){color:#141210!important;-webkit-text-fill-color:currentColor}
+html[data-palette-preview=signature] :is(.signature-edit,.v8-gallery,.signature-journal,.info-shell,.account-shell,.detail-shell,#atelier,#lookbook) :is(h1,h2,h3) em{color:#745333!important}
+html[data-palette-preview=signature] :is(.signature-edit,.v8-gallery,.signature-journal){background:#F7F3EC!important}
+html[data-palette-preview=signature] :is(.v8-gallery,.signature-edit) :is(.v8-gallery-caption,.product-info){background:#F7F3EC!important;color:#141210!important}
+html[data-palette-preview=signature] body[data-view=collection] #shop{color-scheme:light;--gold-soft:#745333;--muted:#554d42;--border:#a18b6c}
+html[data-palette-preview=signature] body[data-view=collection] #shop :is(.section-head>div:before,.section-head p,.catalogue-controls label,.refine-grid label,.collection-tools button,.textbutton,#catalogue-info,.price-line strong,.price-line s,.button.outline,.piece-name){color:#745333!important;-webkit-text-fill-color:currentColor}
+html[data-palette-preview=signature] body[data-view=collection] #shop :is(.refine-panel,.grid-switch,.catalogue-controls input,.catalogue-controls select,.refine-grid select){background:#fffdf8!important;color:#141210!important}
+html[data-palette-preview=signature] body[data-view=collection] #shop :is(.refine-panel summary,.refine-panel p,input::placeholder,.grid-switch button){color:#554d42!important}
+html[data-palette-preview=signature] body[data-view=collection] #shop .filters button[aria-pressed=true],html[data-palette-preview=signature] body[data-view=collection] #shop .grid-switch button[aria-pressed=true]{background:#B89B72!important;color:#141210!important}
+html[data-palette-preview=signature] :is(#collections,.signature-story-copy,.v8-concierge-strip,.v8-film-feature,.signature-discover,.house-editorial,.signature-footer) :is(h1,h2,h3,p,.signature-link,.signature-kicker,.eyebrow){color:#F7F3EC!important;-webkit-text-fill-color:currentColor}
+html[data-palette-preview=signature] :is(#collections,.signature-story-copy,.v8-concierge-strip,.v8-film-feature,.signature-discover,.house-editorial) :is(h2,h3) em{color:#D4B98C!important}
+html[data-palette-preview=signature] #collections .signature-heading .signature-kicker{color:#D4B98C!important}
+html[data-palette-preview=signature] .signature-discover .signature-category-links a{color:#F7F3EC!important}
+html[data-palette-preview=signature] .royal-wordmark strong{-webkit-text-fill-color:#B89B72!important}
+html[data-palette-preview=signature] :is(.signature-primary,.button.gold){color:#141210!important;background:#B89B72!important;-webkit-text-fill-color:currentColor}
+html[data-palette-preview=signature] :is(.detail-shell,.account-shell,.info-shell,#atelier,#lookbook) .button.outline{color:#493720!important}
+@keyframes maison-text{from{opacity:1;transform:translate(var(--maison-x,0),var(--maison-y,40px))}to{opacity:1;transform:none}}
