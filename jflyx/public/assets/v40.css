@@ -89,3 +89,26 @@ footer .house-social small{color:#c9bca6}
  .house-social-icons .house-social-icon{width:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){#lookbook .look-slide,#lookbook img,#atelier .atelier-story{animation:none!important;transition:none!important;transform:none!important}}
+
+/* V41 Haute Couture — restrained Royal Noir and Parisian ivory finish */
+:root{--couture-gold:#d4b98c;--couture-ink:#17130f;--couture-ivory:#faf7f0}
+.royal-masthead .royal-tools button{transition:background-color .2s,color .2s;border-radius:2px}
+.royal-masthead .royal-tools button:hover{background:#b99a701a}
+.v39-mega .v39-menu-group a{transition:color .2s,text-decoration-color .2s;text-underline-offset:5px}
+.v39-mega .v39-menu-group a:hover{text-decoration:underline}
+.signature-edit{background:var(--couture-ivory)}
+.signature-edit .signature-heading{border-bottom:1px solid #c8b79e;padding-bottom:20px}
+.signature-products .product-info{padding-block:18px 14px}
+body[data-view=collection] #shop .luxe-piece{box-shadow:0 8px 22px #0002;transition:border-color .25s,box-shadow .25s}
+@media(hover:hover){body[data-view=collection] #shop .luxe-piece:hover{box-shadow:0 12px 30px #0006}.signature-link:hover{text-decoration:underline;text-underline-offset:5px}}
+body[data-view=atelier] #atelier,body[data-view=lookbook] #lookbook{background:var(--couture-ivory)}
+#atelier #custom-form{background:#fffdf8;border-color:#c8b79e;box-shadow:0 16px 48px #3828180d}
+#atelier .v40-atelier-photo,body[data-view=lookbook] .look-primary{outline:1px solid #b9a385;outline-offset:5px}
+#custom-form .button.gold{letter-spacing:.09em;transition:background-color .2s}
+#custom-form .button.gold:hover{background:#493728}
+#lookbook .v40-look-index button{transition:background-color .2s,color .2s}
+#lookbook .v40-look-index button:not([aria-pressed=true]):hover{background:#e8dfd0}
+.detail-shell{background:var(--couture-ivory)}
+.signature-footer{border-top:1px solid #b99a7066}
+@media(max-width:800px){.royal-masthead .royal-tools button{min-height:44px}.signature-edit .signature-heading{padding-bottom:14px}.signature-products .product-info{padding-block:12px}.v40-look-end>a{min-height:44px}#atelier .v40-atelier-photo,body[data-view=lookbook] .look-primary{outline-offset:3px}}
+@media(prefers-reduced-motion:reduce){.royal-masthead .royal-tools button,.v39-mega .v39-menu-group a,body[data-view=collection] #shop .luxe-piece,#custom-form .button.gold,#lookbook .v40-look-index button{transition:none}}
