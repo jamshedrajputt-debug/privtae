@@ -91,6 +91,7 @@
 (()=>{
  const theme=new URLSearchParams(location.search).get('palette');
  const palettes={
+ signature:['#141210','#382B24','#B89B72','#F7F3EC','#F7F3EC','#141210'],
  noir:['#090909','#211d17','#d4b98c','#f5efe5','#faf7f0','#211b16'],
  paris:['#50392c','#654b3b','#e1c59e','#fff5e6','#faf5eb','#50392c'],
  burgundy:['#350e1c','#501b2d','#d5ab91','#fff1e4','#fbefe9','#350e1c']
@@ -110,8 +111,20 @@
  ['.signature-edit .signature-link,.signature-collections .signature-link,.v8-gallery .signature-link,.signature-journal .signature-link','color:'+ink+'!important'],
  ['body[data-view=collection] #shop .product-info,body[data-view=collection] #shop .product-info a,body[data-view=collection] #shop h2','color:'+white+'!important']
  ];
+ if(theme==='signature')rules.push(
+ ['.royal-benefits,.signature-story-copy,.v8-concierge-strip','background-color:#382B24!important;color:#F7F3EC!important'],
+ ['.signature-story-copy h2,.signature-story-copy p,.v8-concierge-strip h2,.v8-concierge-strip p,.v8-concierge-strip a','color:#F7F3EC!important'],
+ ['body[data-view=collection] #shop,body[data-view=collection] #shop .luxe-piece','background-color:#F7F3EC!important;color:#141210!important;--white:#141210;--muted:#746D65;--gold:#745333;--line:#B89B72'],
+ ['body[data-view=collection] #shop .product-info,body[data-view=collection] #shop .product-info a,body[data-view=collection] #shop h2','color:#141210!important'],
+ ['.signature-edit,.signature-collections,.v8-gallery,.signature-journal,.detail-shell,.info-shell,.account-shell,body[data-view=atelier] #atelier,body[data-view=lookbook] #lookbook','--white:#141210;--muted:#746D65;--gold:#745333;--line:#B89B72'],
+ ['.detail-header,.announcement','background-color:#141210!important;color:#F7F3EC!important'],
+ ['.detail-header a,.detail-header .wordmark','color:#F7F3EC!important'],
+ ['#atelier #custom-form .button.gold','background-color:#B89B72!important;color:#141210!important'],
+ ['.signature-story-copy .signature-primary','color:#141210!important'],
+ ['.royal-wordmark strong','color:#B89B72!important']
+ );
  for(const [sel,decl] of rules)sheet.insertRule(sel+'{'+decl+'}',sheet.cssRules.length);
- function preserve(a){if(!a.href)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!(/\\.html$/.test(u.pathname)||u.pathname==='/')||u.pathname==='/admin.html')return;u.searchParams.set('palette',theme);if(a.href!==u.href)a.href=u.href;}
+ function preserve(a){if(!a.href)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!(/\.html$/.test(u.pathname)||u.pathname==='/')||u.pathname==='/admin.html')return;u.searchParams.set('palette',theme);if(a.href!==u.href)a.href=u.href;}
  document.querySelectorAll('a[href]').forEach(preserve);
  new MutationObserver(records=>{for(const record of records)for(const n of record.addedNodes)if(n.nodeType===1){if(n.matches('a[href]'))preserve(n);n.querySelectorAll('a[href]').forEach(preserve)}}).observe(document.body,{childList:true,subtree:true});
  document.documentElement.dataset.palettePreview=theme;
