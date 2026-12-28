@@ -225,3 +225,19 @@ html[data-palette-preview=signature] :is(.signature-primary,.button.gold){backgr
 html[data-palette-preview=signature] :is(.signature-primary,.button.gold):hover{background:#D4B98C;color:#141210}
 html[data-palette-preview=signature] :is(.signature-heading,.section-head){gap:16px}
 @keyframes maison-text{from{opacity:1;transform:translate(var(--maison-x,0),var(--maison-y,40px))}to{opacity:1;transform:none}}
+
+/* V47: paired ivory catalogue surfaces, scoped to the approved preview. */
+html[data-palette-preview=signature] body[data-view=collection] #shop{color-scheme:light;background:#F7F3EC;color:#141210;--white:#141210;--gold:#745333;--gold-soft:#745333;--muted:#554d42;--line:#c7bba9;--border:#a18b6c}
+html[data-palette-preview=signature] body[data-view=collection] #shop :is(.section-head h1,.section-head h2,.piece-name,.product-info,.product-info a,.catalogue-controls label,.refine-grid label,.refine-panel summary,.collection-tools button,.textbutton,#catalogue-info,.refine-panel p,.price-line s,.button.outline,.section-head p){color:#141210;-webkit-text-fill-color:currentColor}
+html[data-palette-preview=signature] body[data-view=collection] #shop :is(.section-head em,.section-head>div:before,.price-line strong){color:#745333;-webkit-text-fill-color:currentColor}
+html[data-palette-preview=signature] body[data-view=collection] #shop :is(.luxe-piece,.product-info,.refine-panel,.grid-switch,.catalogue-controls input,.catalogue-controls select,.refine-grid select){background:#fffdf8;color:#141210;border-color:#c7bba9}
+html[data-palette-preview=signature] body[data-view=collection] #shop .filters button{background:#382B24;color:#F7F3EC;border-color:#382B24}
+html[data-palette-preview=signature] body[data-view=collection] #shop :is(.filters button,.grid-switch button)[aria-pressed=true]{background:#B89B72;color:#141210;border-color:#B89B72}
+html[data-palette-preview=signature] body[data-view=collection] #shop input::placeholder{color:#554d42}
+html[data-palette-preview=signature] body[data-view=collection] #shop .section-head>div:before{content:"J.FLEX LEATHER / THE SIGNATURE EDIT"}
+html[data-palette-preview=signature] .signature-collections{background:#141210;color:#F7F3EC}
+html[data-palette-preview=signature] .signature-collections :is(h2,h3,.signature-link,.signature-category-name span,.signature-category-links a){color:#F7F3EC;-webkit-text-fill-color:currentColor}
+html[data-palette-preview=signature] .signature-collections .signature-kicker{color:#D4B98C}
+html[data-palette-preview=signature] .signature-edit{background:#F7F3EC;color:#141210;--white:#141210;--gold:#745333;--muted:#554d42}
+html[data-palette-preview=signature] .signature-edit :is(h2,h3,.signature-link,.signature-kicker,.product-info,.piece-name,.price-line strong){color:#141210;-webkit-text-fill-color:currentColor}
+html[data-palette-preview=signature] .signature-edit .product-info{background:#fffdf8}
