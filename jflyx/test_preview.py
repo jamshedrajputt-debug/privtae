@@ -364,7 +364,7 @@ class Preview(unittest.TestCase):
 
  def test_22_v40_atelier_and_lookbook(self):
   atelier=self.req('/atelier.html')[1].decode();look=self.req('/lookbook.html')[1].decode()
-  for key in ('name="material"','name="colour"','name="desired_date"','name="inspiration"','v40-atelier-photo','v40.css?v=47'):
+  for key in ('name="material"','name="colour"','name="desired_date"','name="inspiration"','v40-atelier-photo','v40.css?v=48'):
    self.assertIn(key,atelier)
   for key in ('data-look-jump="0"','data-look-jump="1"','data-look-jump="2"','v40-look-caption'):
    self.assertIn(key,look)
@@ -427,8 +427,8 @@ class Preview(unittest.TestCase):
   for path in ('/','/collection.html','/women.html','/atelier.html','/lookbook.html','/studio.html','/contact.html','/about.html','/product.html','/client-care.html','/account.html','/size-guide.html','/privacy.html'):
    status,html,headers=self.req(path)
    self.assertEqual(status,200,path)
-   self.assertIn(b'/assets/motion.js?v=46',html,path)
-   self.assertIn(b'/assets/v40.css?v=47',html,path)
+   self.assertIn(b'/assets/motion.js?v=48',html,path)
+   self.assertIn(b'/assets/v40.css?v=48',html,path)
    self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow',path)
   _,css,_=self.req('/assets/v40.css');_,js,_=self.req('/assets/motion.js')
   for key in (b'maison-curtain',b'maison-frame-left',b'maison-frame-right',b'maison-frame-top',b'maison-text',b'prefers-reduced-motion:reduce'):
@@ -438,6 +438,21 @@ class Preview(unittest.TestCase):
   self.assertNotIn(b'.signature-section img',js)
   self.assertNotIn(b'runway-visible',self.req('/assets/app.js')[1])
   self.assertNotIn(b'/assets/motion.js',self.req('/admin.html','admin')[1])
+
+ def test_27_v48_default_maison(self):
+  # Every storefront template and generated category receives the same
+  # static last stylesheet; no query parameter or runtime CSS is needed.
+  routes = ('collection','atelier','lookbook','studio','contact','women','men','leather','pvc','dresses','accessories','jackets','trousers','tops','footwear','bags','gloves','belts','corsets','mini-dresses','midi-dresses','maxi-dresses','maid-styles','costumes','about','product','client-care','account','size-guide','privacy')
+  for path in ('/', *('/'+route+'.html' for route in routes)):
+   status, html, headers = self.req(path)
+   self.assertEqual(status, 200, path)
+   self.assertEqual(html.count(b'/assets/maison.css?v=48'),1,path)
+   self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow',path)
+  status,css,_=self.req('/assets/maison.css')
+  self.assertEqual(status,200)
+  for key in (b'html:is(:not([data-palette-preview]),[data-palette-preview=signature])',b'--maison-paper:#F7F3EC',b'--maison-ink:#141210',b'.section-head>div::before',b'.wish-button[aria-pressed=true]',b'.quick-view:is(:hover,:focus-visible)'):
+   self.assertIn(key,css)
+  self.assertNotIn(b'/assets/maison.css',self.req('/admin.html','admin')[1])
 
 if __name__=='__main__':unittest.main(verbosity=2)
 
