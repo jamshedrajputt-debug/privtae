@@ -123,7 +123,7 @@
  ['.signature-story-copy .signature-primary','color:#141210!important'],
  ['.royal-wordmark strong','color:#B89B72!important']
  );
- for(const [sel,decl] of rules)sheet.insertRule(sel+'{'+decl+'}',sheet.cssRules.length);
+ if(theme!=='signature')for(const [sel,decl] of rules)sheet.insertRule(sel+'{'+decl+'}',sheet.cssRules.length);
  function preserve(a){if(!a.href)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!(/\.html$/.test(u.pathname)||u.pathname==='/')||u.pathname==='/admin.html')return;u.searchParams.set('palette',theme);if(a.href!==u.href)a.href=u.href;}
  document.querySelectorAll('a[href]').forEach(preserve);
  new MutationObserver(records=>{for(const record of records)for(const n of record.addedNodes)if(n.nodeType===1){if(n.matches('a[href]'))preserve(n);n.querySelectorAll('a[href]').forEach(preserve)}}).observe(document.body,{childList:true,subtree:true});
