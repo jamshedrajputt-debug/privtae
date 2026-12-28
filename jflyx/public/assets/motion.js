@@ -86,3 +86,33 @@
   root.querySelectorAll('[data-v44-run]').forEach(el=>el.dataset.v44Run='done');
  });
 })();
+
+/* Opt-in colour comparison only; ordinary URLs retain V44.1. */
+(()=>{
+ const theme=new URLSearchParams(location.search).get('palette');
+ const palettes={
+ noir:['#090909','#211d17','#d4b98c','#f5efe5','#faf7f0','#211b16'],
+ paris:['#50392c','#654b3b','#e1c59e','#fff5e6','#faf5eb','#50392c'],
+ burgundy:['#350e1c','#501b2d','#d5ab91','#fff1e4','#fbefe9','#350e1c']
+ };
+ if(!Object.hasOwn(palettes,theme))return;
+ const [dark,panel,gold,white,paper,ink]=palettes[theme];
+ const sheet=[...document.styleSheets].find(s=>s.href&&s.href.includes('/assets/v40.css'));
+ if(!sheet)return;
+ const rules=[
+ ['body, body[data-view=collection] #shop, .royal-masthead, .royal-masthead #nav, .royal-benefits, .signature-footer, footer, .v8-film-feature, .signature-discover, .house-editorial', 'background-color:'+dark+'!important;color:'+white+'!important'],
+ ['.royal-masthead .mega-panel, body[data-view=collection] #shop .luxe-piece, body[data-view=collection] .filters button, body[data-view=collection] .catalogue-controls input, body[data-view=collection] .catalogue-controls select', 'background-color:'+panel+'!important;color:'+white+'!important;border-color:'+gold+'!important'],
+ ['.signature-edit,.signature-collections,.v8-gallery,.signature-journal,.signature-story-copy,.detail-shell,.info-shell,.account-shell,body[data-view=atelier] #atelier,body[data-view=lookbook] #lookbook', 'background-color:'+paper+'!important;color:'+ink+'!important'],
+ ['.signature-edit h2,.signature-collections h2,.v8-gallery h2,.signature-journal h2,.signature-story-copy h2,.signature-category-name,.v8-gallery-caption,.signature-edit .product-info', 'color:'+ink+'!important'],
+ ['.royal-wordmark,.royal-masthead .royal-tools button,.royal-masthead #nav > a,.royal-masthead #nav summary,.signature-footer a,.signature-footer strong,.signature-footer button', 'color:'+white+'!important'],
+ ['.royal-benefits,.royal-wordmark .royal-leather-row,.v8-film-header .signature-kicker,.signature-copy .signature-kicker','color:'+gold+'!important'],
+ ['.signature-primary,.button.gold','background-color:'+gold+'!important;color:'+dark+'!important;border-color:'+gold+'!important'],
+ ['.signature-edit .signature-link,.signature-collections .signature-link,.v8-gallery .signature-link,.signature-journal .signature-link','color:'+ink+'!important'],
+ ['body[data-view=collection] #shop .product-info,body[data-view=collection] #shop .product-info a,body[data-view=collection] #shop h2','color:'+white+'!important']
+ ];
+ for(const [sel,decl] of rules)sheet.insertRule(sel+'{'+decl+'}',sheet.cssRules.length);
+ function preserve(a){if(!a.href)return;const u=new URL(a.href,location.href);if(u.origin!==location.origin||!(/\\.html$/.test(u.pathname)||u.pathname==='/')||u.pathname==='/admin.html')return;u.searchParams.set('palette',theme);if(a.href!==u.href)a.href=u.href;}
+ document.querySelectorAll('a[href]').forEach(preserve);
+ new MutationObserver(records=>{for(const record of records)for(const n of record.addedNodes)if(n.nodeType===1){if(n.matches('a[href]'))preserve(n);n.querySelectorAll('a[href]').forEach(preserve)}}).observe(document.body,{childList:true,subtree:true});
+ document.documentElement.dataset.palettePreview=theme;
+})();
