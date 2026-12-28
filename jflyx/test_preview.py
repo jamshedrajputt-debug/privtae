@@ -316,7 +316,7 @@ class Preview(unittest.TestCase):
    parser=Audit();parser.feed(self.req(path,'admin' if path=='/admin.html' else None)[1].decode())
  def test_20_v37_category_photos(self):
   self.assertIn("if(category&&validCategory(category))",self.req("/assets/app.js")[1].decode())
-  self.assertIn(b"/assets/app.js?v=40.1", self.req("/")[1])
+  self.assertIn(b"/assets/app.js?v=43", self.req("/")[1])
   from html.parser import HTMLParser
   class Cards(HTMLParser):
    def __init__(self):super().__init__();self.path='';self.photos={}
@@ -364,7 +364,7 @@ class Preview(unittest.TestCase):
 
  def test_22_v40_atelier_and_lookbook(self):
   atelier=self.req('/atelier.html')[1].decode();look=self.req('/lookbook.html')[1].decode()
-  for key in ('name="material"','name="colour"','name="desired_date"','name="inspiration"','v40-atelier-photo','v40.css?v=42'):
+  for key in ('name="material"','name="colour"','name="desired_date"','name="inspiration"','v40-atelier-photo','v40.css?v=43'):
    self.assertIn(key,atelier)
   for key in ('data-look-jump="0"','data-look-jump="1"','data-look-jump="2"','v40-look-caption'):
    self.assertIn(key,look)
