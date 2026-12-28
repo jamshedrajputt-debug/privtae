@@ -316,7 +316,7 @@ class Preview(unittest.TestCase):
    parser=Audit();parser.feed(self.req(path,'admin' if path=='/admin.html' else None)[1].decode())
  def test_20_v37_category_photos(self):
   self.assertIn("if(category&&validCategory(category))",self.req("/assets/app.js")[1].decode())
-  self.assertIn(b"/assets/app.js?v=40", self.req("/")[1])
+  self.assertIn(b"/assets/app.js?v=40.1", self.req("/")[1])
   from html.parser import HTMLParser
   class Cards(HTMLParser):
    def __init__(self):super().__init__();self.path='';self.photos={}
@@ -375,6 +375,10 @@ class Preview(unittest.TestCase):
   row=next(e for e in self.req('/api/admin/inbox','admin')[1]['enquiries'] if e['id']==res['reference'])
   stored=json.loads(row['data']);self.assertEqual(stored['measurements']['waist'],85.2);self.assertEqual(stored['colour'],'Black');self.assertEqual(stored['desired_date'],'2027-02-01')
   self.assertEqual(self.req('/api/account')[1]['storage'],'temporary')
+  for asset in ('app.js','account.js'):
+   js=self.req('/assets/'+asset)[1].decode()
+   self.assertIn('elements.namedItem(k)',js)
+   self.assertNotIn('elements[k]',js)
  def test_23_v40_compressed_documents_and_assets(self):
   import gzip
   for path in ('/','/atelier.html','/lookbook.html','/assets/v40.css','/assets/app.js'):

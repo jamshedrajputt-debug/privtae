@@ -20,6 +20,10 @@ with tempfile.TemporaryDirectory(dir=ROOT) as temp:
                 def overflow(): assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"),(w,page.url)
                 page.goto(base+"/atelier.html");expect(page.locator("#custom-form")).to_be_visible();overflow()
                 form=page.locator("#custom-form")
+                form.locator("[name=unit]").select_option("in")
+                expect(form.locator("[name=length]")).to_have_attribute("max","118.1")
+                form.locator("[name=unit]").select_option("cm")
+                expect(form.locator("[name=length]")).to_have_attribute("max","300")
                 for key,value in [("name","V40 browser test"),("email",f"test{w}@example.com"),("colour","Black"),("waist","85"),("message","Temporary test design brief")]:
                     form.locator(f"[name={key}]").fill(value)
                 form.locator("[name=material]").select_option("Leather")
