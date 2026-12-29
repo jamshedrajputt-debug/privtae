@@ -242,3 +242,113 @@ html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .product-info{padding:12px 10px}
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-footer{padding-block:36px}
 }
+
+/* V52 Global Luxury Benchmark — J.FLEX own editorial identity.
+   Image-led merchandising, quiet controls, accessible paired surfaces. */
+@media (min-width:1101px){
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead .masthead-top{min-height:76px}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead #nav{gap:clamp(8px,1.1vw,18px);padding-block:0}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead #nav>a,html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead #nav summary{letter-spacing:.045em;font-size:clamp(11px,.91vw,13px)}
+}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead,html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead #nav{background:#141210;color:#f7f3ec}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead #nav>a,html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead #nav summary{color:#f0e5d5}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead .v39-mega .v39-menu-group a{line-height:1.45;min-height:40px;color:#eee4d5}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead .v39-mega .v39-menu-group .menu-heading{color:#e5c99d}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead .v39-mega .v39-menu-edit{border-radius:0}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body:not([data-view]) #home .signature-copy h1{font-size:clamp(42px,5.3vw,82px)!important;letter-spacing:-.045em!important;text-transform:none!important}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body:not([data-view]) #home .signature-copy h1 em{font-style:italic!important}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body:not([data-view]) #home .signature-copy{max-width:min(720px,57%)!important}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body:not([data-view]) #home .signature-actions{gap:12px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body:not([data-view]) #home .signature-copy :is(.signature-primary,.signature-secondary){min-height:49px;border-radius:0}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections.signature-collections{background:#f7f3ec;color:#141210;--white:#141210;--gold:#745333;--gold-soft:#745333;--muted:#554d42;--line:#c7bba9}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-heading{border-color:#c7bba9}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections :is(.signature-heading h2,.signature-link,.signature-category-links a){color:#141210!important}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-heading .signature-kicker{color:#554d42!important}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-grid{gap:clamp(12px,1.6vw,24px)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category{display:flex;flex-direction:column;background:transparent;border:0;border-radius:0;box-shadow:none;min-width:0;overflow:visible;aspect-ratio:auto}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category::after{content:none}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category .signature-category-image{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/5;overflow:hidden;background:#e9e1d4;border:0}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-image img{width:100%;height:100%;object-fit:cover;object-position:center 28%;filter:none}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-name{position:static;inset:auto;width:auto;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:7px;padding:14px 0 12px;text-align:left;border-bottom:1px solid #c7bba9;background:transparent;transform:none}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-name h3{margin:0;font:400 clamp(21px,2.4vw,32px)/1.15 var(--serif);color:#141210!important;text-transform:none;letter-spacing:-.02em}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-name>span{font-size:11px;letter-spacing:.08em;border:0;background:transparent;color:#745333!important;padding:4px 0;white-space:nowrap}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category:hover .signature-category-name>span{background:transparent;text-decoration:underline}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-links{margin-top:20px;gap:12px 26px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-edit{background:#fffdf8}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.signature-edit,#shop,.detail-recommendations) .luxe-piece{border:0;box-shadow:none;border-radius:0;overflow:hidden}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.signature-edit,#shop,.detail-recommendations) .product-info{background:transparent;box-shadow:none;border:0}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.signature-edit,#shop,.detail-recommendations) .piece-media .product-photo{border-radius:0;background:#eee8df}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.signature-edit,#shop,.detail-recommendations) .product-info .piece-name{font:500 clamp(15px,1.15vw,17px)/1.45 var(--sans);letter-spacing:0;text-transform:none}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.signature-edit,#shop,.detail-recommendations) .price-line strong{font-size:15px;color:#30251d}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .section-head{margin-bottom:16px;padding-bottom:16px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .filters{gap:7px 14px;margin-bottom:16px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .filters button{background:transparent;border:0;border-bottom:1px solid transparent;border-radius:0;color:#554d42;padding:7px 2px;min-height:44px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .filters button[aria-pressed=true]{background:transparent;color:#141210;border-bottom:2px solid #745333;font-weight:600}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .filters button:hover{border-bottom-color:#745333;color:#141210}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .catalogue-controls{margin-bottom:12px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .catalogue{gap:30px clamp(10px,1.5vw,20px)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .product-info{padding:12px 1px 10px;gap:5px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .piece-name{min-height:0}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .price-line{margin-top:0}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .refine-panel{background:transparent;border-radius:0;box-shadow:none}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .grid-switch{background:transparent;border-color:#c7bba9}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .collection-tools .grid-switch button[aria-pressed=true]{background:#382b24;color:#fffdf8}
+@media(min-width:1200px){html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop #catalogue:not(.editorial-grid){grid-template-columns:repeat(4,minmax(0,1fr))}}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search{width:min(840px,calc(100% - 36px));max-height:86dvh;border:1px solid #c7bba9;border-radius:0;background:#f7f3ec;color:#141210;--white:#141210;--gold:#745333;--gold-soft:#745333;--muted:#554d42;--line:#c7bba9;padding:clamp(16px,3vw,34px)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .dialog-head{border-bottom:1px solid #c7bba9}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .dialog-head h2{color:#141210;font:400 clamp(28px,4vw,42px)/1.15 var(--serif)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search #close{color:#141210;min-width:44px;min-height:44px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .v40-search-form{display:flex;gap:8px;align-items:stretch}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .v40-search-form input{color:#141210;background:#fffdf8;border:1px solid #a18b6c;min-height:48px;font-size:16px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .v40-search-form .button{background:#382b24;color:#fffdf8;min-height:48px;border-color:#382b24}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .v40-search-suggestions button{color:#554d42;border-color:#c7bba9;background:transparent}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .v40-search-suggestions button:hover{color:#141210;border-color:#745333}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .v40-search-status{color:#554d42;font-size:13px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .v40-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .v40-search-results>.button{grid-column:1/-1;color:#141210;border-color:#a18b6c;min-height:44px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .search-piece{background:#fffdf8;color:#745333;border:1px solid #d8ccbc;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;padding:8px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .search-piece img{width:54px;height:68px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .search-piece-info strong{color:#141210;font:500 14px/1.35 var(--sans)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .search-piece-info .price-line{color:#554d42}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search :is(a,button,input):focus-visible{outline:2px solid #745333;outline-offset:2px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .detail-info h1{font:400 clamp(29px,3.4vw,45px)/1.12 var(--serif);letter-spacing:-.035em}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .detail-image{border:0;background:#eae3d8}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .detail-info .detail-purchase .button{min-height:50px;border-radius:0}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .detail-info .piece-accordion summary{font-size:18px;min-height:52px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .detail-info .v39-client-links span{font-size:14px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=atelier] #atelier #custom-form{box-shadow:none;border-color:#c7bba9;background:#fffdf8}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=atelier] #atelier .atelier-story h1{margin-block:8px 14px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #atelier .v40-atelier-photo,html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=lookbook] .look-primary{outline:none}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=lookbook] #lookbook .v40-look-index{border-color:#c7bba9}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=lookbook] #lookbook .v40-look-index button{min-height:58px;border-color:#c7bba9}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .account-auth{align-items:start}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .account-auth .panel{box-shadow:none;border:1px solid #c7bba9;background:#fffdf8}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.info-shell,.account-shell,.detail-info,.atelier-story,.look-note) :is(p,li){line-height:1.65}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.signature-footer,footer) .house-social-icons{gap:10px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-footer :is(a,button):not(.wordmark){font-size:14px}
+@media(max-width:800px){
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body:not([data-view]) #home .signature-copy{max-width:100%!important}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body:not([data-view]) #home .signature-copy h1{font-size:clamp(34px,10vw,52px)!important}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category:last-child{grid-column:1/-1}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category:last-child .signature-category-image{aspect-ratio:5/4}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-name{padding-block:11px;gap:5px}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-name h3{font-size:22px}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-name>span{font-size:10px}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #collections .signature-category-links{justify-content:flex-start;gap:10px 16px}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .catalogue{gap:22px 12px}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .product-info{padding:10px 0}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .piece-name{font-size:15px}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead .v39-mega .v39-menu-group a{min-height:44px;font-size:14px}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search{width:calc(100% - 20px);max-height:90dvh;padding:14px}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) #dialog.v52-search .v40-search-results{grid-template-columns:minmax(0,1fr)}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-footer :is(a,button):not(.wordmark){font-size:14px;line-height:1.65}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) main [data-v44-motion][data-v44-run="on"]{--maison-time:.65s;--maison-x:12px;--maison-y:12px;animation-delay:0s}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) main [data-v44-motion="hero"][data-v44-run="on"]{--maison-time:.8s}
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) main [data-v44-motion^="text-"][data-v44-run="on"]{animation-duration:.55s}
+}
+@media(prefers-reduced-motion:reduce){
+  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) main [data-v44-motion][data-v44-run="on"]{animation:none!important;clip-path:none!important;transform:none!important}
+}
