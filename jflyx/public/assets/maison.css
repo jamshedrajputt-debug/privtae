@@ -202,3 +202,43 @@ body.v44-page-intro::before{display:none!important}
  html:is(:not([data-palette-preview]),[data-palette-preview=signature]){--maison-page-title:clamp(30px,7vw,40px);--maison-section-title:clamp(26px,5.8vw,34px)}
  html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body:not([data-view]) #home .signature-copy h1{font-size:clamp(34px,8.4vw,48px)!important}
 }
+
+/* V50 The Luxury House — editorial spacing and refined product presentation. */
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-section{padding-block:clamp(40px,6vw,88px)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-heading{gap:20px;padding-bottom:clamp(18px,2.5vw,32px)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-heading h2,
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-story-copy h2,
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-journal h2{font-family:var(--serif);font-weight:400;letter-spacing:-.025em}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-heading p,
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-story-copy p,
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-journal p{max-inline-size:62ch}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v8-gallery-grid{gap:clamp(12px,2vw,28px)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v8-gallery-caption{padding-block:14px;line-height:1.45}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-story-copy{padding:clamp(24px,5vw,76px)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead #collection-menu[open]>.v39-mega{box-shadow:0 14px 28px #0003;border-color:#b89b7255}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead .v39-mega .v39-menu-group a{font-size:14px;line-height:1.5;min-height:40px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead .royal-tools button{min-height:44px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .catalogue{gap:clamp(12px,1.8vw,26px)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .luxe-piece{border-color:#d8cfc1;border-radius:0}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .piece-media .product-photo{aspect-ratio:4/5}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .piece-media .product-photo img{object-fit:cover}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .product-info{padding:clamp(12px,1.5vw,20px);gap:9px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .price-line strong{color:#382B24;font-weight:500}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .detail-info .piece-accordion summary{font-size:19px;min-height:56px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .piece-accordion>p,
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .product-description{font-size:15px;line-height:1.75}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .v39-client-links strong{font-size:17px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product .v39-client-links span{font-size:13px;line-height:1.6}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v8-concierge-strip{border-block:1px solid #b89b7266}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v8-concierge-actions{gap:12px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-footer{padding-block:clamp(36px,5vw,72px)}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-footer :is(a,button):not(.wordmark){line-height:1.65}
+@media(max-width:800px){
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-section{padding-block:36px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-heading{gap:12px;padding-bottom:18px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-story-copy{padding:26px 20px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .royal-masthead .v39-mega .v39-menu-group a{min-height:44px;font-size:13px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .catalogue{gap:12px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .product-info{padding:12px 10px}
+html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .signature-footer{padding-block:36px}
+}
