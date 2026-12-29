@@ -446,7 +446,7 @@ class Preview(unittest.TestCase):
   for path in ('/', *('/'+route+'.html' for route in routes)):
    status, html, headers = self.req(path)
    self.assertEqual(status, 200, path)
-   self.assertEqual(html.count(b'/assets/maison.css?v=49.1'),1,path)
+   self.assertEqual(html.count(b'/assets/maison.css?v=50'),1,path)
    self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow',path)
   status,css,_=self.req('/assets/maison.css')
   self.assertEqual(status,200)
