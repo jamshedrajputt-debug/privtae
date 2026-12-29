@@ -427,7 +427,7 @@ class Preview(unittest.TestCase):
   for path in ('/','/collection.html','/women.html','/atelier.html','/lookbook.html','/studio.html','/contact.html','/about.html','/product.html','/client-care.html','/account.html','/size-guide.html','/privacy.html'):
    status,html,headers=self.req(path)
    self.assertEqual(status,200,path)
-   self.assertIn(b'/assets/motion.js?v=49.2',html,path)
+   self.assertIn(b'/assets/motion.js?v=49.3',html,path)
    self.assertIn(b'/assets/v40.css?v=48',html,path)
    self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow',path)
   _,css,_=self.req('/assets/v40.css');_,js,_=self.req('/assets/motion.js')
