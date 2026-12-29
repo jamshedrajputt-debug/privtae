@@ -23,6 +23,12 @@
 @media(min-width:769px) and (max-height:580px){.entrance{padding-top:22px;padding-bottom:22px}.content{padding:24px 0}.headline{font-size:clamp(3.25rem,5vw,5.4rem)}.description{margin:15px 0 20px}}
 @media(max-width:768px){.entrance{min-height:100svh;padding:26px 7% max(30px,env(safe-area-inset-bottom));grid-template-rows:auto 1fr}.campaign img{object-position:80% 22%}.entrance:before{background:linear-gradient(0deg,#211710fc 0%,#211710e8 27%,#2117108c 50%,#21171018 78%,#21171033 100%)}.entrance:after{background:linear-gradient(180deg,#100d0a76,transparent 25%)}.content{align-self:end;width:100%;padding:clamp(240px,36svh,430px) 0 0}.headline{font-size:clamp(2.45rem,10.5vw,5rem);letter-spacing:-.045em}.description{margin:16px 0 23px;font-size:1rem;max-width:310px}.shop{min-height:52px;min-width:180px}.brand-name{font-size:2rem}}
 @media(prefers-reduced-motion:reduce){.content{animation:none}.shop{transition:none}}
+
+/* V52: intentional typography and a short, accessible entrance on small screens. */
+.headline{font-size:clamp(3.25rem,5.6vw,6.3rem);line-height:1.04}
+.shop{background:#f1dfc2;color:#25190f;border-color:#f1dfc2;min-height:52px}
+.shop:hover{background:#fff5e7;color:#25190f}
+@media(max-width:768px){.content{padding:clamp(150px,29svh,345px) 0 0}.headline{font-size:clamp(2.35rem,10.2vw,4.7rem)}.description{line-height:1.55}.shop{min-height:48px}}
 </style>
 </head>
 <body>
