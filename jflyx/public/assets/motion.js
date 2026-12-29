@@ -6,10 +6,9 @@
  if(!root||reduce.matches||!('IntersectionObserver' in window))return;
  const rules=[
   ['#home','hero'],
-  ['.signature-copy > :not(.signature-film-toggle)','hero-text'],
+  ['.signature-copy > h1','hero-text'],
   ['.signature-category-image,.v8-gallery-photo,.signature-story-photo,.signature-journal-photo,.v40-atelier-photo,.look-primary,.look-side > img,.v8-film-embed,.editorial-full-film > video,.story-layout > img,.story-layout > picture,.detail-image,.piece-media .product-photo','frame'],
-  ['.signature-heading h2,.section-head :is(h1,h2),.info-heading h1,.account-hero h1,.v8-film-header h2,.editorial-film-caption h2,.detail-info h1,.detail-recommendations > h2,.signature-story-copy h2,.signature-journal h2,.look-note h3,.atelier-story :is(h1,h2),.founders :is(h1,h2),.studio :is(h1,h2),.contact-section :is(h1,h2),.house-editorial :is(h1,h2),.v8-concierge-strip :is(h1,h2),.info-shell :is(h1,h2),.account-section :is(h1,h2)','heading'],
-  ['.signature-heading p,.signature-heading .signature-link,.section-head p,.section-head .signature-link,.info-heading p,.account-hero p,.v8-film-header p,.editorial-film-caption p,.signature-story-copy > p,.signature-story-copy > a,.signature-journal p,.look-note > p,.look-note > a,.atelier-story > p,.studio > div:first-child > p,.contact-section > div:first-child > p,.detail-info .price-line,.signature-category-name,.v8-gallery-card > :not(.v8-gallery-photo),.signature-category-links > a,.luxe-piece .product-info','copy']
+  ['.signature-heading h2,.section-head :is(h1,h2),.info-heading h1,.account-hero h1,.v8-film-header h2,.editorial-film-caption h2,.detail-info h1,.detail-recommendations > h2,.signature-story-copy h2,.signature-journal h2,.look-note h3,.atelier-story :is(h1,h2),.founders :is(h1,h2),.studio :is(h1,h2),.contact-section :is(h1,h2),.house-editorial :is(h1,h2),.v8-concierge-strip :is(h1,h2),.info-shell :is(h1,h2),.account-section :is(h1,h2)','heading']
  ];
  const selector=rules.map(r=>r[0]).join(',');
  let sequence=0;
@@ -81,7 +80,7 @@
   }
  });
  mutations.observe(root,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
- if(!document.body.dataset.view&&document.querySelector('#home')&&!document.hidden&&!document.activeElement.matches('input,textarea,button,a')){
+ if(!document.body.dataset.view&&!document.querySelector('#home')&&!document.hidden&&!document.activeElement.matches('input,textarea,button,a')){
   document.body.classList.add('v44-page-intro');setTimeout(stopIntro,850);
  }
  reduce.addEventListener('change',event=>{
