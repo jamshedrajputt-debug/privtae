@@ -201,7 +201,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path is None: self.send_error(404);return
         if self.auth(path.startswith("/admin") or path.startswith("/api/admin")):
             if path in VIEWS:return self.send_view(path,head=True)
-            if path=="/":self.path="/index.html"
+            if path=="/":self.path="/entrance.html"
             target=Path(self.translate_path(self.path))
             if target.name.startswith("admin") and target.parent==ROOT/"public" and not path.startswith("/admin") and not self.auth(True):return
             if not target.is_file():self.send_error(404);return
@@ -243,7 +243,7 @@ class Handler(SimpleHTTPRequestHandler):
         if path.startswith("/api/"): return self.json(404,{"error":"Not found"})
         if path in VIEWS:return self.send_view(path)
         # Serve only regular public files; never enumerate directories.
-        if path=="/": self.path="/index.html"
+        if path=="/": self.path="/entrance.html"
         target=Path(self.translate_path(self.path))
         if target.name.startswith("admin") and target.parent==ROOT/"public" and not path.startswith("/admin") and not self.auth(True):return
         if not target.is_file(): return self.json(404,{"error":"Not found"})
@@ -382,3 +382,4 @@ class Handler(SimpleHTTPRequestHandler):
             logging.warning("Preview storage temporarily unavailable")
             return self.json(503,{"error":"Preview storage is temporarily unavailable. Please try again."})
 if __name__=="__main__": ThreadingHTTPServer((os.getenv("HOST","127.0.0.1"),int(os.getenv("PORT","8000"))),Handler).serve_forever()
+

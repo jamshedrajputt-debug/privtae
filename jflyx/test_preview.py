@@ -24,7 +24,7 @@ class Preview(unittest.TestCase):
   except:pass
   return code,data,headers
  def test_01_auth(self):
-  self.assertEqual(self.req('/',None)[0],200);self.assertEqual(self.req('/admin.html')[0],401);self.assertEqual(self.req('/api/admin/inbox')[0],401);self.assertEqual(self.req('/',role='preview')[0],200);self.assertEqual(self.req('/admin.html',role='admin')[0],200)
+  self.assertEqual(self.req('/index.html',None)[0],200);self.assertEqual(self.req('/admin.html')[0],401);self.assertEqual(self.req('/api/admin/inbox')[0],401);self.assertEqual(self.req('/index.html',role='preview')[0],200);self.assertEqual(self.req('/admin.html',role='admin')[0],200)
  def test_02_chat(self):
   _,_,h=self.req('/api/chat');cookie=h['Set-Cookie'].split(';')[0]
   self.assertEqual(self.req('/api/chat',body={'message':'test'},cookie=cookie,csrf=False)[0],403)
@@ -43,7 +43,7 @@ class Preview(unittest.TestCase):
   self.assertEqual(self.req('/api/book',body=d)[0],201);self.assertEqual(self.req('/api/book',body=d)[0],409)
   self.assertNotIn(slot,self.req('/api/slots')[1]['slots'])
  def test_05_privacy(self):
-  status,_,h=self.req('/');self.assertEqual(h['X-Robots-Tag'],'noindex, nofollow');self.assertEqual(h['Cache-Control'],'no-store');self.assertEqual(self.req('/../server.py')[0],404)
+  status,_,h=self.req('/index.html');self.assertEqual(h['X-Robots-Tag'],'noindex, nofollow');self.assertEqual(h['Cache-Control'],'no-store');self.assertEqual(self.req('/../server.py')[0],404)
  def test_06_customer_and_catalogue(self):
   d=self.req('/api/catalogue')[1];self.assertEqual(d['state'],'etsy');self.assertEqual(len(d['products']),256);self.assertEqual(sum(len(p['images']) for p in d['products']),2214);self.assertEqual(len({p['id'] for p in d['products']}),256)
   self.assertTrue(all(p['url']=='https://www.etsy.com/listing/'+p['id'] and p['currency']=='USD' and all(u.startswith('https://i.etsystatic.com/') for u in p['images']) for p in d['products']))
@@ -69,7 +69,7 @@ class Preview(unittest.TestCase):
     a=dict(attrs)
     if "id" in a:self.ids.append(a["id"])
     if tag=="img":self.images.append(a)
-  status,html,h=self.req('/');self.assertEqual(status,200);html=html.decode()
+  status,html,h=self.req('/index.html');self.assertEqual(status,200);html=html.decode()
   parser=Markup();parser.feed(html)
   self.assertFalse([k for k,v in Counter(parser.ids).items() if v>1])
   for element in ('collection-menu','custom-form','nav','catalogue','dialog'):self.assertIn(element,parser.ids)
@@ -97,8 +97,8 @@ class Preview(unittest.TestCase):
   for asset in (path,'/assets/collection.js','/assets/product.js'):
    self.assertEqual(self.req(asset,None)[0],200)
    self.assertEqual(self.req(asset)[0],200)
-  self.assertIn(b'id="wishlist-filter"',self.req('/')[1])
-  self.assertIn(b'id="material-filter"',self.req('/')[1])
+  self.assertIn(b'id="wishlist-filter"',self.req('/index.html')[1])
+  self.assertIn(b'id="material-filter"',self.req('/index.html')[1])
  def test_09_preferences(self):
   pid=self.req('/api/catalogue')[1]['products'][0]['id']
   first={'email':'first-v2@example.com','password':'test-password-123'}
@@ -159,7 +159,7 @@ class Preview(unittest.TestCase):
     if tag=='img':self.images.append(a)
    def handle_endtag(self,tag):
     if tag=='label' and self.stack:self.stack.pop()
-  for path in ('/','/product.html','/account.html'):
+  for path in ('/index.html','/product.html','/account.html'):
    parser=Parser();parser.feed(self.req(path)[1].decode())
    self.assertEqual(parser.h1,1,path);self.assertFalse([k for k,v in Counter(parser.ids).items() if v>1],path)
    self.assertFalse([x for x in parser.controls if not x[1]],path)
@@ -176,20 +176,20 @@ class Preview(unittest.TestCase):
     if 'data-look-slide' in a:self.slides.append(('hidden' in a,a['data-look-slide']))
     if tag=='a' and a.get('href','').startswith('/product.html?id='):self.links.append(a['href'].split('=')[1])
     if tag=='img':self.images.append(a.get('src'))
-  parser=Looks();parser.feed(self.req('/')[1].decode())
+  parser=Looks();parser.feed(self.req('/index.html')[1].decode())
   self.assertEqual(parser.slides,[(False,'0'),(True,'1'),(True,'2')])
   for control in ('header-wish-count','bag-count','look-prev','look-next','look-play','grid-compact','grid-editorial','active-filters'):
    self.assertIn(control,parser.ids)
-  self.assertIn(b'class="masthead royal-masthead"',self.req('/')[1])
-  self.assertIn(b'Worldwide Shipping',self.req('/')[1])
-  self.assertNotIn(b'class="royal-crown-row"',self.req('/')[1])
+  self.assertIn(b'class="masthead royal-masthead"',self.req('/index.html')[1])
+  self.assertIn(b'Worldwide Shipping',self.req('/index.html')[1])
+  self.assertNotIn(b'class="royal-crown-row"',self.req('/index.html')[1])
   products=self.req('/api/catalogue')[1]['products']
   self.assertTrue(set(parser.links)<=set(p['id'] for p in products))
   self.assertTrue(set(parser.images)<=({u for p in products for u in p['images']}|{'/assets/signature-campaign.webp'}))
   self.assertEqual(self.req('/assets/editorial.js',None)[0],200)
   js=self.req('/assets/editorial.js')[1].decode()
   for expression in ("prefers-reduced-motion","clearInterval","aria-pressed","document.hidden"):self.assertIn(expression,js)
-  self.assertIn(b'data-chat-prompt',self.req('/')[1])
+  self.assertIn(b'data-chat-prompt',self.req('/index.html')[1])
  def test_13_private_destinations_and_links(self):
   from html.parser import HTMLParser
   from urllib.parse import urlsplit
@@ -204,7 +204,7 @@ class Preview(unittest.TestCase):
     if t=='h1':self.h1+=1
     if t=='body':self.view=a.get('data-view')
   aliases={'/collection.html':'collection','/atelier.html':'atelier','/lookbook.html':'lookbook','/studio.html':'studio','/contact.html':'contact'}
-  pages=['/','/product.html','/account.html','/about.html','/client-care.html','/size-guide.html','/privacy.html',*aliases]
+  pages=['/index.html','/product.html','/account.html','/about.html','/client-care.html','/size-guide.html','/privacy.html',*aliases]
   photos={u for p in self.req('/api/catalogue')[1]['products'] for u in p['images']}
   targets=set()
   for path in pages:
@@ -235,7 +235,7 @@ class Preview(unittest.TestCase):
   self.assertTrue(any(x['id']==res['reference'] for x in self.req('/api/admin/inbox','admin')[1]['enquiries']))
   self.assertEqual(self.req('/api/admin/inbox','preview')[0],401)
  def test_15_signature_home(self):
-  html=self.req('/')[1].decode()
+  html=self.req('/index.html')[1].decode()
   self.assertIn('class="hero campaign signature-campaign"',html)
   self.assertIn('Editorial concept',html)
   self.assertIn('id="signature-products"',html)
@@ -263,7 +263,7 @@ class Preview(unittest.TestCase):
     a=dict(attrs)
     if t in ('img','video','source','link','meta'):getattr(self,{'img':'images','video':'videos','source':'sources','link':'links','meta':'meta'}[t]).append(a)
   VIEWS=["/"+p+".html" for p in ("collection","atelier","lookbook","studio","contact","women","men","leather","pvc","dresses","accessories","jackets","trousers","tops","footwear","bags","gloves","belts","corsets","mini-dresses","midi-dresses","maxi-dresses","maid-styles","costumes")]
-  for path in ['/',*VIEWS,'/about.html','/client-care.html','/size-guide.html','/privacy.html','/account.html','/product.html']:
+  for path in ['/index.html',*VIEWS,'/about.html','/client-care.html','/size-guide.html','/privacy.html','/account.html','/product.html']:
    code,data,headers=self.req(path,None);self.assertEqual(code,200,path)
    self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow')
    self.assertEqual(headers['Cache-Control'],'no-store')
@@ -271,13 +271,13 @@ class Preview(unittest.TestCase):
    self.assertTrue(any(x.get('rel')=='icon' for x in page.links),path)
    self.assertTrue(any(x.get('name')=='robots' and 'noindex' in x.get('content','') for x in page.meta),path)
    for img in page.images:self.assertTrue(img.get('width') and img.get('height'),path)
-   if path=='/' or path in VIEWS:
+   if path=='/index.html' or path in VIEWS:
     canonical='https://jflyx-leather-v1-private-preview.onrender.com'+path
     self.assertTrue(any(x.get('rel')=='canonical' and x.get('href')==canonical for x in page.links),path)
     self.assertTrue(all(v.get('preload')=='none' for v in page.videos),path)
     self.assertTrue(all('src' not in v for v in page.sources),path)
     self.assertEqual(len(page.videos),3)
-  home=self.req('/')[1].decode()
+  home=self.req('/index.html')[1].decode()
   self.assertIn('v8-film-pause',home)
   self.assertIn('class="menu-heading"',home)
   self.assertNotIn('id="dialog-title"></h2>',home)
@@ -292,7 +292,7 @@ class Preview(unittest.TestCase):
     conn=http.client.HTTPConnection('127.0.0.1',8765)
     conn.request(method,path);resp=conn.getresponse()
     self.assertIn(resp.status,(401,404),path);resp.read();conn.close()
-  status,_,headers=self.req('/')
+  status,_,headers=self.req('/index.html')
   self.assertEqual(headers['Cross-Origin-Opener-Policy'],'same-origin')
   self.assertIn('geolocation=()',headers['Permissions-Policy'])
   self.assertEqual(self.req('/assets/admin.js',None)[0],200)
@@ -312,11 +312,11 @@ class Preview(unittest.TestCase):
    def handle_starttag(self,tag,attrs):
     names=[k for k,v in attrs]
     if len(names)!=len(set(names)):raise AssertionError((tag,names))
-  for path in ('/','/collection.html','/about.html','/client-care.html','/size-guide.html','/privacy.html','/account.html','/product.html','/admin.html'):
+  for path in ('/index.html','/collection.html','/about.html','/client-care.html','/size-guide.html','/privacy.html','/account.html','/product.html','/admin.html'):
    parser=Audit();parser.feed(self.req(path,'admin' if path=='/admin.html' else None)[1].decode())
  def test_20_v37_category_photos(self):
   self.assertIn("if(category&&validCategory(category))",self.req("/assets/app.js")[1].decode())
-  self.assertIn(b"/assets/app.js?v=44", self.req("/")[1])
+  self.assertIn(b"/assets/app.js?v=44", self.req("/index.html")[1])
   from html.parser import HTMLParser
   class Cards(HTMLParser):
    def __init__(self):super().__init__();self.path='';self.photos={}
@@ -324,7 +324,7 @@ class Preview(unittest.TestCase):
     a=dict(attrs)
     if t=='a':self.path=a.get('href','')
     if t=='img' and self.path.endswith('#shop'):self.photos[self.path]=a['src']
-  parser=Cards();parser.feed(self.req('/')[1].decode())
+  parser=Cards();parser.feed(self.req('/index.html')[1].decode())
   products={x['id']:x for x in self.req('/api/catalogue')[1]['products']}
   for category,pid in {'trousers':'4585700072','mini-dresses':'4642581016','maxi-dresses':'4606941123','footwear':'4628864397','gloves':'4575736338','costumes':'4643967624'}.items():
    self.assertEqual(parser.photos['/'+category+'.html#shop'],products[pid]['images'][0])
@@ -340,7 +340,7 @@ class Preview(unittest.TestCase):
     if 'id' in a:self.ids.add(a['id'])
     if t=='a' and 'href' in a:self.hrefs.add(a['href'])
     if t=='img':self.imgs.append(a)
-  home=self.req('/')[1].decode();self.assertIn('v39-menu-columns',home);self.assertIn('v39-menu-edits',home)
+  home=self.req('/index.html')[1].decode();self.assertIn('v39-menu-columns',home);self.assertIn('v39-menu-edits',home)
   nav=P();nav.feed(home)
   for route in ('gloves','belts','maid-styles','costumes','footwear','bags','leather','dresses'):
    self.assertIn('/'+route+'.html',nav.hrefs)
@@ -381,7 +381,7 @@ class Preview(unittest.TestCase):
    self.assertNotIn('elements[k]',js)
  def test_23_v40_compressed_documents_and_assets(self):
   import gzip
-  for path in ('/','/atelier.html','/lookbook.html','/assets/v40.css','/assets/app.js'):
+  for path in ('/index.html','/atelier.html','/lookbook.html','/assets/v40.css','/assets/app.js'):
    url='http://127.0.0.1:8765'+path
    with urllib.request.urlopen(urllib.request.Request(url,headers={'Accept-Encoding':'gzip'})) as r:
     encoded=r.read();self.assertEqual(r.headers['Content-Encoding'],'gzip');self.assertEqual(r.headers['Vary'],'Accept-Encoding')
@@ -405,7 +405,7 @@ class Preview(unittest.TestCase):
    self.assertEqual(r.status,416);self.assertEqual(r.headers['Content-Range'],'bytes */'+str(len(local)))
   for small,original in [('campaign-web-v40.mp4','J_Flex_20_Second_Cinematic_Leather_Ad.mp4'),('editorial-web-v40.mp4','leather Jacket Ad _ Made with AI🤖🔥 #leatherjacket  #ai #fashion #womensclothing #jacket #ads_1080p.mp4')]:
    self.assertLess((ROOT/'public/assets'/small).stat().st_size,(ROOT/'public/assets'/original).stat().st_size//3)
-   self.assertIn(('data-mobile-src="/assets/'+small+'"').encode(),self.req('/')[1])
+   self.assertIn(('data-mobile-src="/assets/'+small+'"').encode(),self.req('/index.html')[1])
   for asset in ('hero-description.vtt','campaign-description.vtt','editorial-description.vtt'):
    code,data,headers=self.req('/assets/'+asset,None);self.assertEqual(code,200);self.assertTrue(data.startswith(b'WEBVTT'));self.assertIn('text/vtt',headers['Content-Type'])
  def test_25_v40_verified_midi_image_and_noindex(self):
@@ -416,7 +416,7 @@ class Preview(unittest.TestCase):
     a=dict(attrs)
     if t=='a':self.current=a.get('href','')
     if t=='img' and self.current=='/midi-dresses.html#shop':self.image=a['src']
-  page=P();page.feed(self.req('/')[1].decode())
+  page=P();page.feed(self.req('/index.html')[1].decode())
   products={x['id']:x for x in self.req('/api/catalogue')[1]['products']}
   self.assertEqual(page.image,products['4610399515']['images'][0])
   self.assertIn('Midi Dress',products['4610399515']['title'])
@@ -424,7 +424,7 @@ class Preview(unittest.TestCase):
   self.assertEqual(self.req('/api/catalogue')[1]['state'],'etsy')
 
  def test_26_v44_editorial_motion(self):
-  for path in ('/','/collection.html','/women.html','/atelier.html','/lookbook.html','/studio.html','/contact.html','/about.html','/product.html','/client-care.html','/account.html','/size-guide.html','/privacy.html'):
+  for path in ('/index.html','/collection.html','/women.html','/atelier.html','/lookbook.html','/studio.html','/contact.html','/about.html','/product.html','/client-care.html','/account.html','/size-guide.html','/privacy.html'):
    status,html,headers=self.req(path)
    self.assertEqual(status,200,path)
    self.assertIn(b'/assets/motion.js?v=49.3',html,path)
@@ -443,7 +443,7 @@ class Preview(unittest.TestCase):
   # Every storefront template and generated category receives the same
   # static last stylesheet; no query parameter or runtime CSS is needed.
   routes = ('collection','atelier','lookbook','studio','contact','women','men','leather','pvc','dresses','accessories','jackets','trousers','tops','footwear','bags','gloves','belts','corsets','mini-dresses','midi-dresses','maxi-dresses','maid-styles','costumes','about','product','client-care','account','size-guide','privacy')
-  for path in ('/', *('/'+route+'.html' for route in routes)):
+  for path in ('/index.html', *('/'+route+'.html' for route in routes)):
    status, html, headers = self.req(path)
    self.assertEqual(status, 200, path)
    self.assertEqual(html.count(b'/assets/maison.css?v=50'),1,path)
@@ -454,5 +454,27 @@ class Preview(unittest.TestCase):
    self.assertIn(key,css)
   self.assertNotIn(b'/assets/maison.css',self.req('/admin.html','admin')[1])
 
+ def test_28_cinematic_entrance(self):
+  from html.parser import HTMLParser
+  class Links(HTMLParser):
+   def __init__(self):super().__init__();self.anchors=[];self.images=[];self.h1=0
+   def handle_starttag(self,tag,attrs):
+    a=dict(attrs)
+    if tag=='a':self.anchors.append(a.get('href'))
+    if tag=='img':self.images.append(a)
+    if tag=='h1':self.h1+=1
+  code,data,headers=self.req('/',None);self.assertEqual(code,200);self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow')
+  self.assertEqual(data,self.req('/entrance.html',None)[1]);self.assertIn(b'Defined by you.',data);self.assertIn(b'SHOP NOW',data)
+  parser=Links();parser.feed(data.decode());self.assertEqual(parser.anchors,['/index.html']);self.assertEqual(parser.h1,1);self.assertEqual(len(parser.images),1)
+  photo=parser.images[0];self.assertEqual(self.req(photo['src'],None)[0],200);self.assertTrue(photo['width'] and photo['height'] and photo['alt'])
+  self.assertLess((ROOT/'public/assets/entrance-campaign-v51.webp').stat().st_size,350000)
+  with urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8765/',method='HEAD')) as resp:self.assertEqual(resp.status,200);self.assertEqual(int(resp.headers['Content-Length']),len(data));self.assertEqual(resp.read(),b'')
+  for route in ('/index.html','/women.html','/men.html','/dresses.html','/lookbook.html','/atelier.html','/account.html','/product.html','/about.html','/client-care.html'):
+   status,body,_=self.req(route,None);self.assertEqual(status,200,route);self.assertNotIn(b'class="entrance"',body,route)
+   p=Links();p.feed(body.decode());self.assertIn('/index.html',p.anchors,route);self.assertNotIn('/',p.anchors,route)
+  self.assertIn(b'id="catalogue"',self.req('/index.html')[1]);self.assertIn(b"location.replace('/index.html'",self.req('/assets/entrance-v51.js')[1])
+  self.assertEqual(len(self.req('/api/catalogue')[1]['products']),256)
+
 if __name__=='__main__':unittest.main(verbosity=2)
+
 
