@@ -316,7 +316,7 @@ class Preview(unittest.TestCase):
    parser=Audit();parser.feed(self.req(path,'admin' if path=='/admin.html' else None)[1].decode())
  def test_20_v37_category_photos(self):
   self.assertIn("if(category&&validCategory(category))",self.req("/assets/app.js")[1].decode())
-  self.assertIn(b"/assets/app.js?v=44", self.req("/index.html")[1])
+  self.assertIn(b"/assets/app.js?v=52", self.req("/index.html")[1])
   from html.parser import HTMLParser
   class Cards(HTMLParser):
    def __init__(self):super().__init__();self.path='';self.photos={}
@@ -446,7 +446,7 @@ class Preview(unittest.TestCase):
   for path in ('/index.html', *('/'+route+'.html' for route in routes)):
    status, html, headers = self.req(path)
    self.assertEqual(status, 200, path)
-   self.assertEqual(html.count(b'/assets/maison.css?v=50'),1,path)
+   self.assertEqual(html.count(b'/assets/maison.css?v=52'),1,path)
    self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow',path)
   status,css,_=self.req('/assets/maison.css')
   self.assertEqual(status,200)
