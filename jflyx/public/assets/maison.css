@@ -186,15 +186,17 @@ html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body[data-view=collection] #shop .filters button[aria-pressed=true]{background:#382B24;color:#F7F3EC;border-color:#382B24}
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) .v39-product #piece-title{font-size:clamp(28px,3.1vw,44px);line-height:1.15;overflow-wrap:anywhere}
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) :is(.info-shell,.account-shell,.detail-info) p{max-inline-size:76ch}
+/* V49.1: cinematic motion without blocking the page. */
 body.v44-page-intro::before{display:none!important}
-body.v44-page-intro main{animation:none!important}
-@keyframes maison-text{from{opacity:1;transform:translateY(7px)}to{opacity:1;transform:none}}
-@keyframes maison-polish{from{opacity:.92;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes maison-text{from{opacity:1;transform:translate(var(--maison-x,0),var(--maison-y,30px))}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
- [data-v44-motion][data-v44-run="on"]{animation-duration:.32s!important;animation-delay:0ms!important;animation-fill-mode:both;clip-path:none}
- [data-v44-motion^="frame-"][data-v44-run="on"]{animation-name:maison-polish!important}
- [data-v44-motion="hero"][data-v44-run="on"],.signature-copy [data-v44-run="on"]{animation:none!important;opacity:1;transform:none;clip-path:none}
- .piece-media .product-photo img{transition-duration:.28s}
+ body.v44-page-intro main{animation:maison-page-in .65s cubic-bezier(.16,1,.3,1) both}
+ [data-v44-motion][data-v44-run="on"]{animation-duration:.9s!important;animation-fill-mode:both}
+ [data-v44-motion^="text-"][data-v44-run="on"]{--maison-y:30px;animation-duration:.8s!important}
+ [data-v44-motion="text-left"][data-v44-run="on"]{--maison-x:-30px;--maison-y:0}
+ [data-v44-motion="text-right"][data-v44-run="on"]{--maison-x:30px;--maison-y:0}
+ [data-v44-motion="text-down"][data-v44-run="on"]{--maison-y:-30px}
+ .piece-media .product-photo img{transition-duration:.65s}
 }
 @media(max-width:800px){
  html:is(:not([data-palette-preview]),[data-palette-preview=signature]){--maison-page-title:clamp(30px,7vw,40px);--maison-section-title:clamp(26px,5.8vw,34px)}
