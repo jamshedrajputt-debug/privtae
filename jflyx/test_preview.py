@@ -185,7 +185,7 @@ class Preview(unittest.TestCase):
   self.assertNotIn(b'class="royal-crown-row"',self.req('/index.html')[1])
   products=self.req('/api/catalogue')[1]['products']
   self.assertTrue(set(parser.links)<=set(p['id'] for p in products))
-  self.assertTrue(set(parser.images)<=({u for p in products for u in p['images']}|{'/assets/signature-campaign.webp'}))
+  self.assertTrue(set(parser.images)<=({u for p in products for u in p['images']}|{'/assets/signature-campaign.webp','/assets/entrance-campaign-v51.webp'}))
   self.assertEqual(self.req('/assets/editorial.js',None)[0],200)
   js=self.req('/assets/editorial.js')[1].decode()
   for expression in ("prefers-reduced-motion","clearInterval","aria-pressed","document.hidden"):self.assertIn(expression,js)
@@ -214,7 +214,7 @@ class Preview(unittest.TestCase):
    page=Page();page.feed(body.decode());self.assertEqual(page.h1,1,path)
    self.assertFalse([x for x,n in Counter(page.ids).items() if n>1],path)
    if path in aliases:self.assertEqual(page.view,aliases[path]);self.assertIn(aliases[path] if aliases[path]!='collection' else 'shop',page.ids)
-   for img in page.images:self.assertTrue(img.get('alt'));self.assertIn(img['src'],photos|{'/assets/signature-campaign.webp'})
+   for img in page.images:self.assertTrue(img.get('alt'));self.assertIn(img['src'],photos|{'/assets/signature-campaign.webp','/assets/entrance-campaign-v51.webp'})
    for link in page.links:
     if link.startswith('/') and not link.startswith('//'):
      parts=urlsplit(link);targets.add(parts.path+('?' + parts.query if parts.query else ''))
@@ -242,7 +242,7 @@ class Preview(unittest.TestCase):
   self.assertIn('/assets/jflex-web.mp4',html)
   self.assertIn('/assets/J_Flex_20_Second_Cinematic_Leather_Ad.mp4',html)
   self.assertIn('autoplay muted loop playsinline',html)
-  self.assertIn('Leather.<br><em>Defined by you.</em>',html)
+  self.assertIn('Wear your<br><em>own rules.</em>',html)
   for asset in ('/assets/signature.css','/assets/signature-campaign.webp'):
    self.assertEqual(self.req(asset,None)[0],200)
    self.assertEqual(self.req(asset)[0],200)
@@ -465,6 +465,20 @@ class Preview(unittest.TestCase):
   self.assertEqual(status,200)
   for marker in (b'--v53-wine',b'100dvh',b'.v53-shopping-layout',b'prefers-reduced-motion'):
    self.assertIn(marker,css)
+
+ def test_29_couture_home(self):
+  code,html,headers=self.req('/index.html')
+  self.assertEqual(code,200)
+  for marker in (b'/assets/couture-v54.css?v=54',b'/assets/couture-v54.js?v=54',b'id="couture-motion"',b'Wear your',b'own rules.',b'data-couture-reveal'):
+   self.assertIn(marker,html)
+  self.assertLess(html.index(b'id="couture-motion"'),html.index(b'id="collections"'))
+  self.assertLess(html.index(b'id="v8-campaign-film"'),html.index(b'id="signature-edit"'))
+  self.assertEqual(html.count(b'<video '),3)
+  self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow')
+  for asset in ('couture-v54.css','couture-v54.js'):
+   self.assertEqual(self.req('/assets/'+asset)[0],200)
+  self.assertIn(b'prefers-reduced-motion:reduce',self.req('/assets/couture-v54.css')[1])
+  self.assertIn(b'body[data-view] #couture-motion',self.req('/assets/couture-v54.css')[1])
 
  def test_28_cinematic_entrance(self):
   from html.parser import HTMLParser
