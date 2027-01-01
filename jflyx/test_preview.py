@@ -316,7 +316,7 @@ class Preview(unittest.TestCase):
    parser=Audit();parser.feed(self.req(path,'admin' if path=='/admin.html' else None)[1].decode())
  def test_20_v37_category_photos(self):
   self.assertIn("if(category&&validCategory(category))",self.req("/assets/app.js")[1].decode())
-  self.assertIn(b"/assets/app.js?v=52", self.req("/index.html")[1])
+  self.assertIn(b"/assets/app.js?v=53", self.req("/index.html")[1])
   from html.parser import HTMLParser
   class Cards(HTMLParser):
    def __init__(self):super().__init__();self.path='';self.photos={}
@@ -447,12 +447,24 @@ class Preview(unittest.TestCase):
    status, html, headers = self.req(path)
    self.assertEqual(status, 200, path)
    self.assertEqual(html.count(b'/assets/maison.css?v=52'),1,path)
+   self.assertEqual(html.count(b'/assets/maison-v53.css?v=53'),1,path)
    self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow',path)
   status,css,_=self.req('/assets/maison.css')
   self.assertEqual(status,200)
   for key in (b'html:is(:not([data-palette-preview]),[data-palette-preview=signature])',b'--maison-paper:#F7F3EC',b'--maison-ink:#141210',b'.section-head>div::before',b'.wish-button[aria-pressed=true]',b'.quick-view:is(:hover,:focus-visible)',b'.collection-tools .grid-switch button[aria-pressed=true]'):
    self.assertIn(key,css)
   self.assertNotIn(b'/assets/maison.css',self.req('/admin.html','admin')[1])
+  self.assertNotIn(b'/assets/maison-v53.css',self.req('/admin.html','admin')[1])
+  for route in ('/index.html','/women.html','/collection.html'):
+   _,page,_=self.req(route)
+   for marker in (b'v53-search-launch',b'v53-shopping-layout',b'v53-refinement',b'v53-filter-toggle'):
+    self.assertIn(marker,page,route)
+  for route in ('/product.html','/account.html','/about.html','/client-care.html','/size-guide.html','/privacy.html'):
+   self.assertIn(b'v53-detail-search',self.req(route)[1],route)
+  status,css,_=self.req('/assets/maison-v53.css')
+  self.assertEqual(status,200)
+  for marker in (b'--v53-wine',b'100dvh',b'.v53-shopping-layout',b'prefers-reduced-motion'):
+   self.assertIn(marker,css)
 
  def test_28_cinematic_entrance(self):
   from html.parser import HTMLParser
