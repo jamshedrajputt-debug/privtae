@@ -84,11 +84,12 @@ $('#clear-recent').onclick=()=>{try{localStorage.removeItem('jflex-recent-pieces
 $('#load-more').onclick=()=>{const previous=limit;limit+=12;renderProducts();const next=$('#catalogue').children[previous]?.querySelector('a');if(next)next.focus({preventScroll:true})};
 load();
 window.addEventListener('pageshow',e=>{if(e.persisted){renderProducts();renderRecent()}});
-function open(which){if(which==='account'){location.assign('/account.html');return}clearInterval(timer);current=which;dialog.classList.remove('quick-dialog');dialog.classList.toggle('v52-search',which==='search');dialog.classList.toggle('v39-bag-drawer',which==='bag');body.replaceChildren();$('#dialog-title').textContent={search:'Search J.FLEX',account:'My J.FLEX',bag:'Your bag',chat:'Client concierge',studio:'Digital Studio',policies:'Client information'}[which];if(!dialog.open)dialog.showModal();
+function open(which){if(which==='account'){location.assign('/account.html');return}clearInterval(timer);current=which;dialog.classList.remove('quick-dialog','couture-search');dialog.classList.toggle('v52-search',which==='search');dialog.classList.toggle('v39-bag-drawer',which==='bag');body.replaceChildren();$('#dialog-title').textContent={search:'Search J.FLEX',account:'My J.FLEX',bag:'Your bag',chat:'Client concierge',studio:'Digital Studio',policies:'Client information'}[which];if(!dialog.open)dialog.showModal();
  if(['chat','studio'].includes(which)){body.append(document.getElementById(which==='studio'?'studio-template':which).content.cloneNode(true));if(which==='chat')chat();if(which==='studio')bindEnquiry($('#studio-form'))}
  if(which==='search'){
+  dialog.classList.remove('v52-search');dialog.classList.add('couture-search');
   const form=el('form',null,'v40-search-form'),input=el('input'),submit=el('button','Search','button gold');submit.type='submit';
-  input.type='search';input.placeholder='Search a silhouette, material or style…';input.maxLength=150;input.autocomplete='off';input.setAttribute('aria-label','Search the collection');
+  input.type='search';input.placeholder='Search jackets, dresses, leather…';input.maxLength=150;input.autocomplete='off';input.setAttribute('aria-label','Search the collection');
   const suggestions=el('div',null,'v40-search-suggestions'),label=el('p','Discover a style','v40-search-status'),status=el('p',null,'v40-search-status'),results=el('div',null,'v40-search-results');
   suggestions.setAttribute('aria-label','Suggested searches');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   form.append(input,submit);body.append(form,label,suggestions,status,results);
@@ -98,6 +99,7 @@ function open(which){if(which==='account'){location.assign('/account.html');retu
    const q=input.value.trim();let found=products.filter(p=>C.match(p,q));if(q)found.sort((a,b)=>C.rank(b,q)-C.rank(a,q));
    label.hidden=suggestions.hidden=!!q;
    status.textContent=q?found.length+' matching '+(found.length===1?'piece':'pieces')+(found.length>8?' · First 8 shown':''):'Explore the collection · '+found.length+' pieces';
+   if(!q){status.textContent='Find your next signature piece';results.append(btn('Explore all '+found.length+' pieces ↗',all,'button outline'));return;}
    if(found.length)results.append(btn('View all matching pieces ↗',all,'button outline'));
    for(const p of found.slice(0,8)){if(state==='etsy'){const row=el('a',null,'search-piece');row.href=C.url(p);row.append(C.image(p.images[0],'','600x600'));const info=el('span',null,'search-piece-info');info.append(el('strong',C.title(p)),C.price(p));row.append(info,el('span','↗'));results.append(row)}else results.append(btn(p.title,all,'textbutton'))}
    if(!found.length){results.append(el('p','Try a broader term or discover the collection.'),btn('Browse all pieces',()=>location.assign('/collection.html#shop'),'button outline'));label.hidden=suggestions.hidden=false}
