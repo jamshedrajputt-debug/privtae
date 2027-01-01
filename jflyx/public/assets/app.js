@@ -22,6 +22,10 @@ $$('#nav a').forEach(a=>a.addEventListener('click',()=>closeMenu()));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(mega.open||nav.classList.contains('open'))){e.preventDefault();closeMenu(true)}});
 document.addEventListener('click',e=>{if((mega.open||nav.classList.contains('open'))&&!nav.contains(e.target)&&!menuButton.contains(e.target))closeMenu()});
 mobileMenu.addEventListener('change',()=>closeMenu());
+const filterToggle=$('.v53-filter-toggle'),refinement=$('#v53-refinement'),refineDesktop=matchMedia('(min-width:801px)');
+const setRefinement=open=>{if(!refinement||!filterToggle)return;refinement.hidden=!open;filterToggle.setAttribute('aria-expanded',String(open));filterToggle.querySelector('span').textContent=open?'−':'+';};
+if(filterToggle&&refinement){const syncRefinement=()=>{setRefinement(refineDesktop.matches);if(refineDesktop.matches)$('#refine-panel').open=true;};filterToggle.onclick=()=>setRefinement(refinement.hidden);refineDesktop.addEventListener('change',syncRefinement);syncRefinement();}
+
 function refreshFilter(s){for(const id of ['#material-filter','#size-filter','#color-filter','#price-filter'])$(id).value='';filter=s;wishlistOnly=false;$('#wishlist-filter').setAttribute('aria-pressed','false');limit=12;$('#product-search').value='';$$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===s)));renderProducts()}
 $$('[data-filter]').forEach(b=>b.onclick=()=>refreshFilter(b.dataset.filter));
 $$('[data-category]').forEach(a=>{if(a.getAttribute('href').startsWith('#'))a.onclick=()=>refreshFilter(a.dataset.category)});
@@ -80,11 +84,11 @@ $('#clear-recent').onclick=()=>{try{localStorage.removeItem('jflex-recent-pieces
 $('#load-more').onclick=()=>{const previous=limit;limit+=12;renderProducts();const next=$('#catalogue').children[previous]?.querySelector('a');if(next)next.focus({preventScroll:true})};
 load();
 window.addEventListener('pageshow',e=>{if(e.persisted){renderProducts();renderRecent()}});
-function open(which){if(which==='account'){location.assign('/account.html');return}clearInterval(timer);current=which;dialog.classList.remove('quick-dialog');dialog.classList.toggle('v52-search',which==='search');dialog.classList.toggle('v39-bag-drawer',which==='bag');body.replaceChildren();$('#dialog-title').textContent={search:'Find a piece',account:'My J.FLEX',bag:'Your bag',chat:'Client concierge',studio:'Digital Studio',policies:'Client information'}[which];if(!dialog.open)dialog.showModal();
+function open(which){if(which==='account'){location.assign('/account.html');return}clearInterval(timer);current=which;dialog.classList.remove('quick-dialog');dialog.classList.toggle('v52-search',which==='search');dialog.classList.toggle('v39-bag-drawer',which==='bag');body.replaceChildren();$('#dialog-title').textContent={search:'Search J.FLEX',account:'My J.FLEX',bag:'Your bag',chat:'Client concierge',studio:'Digital Studio',policies:'Client information'}[which];if(!dialog.open)dialog.showModal();
  if(['chat','studio'].includes(which)){body.append(document.getElementById(which==='studio'?'studio-template':which).content.cloneNode(true));if(which==='chat')chat();if(which==='studio')bindEnquiry($('#studio-form'))}
  if(which==='search'){
   const form=el('form',null,'v40-search-form'),input=el('input'),submit=el('button','Search','button gold');submit.type='submit';
-  input.type='search';input.placeholder='Try leather biker, black dress…';input.maxLength=150;input.autocomplete='off';input.setAttribute('aria-label','Search the collection');
+  input.type='search';input.placeholder='Search a silhouette, material or style…';input.maxLength=150;input.autocomplete='off';input.setAttribute('aria-label','Search the collection');
   const suggestions=el('div',null,'v40-search-suggestions'),label=el('p','Discover a style','v40-search-status'),status=el('p',null,'v40-search-status'),results=el('div',null,'v40-search-results');
   suggestions.setAttribute('aria-label','Suggested searches');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   form.append(input,submit);body.append(form,label,suggestions,status,results);
@@ -95,7 +99,7 @@ function open(which){if(which==='account'){location.assign('/account.html');retu
    label.hidden=suggestions.hidden=!!q;
    status.textContent=q?found.length+' matching '+(found.length===1?'piece':'pieces')+(found.length>8?' · First 8 shown':''):'Explore the collection · '+found.length+' pieces';
    if(found.length)results.append(btn('View all matching pieces ↗',all,'button outline'));
-   for(const p of found.slice(0,8)){if(state==='etsy'){const row=el('a',null,'search-piece');row.href=C.url(p);row.append(C.image(p.images[0],'','300x300'));const info=el('span',null,'search-piece-info');info.append(el('strong',C.title(p)),C.price(p));row.append(info,el('span','↗'));results.append(row)}else results.append(btn(p.title,all,'textbutton'))}
+   for(const p of found.slice(0,8)){if(state==='etsy'){const row=el('a',null,'search-piece');row.href=C.url(p);row.append(C.image(p.images[0],'','600x600'));const info=el('span',null,'search-piece-info');info.append(el('strong',C.title(p)),C.price(p));row.append(info,el('span','↗'));results.append(row)}else results.append(btn(p.title,all,'textbutton'))}
    if(!found.length){results.append(el('p','Try a broader term or discover the collection.'),btn('Browse all pieces',()=>location.assign('/collection.html#shop'),'button outline'));label.hidden=suggestions.hidden=false}
   }
   let t;input.oninput=()=>{clearTimeout(t);t=setTimeout(search,160)};form.onsubmit=e=>{e.preventDefault();all()};searchRefresh=search;search();input.focus()
