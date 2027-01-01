@@ -34,7 +34,7 @@ window.JFlexCollection=(()=>{
  const displayTitle=p=>featuredNames[p.id]||title(p);
  const card=(p,{quick,changed,compact=false}={})=>{
   const c=node('article',null,'product etsy-product luxe-piece'),media=node('div',null,'piece-media'),a=link(p,null,'product-photo');
-  a.setAttribute('aria-label','View '+p.title);a.append(image(p.images[0],p.title,'600x600'));
+  a.setAttribute('aria-label','View '+p.title);const main=image(p.images[0],p.title,'600x600');main.srcset=photo(p.images[0],'600x600')+' 1x, '+p.images[0]+' 2x';main.onerror=()=>{main.removeAttribute('srcset');if(main.getAttribute('src')!==p.images[0])main.src=p.images[0];else main.onerror=null};a.append(main);
   if(p.images[1]&&matchMedia('(hover: hover) and (pointer: fine)').matches){const alt=image(p.images[1],'');alt.className='piece-second';alt.setAttribute('aria-hidden','true');a.append(alt)}
   media.append(a,wish(p,changed));
   if(quick&&!compact){const q=node('button','Quick view','quick-view');q.type='button';q.onclick=()=>quick(p);media.append(q)}
