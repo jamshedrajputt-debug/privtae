@@ -15,10 +15,16 @@
     let current=0;
     const start=()=>{video.src=films[current][matchMedia('(max-width:720px)').matches?1:0];video.play().catch(()=>{});};
     video.addEventListener('ended',()=>{current=(current+1)%films.length;start();});
-    preview.prepend(video);start();
+    preview.prepend(video);
     const pause=document.createElement('button');pause.type='button';pause.className='v56-pause';pause.textContent='Pause film';
     preview.after(pause);pause.addEventListener('click',()=>{if(video.paused){video.play().catch(()=>{});pause.textContent='Pause film';}else{video.pause();pause.textContent='Play film';}});
     modal.addEventListener('close',()=>{if(pause.textContent==='Pause film')video.play().catch(()=>{});});
+    let started=false,visible=false,userPaused=false;
+    pause.addEventListener('click',()=>{userPaused=pause.textContent==='Play film';});
+    const syncPlayback=()=>{if(!visible||document.hidden||modal.open||userPaused){video.pause();return;}if(!started){started=true;start();}else video.play().catch(()=>{});};
+    if('IntersectionObserver' in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncPlayback();},{threshold:.15}).observe(preview);}else{visible=true;syncPlayback();}
+    document.addEventListener('visibilitychange',syncPlayback);
+    modal.addEventListener('close',syncPlayback);
     preview.addEventListener('click',()=>video.pause());
   }
   const heroPanel=document.querySelector('.v55-wine-model');
@@ -27,14 +33,19 @@
     heroVideo.className='v57-hero-film';heroVideo.autoplay=true;heroVideo.muted=true;heroVideo.defaultMuted=true;heroVideo.loop=true;heroVideo.playsInline=true;
     heroVideo.setAttribute('muted','');heroVideo.setAttribute('playsinline','');
     heroVideo.setAttribute('aria-label','J.FLEX jacket fashion campaign');
-    heroVideo.src=films[2][0];
+    heroVideo.poster='/assets/v55-wine.webp';heroVideo.preload='metadata';heroVideo.src=matchMedia('(max-width:720px)').matches?films[2][1]:films[2][0];
     heroPanel.replaceChildren(heroVideo);
-    heroVideo.play().catch(()=>{heroVideo.controls=true;heroVideo.style.pointerEvents='auto';});
+    const control=document.createElement('button');control.type='button';control.className='v58-hero-pause';control.textContent='Pause';control.setAttribute('aria-label','Pause hero film');heroPanel.append(control);
+    let pausedByUser=false,visible=true;
+    const syncHero=()=>{if(!visible||document.hidden||modal.open||pausedByUser){heroVideo.pause();return;}heroVideo.play().catch(()=>{control.textContent='Play';control.setAttribute('aria-label','Play hero film');});};
+    control.addEventListener('click',()=>{pausedByUser=!heroVideo.paused;control.textContent=pausedByUser?'Play':'Pause';control.setAttribute('aria-label',pausedByUser?'Play hero film':'Pause hero film');syncHero();});
+    if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncHero();},{threshold:.1}).observe(heroPanel);
+    document.addEventListener('visibilitychange',syncHero);modal.addEventListener('close',syncHero);modal.addEventListener('click',syncHero);syncHero();
   }
   let trigger=null;
   function playFilm(index,source){
     const film=films[index];if(!film)return;
-    if(!modal.open){trigger=source;modal.showModal();}
+    if(!modal.open){trigger=source;modal.showModal();document.querySelectorAll('.v55-editorial video').forEach(v=>v.pause());}
     const old=player.querySelector('video');if(old){old.pause();old.removeAttribute('src');old.load();}
     const video=document.createElement('video');video.controls=true;video.muted=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label',film[3]);
     video.src=matchMedia('(max-width:720px)').matches?film[1]:film[0];
