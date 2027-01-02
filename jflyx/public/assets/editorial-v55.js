@@ -21,6 +21,16 @@
     modal.addEventListener('close',()=>{if(pause.textContent==='Pause film')video.play().catch(()=>{});});
     preview.addEventListener('click',()=>video.pause());
   }
+  const heroPanel=document.querySelector('.v55-wine-model');
+  if(heroPanel && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const heroVideo=document.createElement('video');
+    heroVideo.className='v57-hero-film';heroVideo.autoplay=true;heroVideo.muted=true;heroVideo.defaultMuted=true;heroVideo.loop=true;heroVideo.playsInline=true;
+    heroVideo.setAttribute('muted','');heroVideo.setAttribute('playsinline','');
+    heroVideo.setAttribute('aria-label','J.FLEX jacket fashion campaign');
+    heroVideo.src=films[2][0];
+    heroPanel.replaceChildren(heroVideo);
+    heroVideo.play().catch(()=>{heroVideo.controls=true;heroVideo.style.pointerEvents='auto';});
+  }
   let trigger=null;
   function playFilm(index,source){
     const film=films[index];if(!film)return;
