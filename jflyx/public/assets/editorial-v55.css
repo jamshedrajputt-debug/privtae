@@ -188,3 +188,14 @@ html:root body:not([data-view]) main#main#main>.v55-editorial{display:block!impo
 }
 @media(max-width:360px){.v55-editorial .v55-hero-copy h1{font-size:40px!important}.v55-hero{height:500px}.v55-hero-copy{width:65%}.v55-editorial .v55-hero-copy p{font-size:7px!important}.v55-bottom-nav>a,.v55-bottom-nav>button{font-size:7px!important}.v55-atelier-copy{padding-left:7%}.v55-editorial .v55-atelier-copy p{font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){.v55-editorial *,.v55-bottom-nav *{transition:none!important;animation:none!important;scroll-behavior:auto!important}.v55-image:hover img,.v55-tiles a:hover img,.v55-film-preview:hover>img{transform:none!important}}
+/* Post-live visual QA: keep all text within the ivory editorial column. */
+@media(min-width:761px){
+ .v55-hero-copy{left:43.1%;width:31%}
+ .v55-editorial .v55-hero-copy h1{font-size:clamp(50px,7vw,120px)!important}
+ .v55-hero-copy h1 i{margin-left:0}
+ .v55-wine-panel{left:37%;width:36%;background:var(--v55-wine) url("/assets/v55-texture.webp") center/cover;background-blend-mode:multiply}
+ .v55-atelier-model{left:45.5%;width:25%}
+}
+.v55-film-preview>img{object-position:50% 11%}
+.v55-editorial .v55-consent{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;min-height:24px}
+.v55-editorial .v55-consent input{flex:0 0 14px!important;max-width:14px!important}
