@@ -7,6 +7,20 @@
     ['/assets/jflex-web.mp4','/assets/jflex-web.mp4','/assets/hero-description.vtt','J.FLEX in motion'],
     ['/assets/leather%20Jacket%20Ad%20_%20Made%20with%20AI%F0%9F%A4%96%F0%9F%94%A5%20%23leatherjacket%20%20%23ai%20%23fashion%20%23womensclothing%20%23jacket%20%23ads_1080p.mp4','/assets/editorial-web-v40.mp4','/assets/editorial-description.vtt','The J.FLEX jacket edit']
   ];
+  const preview=document.querySelector('.v55-film-preview');
+  if(preview && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const video=document.createElement('video');
+    video.autoplay=true;video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=false;video.preload='metadata';
+    video.setAttribute('aria-hidden','true');video.poster='/assets/v55-film.webp';
+    let current=0;
+    const start=()=>{video.src=films[current][matchMedia('(max-width:720px)').matches?1:0];video.play().catch(()=>{});};
+    video.addEventListener('ended',()=>{current=(current+1)%films.length;start();});
+    preview.prepend(video);start();
+    const pause=document.createElement('button');pause.type='button';pause.className='v56-pause';pause.textContent='Pause film';
+    preview.after(pause);pause.addEventListener('click',()=>{if(video.paused){video.play().catch(()=>{});pause.textContent='Pause film';}else{video.pause();pause.textContent='Play film';}});
+    modal.addEventListener('close',()=>{if(pause.textContent==='Pause film')video.play().catch(()=>{});});
+    preview.addEventListener('click',()=>video.pause());
+  }
   let trigger=null;
   function playFilm(index,source){
     const film=films[index];if(!film)return;
