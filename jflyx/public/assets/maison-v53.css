@@ -221,3 +221,13 @@ html:root body.v39-product .detail-info .button.gold{background:#430b16!importan
 .v55-signature{position:relative}
 .v56-pause{position:absolute;z-index:5;top:12px;left:12px;background:#0009!important;color:#fff!important;border:1px solid #fff9!important;padding:8px 12px!important;font-size:11px!important}
 @media(max-width:760px){html:root body[data-view] #shop .section-head{background-size:32% auto;padding-right:35%!important;min-height:180px}.v56-pause{top:8px;left:8px}}
+
+/* V58 shopping polish: preserve catalogue and checkout logic */
+html:root body[data-view] #shop .section-head :is(h1,h2){font-family:V56Bodoni,Georgia,serif!important;font-size:clamp(36px,5.5vw,88px)!important;line-height:1.05!important}
+html:root body[data-view] #shop .section-head :is(h1,h2) em{color:#430b16!important}
+html:root body[data-view] #shop :is(input,select,button):focus-visible,html:root body.v39-product :is(input,select,button,a):focus-visible{outline:2px solid #a15465!important;outline-offset:3px}
+html:root body[data-view] #shop .luxe-piece{overflow:hidden;border-bottom:1px solid #b5b5b5!important}
+html:root body[data-view] #shop .luxe-piece img{border-radius:0!important}
+html:root body[data-view] #shop .v53-refinement :is(input,select){min-height:44px;border-radius:0!important}
+html:root body.v39-product .detail-info :is(input,select,button){min-height:44px}
+@media(max-width:800px){html:root body[data-view] #shop .section-head{min-height:170px;align-content:center}html:root body[data-view] #shop .section-head :is(h1,h2){font-size:clamp(29px,7vw,54px)!important;overflow-wrap:anywhere}html:root body[data-view] #shop .filters button{min-height:44px}html:root body.v39-product .detail-info{padding:20px 14px}}
