@@ -197,3 +197,27 @@ html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body #dia
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body #dialog.v52-search .search-piece img{width:60px;max-width:60px;height:80px}
 html:is(:not([data-palette-preview]),[data-palette-preview=signature]) body #dialog.v52-search .v40-search-form .button{padding:10px 12px}
 }
+
+/* V56 editorial continuity across shopping pages */
+@font-face{font-family:V56Bodoni;src:url('/assets/v55-bodoni.woff') format('woff');font-display:swap}
+@font-face{font-family:V56Bodoni;src:url('/assets/v55-bodoni-italic.woff') format('woff');font-style:italic;font-display:swap}
+html:root body:is([data-view],.v39-product){--v53-paper:#eeede9;--v53-deep:#430b16;--v53-ink:#0a0a0a;--v53-line:#b5b5b5;--serif:V56Bodoni,Georgia,serif;background:#eeede9;color:#0a0a0a}
+html:root body:is([data-view],.v39-product) :is(.royal-masthead,.detail-header,.detail-nav){background:#eeede9!important;color:#0a0a0a!important;border-color:#b5b5b5!important}
+html:root body[data-view] #shop{background:#eeede9!important;padding-inline:clamp(14px,4vw,72px)!important}
+html:root body[data-view] #shop .section-head{min-height:clamp(170px,23vw,340px);padding:clamp(22px,5vw,72px) 34% clamp(22px,5vw,72px) 4%!important;background:#eeede9 url('/assets/v55-jacket.webp') right center/30% auto no-repeat;border-bottom:1px solid #b5b5b5;align-items:center;flex-wrap:wrap}
+html:root body[data-view] #shop .section-head h1{font-family:V56Bodoni,Georgia,serif!important;font-size:clamp(36px,6vw,100px)!important;line-height:.98!important;letter-spacing:-.04em!important}
+html:root body[data-view] #shop .section-head h1 em{color:#430b16!important}
+html:root body[data-view] #shop .filters{background:#0a0a0a!important;padding:12px!important;gap:8px}
+html:root body[data-view] #shop .filters button{color:#fff!important;background:transparent!important;border-color:#777!important;border-radius:0!important}
+html:root body[data-view] #shop .filters button[aria-pressed=true]{background:#430b16!important;border-color:#a15465!important}
+html:root body[data-view] #shop .luxe-piece{border-radius:0!important;background:#eeede9!important;box-shadow:none!important}
+html:root body[data-view] #shop .v53-refinement{background:#eeede9!important}
+html:root body.v39-product .detail-info{background:#eeede9!important;border-color:#b5b5b5!important}
+html:root body.v39-product .detail-info h1{font-family:V56Bodoni,Georgia,serif!important}
+html:root body.v39-product .detail-info .button.gold{background:#430b16!important;border-color:#430b16!important;color:white!important}
+.v55-film-preview>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.v55-film-preview:has(video) .v55-play{display:none}
+.v55-film-preview .v55-film-label{z-index:2}
+.v55-signature{position:relative}
+.v56-pause{position:absolute;z-index:5;top:12px;left:12px;background:#0009!important;color:#fff!important;border:1px solid #fff9!important;padding:8px 12px!important;font-size:11px!important}
+@media(max-width:760px){html:root body[data-view] #shop .section-head{background-size:32% auto;padding-right:35%!important;min-height:180px}.v56-pause{top:8px;left:8px}}
