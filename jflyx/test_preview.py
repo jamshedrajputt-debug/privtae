@@ -1,6 +1,7 @@
 import os, subprocess, tempfile, time, base64, json, urllib.request, urllib.error, unittest
 from pathlib import Path
 ROOT=Path(__file__).parent
+V55_PHOTOS={"/assets/v55-"+name+".webp" for name in ("hero","wine","texture","film","jacket","tailoring","corset","back","architecture")}
 class Preview(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
@@ -185,7 +186,7 @@ class Preview(unittest.TestCase):
   self.assertNotIn(b'class="royal-crown-row"',self.req('/index.html')[1])
   products=self.req('/api/catalogue')[1]['products']
   self.assertTrue(set(parser.links)<=set(p['id'] for p in products))
-  self.assertTrue(set(parser.images)<=({u for p in products for u in p['images']}|{'/assets/signature-campaign.webp','/assets/entrance-campaign-v51.webp'}))
+  self.assertTrue(set(parser.images)<=({u for p in products for u in p['images']}|{'/assets/signature-campaign.webp','/assets/entrance-campaign-v51.webp'}|V55_PHOTOS))
   self.assertEqual(self.req('/assets/editorial.js',None)[0],200)
   js=self.req('/assets/editorial.js')[1].decode()
   for expression in ("prefers-reduced-motion","clearInterval","aria-pressed","document.hidden"):self.assertIn(expression,js)
@@ -214,7 +215,7 @@ class Preview(unittest.TestCase):
    page=Page();page.feed(body.decode());self.assertEqual(page.h1,1,path)
    self.assertFalse([x for x,n in Counter(page.ids).items() if n>1],path)
    if path in aliases:self.assertEqual(page.view,aliases[path]);self.assertIn(aliases[path] if aliases[path]!='collection' else 'shop',page.ids)
-   for img in page.images:self.assertTrue(img.get('alt'));self.assertIn(img['src'],photos|{'/assets/signature-campaign.webp','/assets/entrance-campaign-v51.webp'})
+   for img in page.images:self.assertTrue(img.get('alt'));self.assertIn(img['src'],photos|{'/assets/signature-campaign.webp','/assets/entrance-campaign-v51.webp'}|V55_PHOTOS)
    for link in page.links:
     if link.startswith('/') and not link.startswith('//'):
      parts=urlsplit(link);targets.add(parts.path+('?' + parts.query if parts.query else ''))
@@ -480,6 +481,23 @@ class Preview(unittest.TestCase):
   self.assertIn(b'prefers-reduced-motion:reduce',self.req('/assets/couture-v54.css')[1])
   self.assertIn(b'body[data-view] #couture-motion',self.req('/assets/couture-v54.css')[1])
 
+ def test_30_v55_editorial_home(self):
+  status,html,headers=self.req('/index.html')
+  self.assertEqual(status,200)
+  self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow')
+  self.assertIn(b'<h1>Couture<br><i>in <em>Leather</em></i></h1>',html)
+  sections=[b'class="v55-hero"',b'class="v55-category-strip"',b'class="v55-signature"',b'class="v55-atelier"',b'class="v55-curated"',b'class="v55-newsletter"',b'class="v55-bottom-nav"']
+  positions=[html.index(x) for x in sections]
+  self.assertEqual(positions,sorted(positions))
+  for asset in V55_PHOTOS:
+   self.assertEqual(self.req(asset,None)[0],200)
+   self.assertLess((ROOT/'public'/asset.lstrip('/')).stat().st_size,100000)
+  for asset in ('editorial-v55.css','editorial-v55.js','v55-bodoni.woff','v55-bodoni-italic.woff','v55-inter.woff','v55-inter-bold.woff'):
+   self.assertEqual(self.req('/assets/'+asset,None)[0],200)
+  self.assertEqual(self.req('/api/enquiry',body={'name':'Newsletter subscriber','email':'newsletter-test@example.com','service':'Atelier newsletter','message':'I agree to receive updates.','consent':False})[0],400)
+  code,res,_=self.req('/api/enquiry',body={'name':'Newsletter subscriber','email':'newsletter-test@example.com','service':'Atelier newsletter','message':'I agree to receive updates.','consent':True})
+  self.assertEqual(code,201)
+  self.assertTrue(any(x['id']==res['reference'] for x in self.req('/api/admin/inbox','admin')[1]['enquiries']))
  def test_28_cinematic_entrance(self):
   from html.parser import HTMLParser
   class Links(HTMLParser):
@@ -502,5 +520,6 @@ class Preview(unittest.TestCase):
   self.assertEqual(len(self.req('/api/catalogue')[1]['products']),256)
 
 if __name__=='__main__':unittest.main(verbosity=2)
+
 
 

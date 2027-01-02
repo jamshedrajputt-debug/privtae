@@ -1,0 +1,33 @@
+'use strict';
+(() => {
+  if (document.body.hasAttribute('data-view')) return;
+  const modal=document.getElementById('v55-film-dialog'), player=document.getElementById('v55-player');
+  const films=[
+    ['/assets/J_Flex_20_Second_Cinematic_Leather_Ad.mp4','/assets/campaign-web-v40.mp4','/assets/campaign-description.vtt','The J.FLEX campaign film'],
+    ['/assets/jflex-web.mp4','/assets/jflex-web.mp4','/assets/hero-description.vtt','J.FLEX in motion'],
+    ['/assets/leather%20Jacket%20Ad%20_%20Made%20with%20AI%F0%9F%A4%96%F0%9F%94%A5%20%23leatherjacket%20%20%23ai%20%23fashion%20%23womensclothing%20%23jacket%20%23ads_1080p.mp4','/assets/editorial-web-v40.mp4','/assets/editorial-description.vtt','The J.FLEX jacket edit']
+  ];
+  let trigger=null;
+  function playFilm(index,source){
+    const film=films[index];if(!film)return;
+    if(!modal.open){trigger=source;modal.showModal();}
+    const old=player.querySelector('video');if(old){old.pause();old.removeAttribute('src');old.load();}
+    const video=document.createElement('video');video.controls=true;video.muted=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label',film[3]);
+    video.src=matchMedia('(max-width:720px)').matches?film[1]:film[0];
+    const track=document.createElement('track');track.kind='descriptions';track.src=film[2];track.srclang='en';track.label='English visual description';video.append(track);
+    player.replaceChildren(video);document.getElementById('v55-film-heading').textContent=film[3];
+    modal.querySelectorAll('[data-v55-film]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.v55Film)===index)));
+    video.play().catch(()=>{});
+  }
+  document.querySelectorAll('[data-v55-film]').forEach(b=>b.addEventListener('click',()=>playFilm(Number(b.dataset.v55Film),b)));
+  document.getElementById('v55-film-close').addEventListener('click',()=>modal.close());
+  modal.addEventListener('close',()=>{const video=player.querySelector('video');if(video){video.pause();video.removeAttribute('src');video.load();}player.replaceChildren();trigger?.focus();});
+  const original=document.getElementById('bag-count'), count=document.getElementById('v55-bag-count');
+  const sync=()=>{count.textContent=original.textContent;count.setAttribute('aria-label',original.textContent+' items in shopping bag');};sync();new MutationObserver(sync).observe(original,{childList:true,subtree:true,characterData:true});
+  const form=document.getElementById('v55-news-form'), status=form.querySelector('[role=status]');
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();const button=form.querySelector('button[type=submit]');button.disabled=true;status.textContent='Sending your request…';
+    try{const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json','X-MJ-Request':'1'},body:JSON.stringify({name:'Newsletter subscriber',email:form.elements.email.value,service:'Atelier newsletter',message:'I agree to receive J.FLEX LEATHER collection and launch updates.',consent:form.elements.consent.checked})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Request unavailable');status.textContent='Your request has been received. Thank you.';form.reset();}
+    catch(err){status.textContent=err.message||'Please try again.';}finally{button.disabled=false;}
+  });
+})();
