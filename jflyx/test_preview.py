@@ -498,6 +498,18 @@ class Preview(unittest.TestCase):
   code,res,_=self.req('/api/enquiry',body={'name':'Newsletter subscriber','email':'newsletter-test@example.com','service':'Atelier newsletter','message':'I agree to receive updates.','consent':True})
   self.assertEqual(code,201)
   self.assertTrue(any(x['id']==res['reference'] for x in self.req('/api/admin/inbox','admin')[1]['enquiries']))
+ def test_31_midnight_couture_home(self):
+  code,html,headers=self.req('/index.html',None)
+  self.assertEqual(code,200)
+  self.assertEqual(headers['X-Robots-Tag'],'noindex, nofollow')
+  for marker in (b'/assets/midnight-v59.css?v=59',b'MIDNIGHT COUTURE',b'class="midnight-lead"',b'class="midnight-secondary"',b'class="v55-wine-model v55-image"'):
+   self.assertIn(marker,html)
+  code,css,_=self.req('/assets/midnight-v59.css',None)
+  self.assertEqual(code,200)
+  for marker in (b'--champagne:',b'prefers-reduced-motion:reduce',b'@media(max-width:800px)',b'.royal-masthead',b'.signature-footer'):
+   self.assertIn(marker,css)
+  self.assertEqual(self.req('/healthz',None)[0],200)
+
  def test_28_cinematic_entrance(self):
   from html.parser import HTMLParser
   class Links(HTMLParser):
